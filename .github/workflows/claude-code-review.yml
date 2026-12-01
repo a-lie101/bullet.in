@@ -95,6 +95,11 @@ jobs:
           # session can end before they report back. With background tasks
           # off, Claude waits for each reviewer to finish.
           CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
+          # No forks: a fork inherits the coordinator's whole conversation, and
+          # each reviewer must start fresh. (Before Claude Code 2.1.332, a
+          # headless session could also report a fork as finished as soon as it
+          # started.) Agent(fork) is denied below as well.
+          CLAUDE_CODE_FORK_SUBAGENT: "0"
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # To see what Claude did, set the repository variable
@@ -114,7 +119,7 @@ jobs:
             --permission-mode dontAsk
             --max-turns 60
             --allowedTools "Agent,Read,Grep,Glob,mcp__github_inline_comment__create_inline_comment,Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*),Bash(git diff:*),Bash(git rev-parse:*),Bash(git log:*)"
-            --disallowedTools "Bash(git diff *--output*),Bash(git log *--output*),AskUserQuestion"
+            --disallowedTools "Bash(git diff *--output*),Bash(git log *--output*),AskUserQuestion,Agent(fork)"
 
       - name: Check that the review was posted
         # Otherwise a review that stops early still shows as passed.

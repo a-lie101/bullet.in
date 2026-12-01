@@ -98,7 +98,7 @@ Give each reviewer:
 - whether to read `.claude-pr/<path>` for config paths (step 3)
 - the five rules above, and the whole "What counts as an issue" section below, quoted
 
-Start all of them in one message, in the foreground (not as background tasks), so they run at the same time. Wait until every reviewer has returned before step 6.
+Start all of them in one message, in the foreground (not as background tasks), so they run at the same time. Always name the reviewer's `subagent_type`; never fork this conversation, because each reviewer must start fresh. Wait until every reviewer has returned before step 6.
 
 ## 6. Double-check the findings
 
@@ -118,7 +118,7 @@ Print the result:
 - each confirmed issue: severity, `file:line`, title, one-sentence explanation. Print `No issues found.` only when every reviewer that should have run finished.
 - `<N> lower-priority findings weren't checked.` when step 6 left some out.
 - `Still open from earlier reviews:` and the findings step 6 set aside, if any.
-- `No tests changed for: <files>` when the PR changes files under `src/auth/`, `src/routes/` or `src/models/` but nothing under `test/`.
+- `No tests changed for: <files>`, only when the PR changes files under `src/auth/`, `src/routes/` or `src/models/` but nothing under `test/`. Otherwise leave this line out.
 
 Without `--comment`, stop here.
 
@@ -132,7 +132,7 @@ With `--comment`:
    - last line: `<sub>Found by: <reviewers></sub>`
 
    If a call fails (for example, the line isn't part of the diff), don't try other lines: put that issue, with its explanation and fix, in the summary instead. If the tool isn't available (a local run), put every issue in the summary.
-3. Post one summary comment. Use a quoted heredoc (`<<'EOF'`), so the shell doesn't expand backticks or `$` in the text:
+3. Post one summary comment, every time: also when a reviewer failed, returned nothing or never started, in which case the summary names it and doesn't call its area clean. Finishing without a summary leaves the PR looking unreviewed. Use a quoted heredoc (`<<'EOF'`), so the shell doesn't expand backticks or `$` in the text:
 
 ````
 gh pr comment <PR> --body-file - <<'EOF'
