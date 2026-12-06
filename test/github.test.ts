@@ -307,9 +307,16 @@ describe('secret box', () => {
     expect(decryptSecret(box)).toBe('ghp_secret');
     expect(encryptSecret('ghp_secret')).not.toBe(box);
 
+    // Flip a whole byte: changing the last base64url character can touch only
+    // padding bits, which the decoder ignores.
+    const flipFirstByte = (part: string) => {
+      const bytes = Buffer.from(part, 'base64url');
+      bytes.writeUInt8(bytes.readUInt8(0) ^ 0xff, 0);
+      return bytes.toString('base64url');
+    };
     const [version, iv, tag, data] = box.split('.');
-    const flipped = data!.slice(0, -1) + (data!.endsWith('A') ? 'B' : 'A');
-    expect(() => decryptSecret([version, iv, tag, flipped].join('.'))).toThrow();
+    expect(() => decryptSecret([version, iv, tag, flipFirstByte(data!)].join('.'))).toThrow();
+    expect(() => decryptSecret([version, iv, flipFirstByte(tag!), data].join('.'))).toThrow();
     expect(() => decryptSecret('not-a-box')).toThrow();
   });
 });
