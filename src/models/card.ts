@@ -3,8 +3,8 @@ import mongoose, { type InferSchemaType } from 'mongoose';
 export const COLUMNS = ['todo', 'in_progress', 'blocked', 'done'] as const;
 export type Column = (typeof COLUMNS)[number];
 
-// Where a card came from. Only 'manual' exists in Phase 1; GitHub import and
-// AI suggestions arrive in later phases.
+// Where a card came from: added by hand, imported from GitHub (src/github/),
+// or suggested by AI (a later phase).
 export const CARD_SOURCES = ['manual', 'github', 'ai'] as const;
 
 const cardSchema = new mongoose.Schema(
@@ -24,6 +24,24 @@ const cardSchema = new mongoose.Schema(
     dueDate: { type: Date },
     // Set when the card enters Done, cleared when it leaves.
     completedAt: { type: Date },
+    // The user's own notes. Imported cards keep their source's description,
+    // so notes are the part of them the user can write in.
+    notes: { type: String, default: '', maxlength: 20000 },
+    // For GitHub cards: which issue, and its state at the last sync.
+    github: {
+      type: new mongoose.Schema(
+        {
+          repo: { type: String, required: true }, // owner/name
+          number: { type: Number, required: true },
+          state: { type: String, enum: ['open', 'closed'], required: true },
+        },
+        { _id: false },
+      ),
+      required: false,
+    },
+    // Set when the user removes an imported card. It stays hidden, so the next
+    // sync doesn't bring it back.
+    dismissedAt: { type: Date },
   },
   { timestamps: true },
 );
@@ -47,6 +65,8 @@ export function toPublicCard(card: CardFields & { _id: unknown }) {
     position: card.position,
     source: card.source,
     externalUrl: card.externalUrl ?? null,
+    github: card.github ? { repo: card.github.repo, number: card.github.number, state: card.github.state } : null,
+    notes: card.notes ?? '',
     labels: card.labels ?? [],
     dueDate: card.dueDate ? card.dueDate.toISOString().slice(0, 10) : null,
     completedAt: card.completedAt ? card.completedAt.toISOString() : null,

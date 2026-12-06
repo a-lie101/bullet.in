@@ -1,4 +1,4 @@
-import type { Card, CardChanges, ColumnId, User } from './types'
+import type { Card, CardChanges, ColumnId, GithubStatus, SyncSummary, User } from './types'
 
 export class ApiError extends Error {
   readonly status: number
@@ -44,6 +44,28 @@ export const api = {
   moveCard: (id: string, column: ColumnId, index: number) =>
     request<{ cards: Card[] }>('POST', `/cards/${id}/move`, { column, index }),
   deleteCard: (id: string) => request<void>('DELETE', `/cards/${id}`),
+
+  githubStatus: () => request<{ github: GithubStatus }>('GET', '/github'),
+  connectGithub: (token: string) =>
+    request<{ github: GithubStatus; summary: SyncSummary | null; syncError: string | null }>('PUT', '/github/token', {
+      token,
+    }),
+  syncGithub: () => request<{ github: GithubStatus; summary: SyncSummary }>('POST', '/github/sync'),
+  disconnectGithub: () => request<void>('DELETE', '/github'),
+}
+
+// "GitHub: 2 new, 1 closed." for the board's notice.
+export function describeSync(summary: SyncSummary): string {
+  const parts = [
+    summary.added && `${summary.added} new`,
+    summary.updated && `${summary.updated} updated`,
+    summary.closed && `${summary.closed} closed`,
+    summary.reopened && `${summary.reopened} reopened`,
+    summary.removed && `${summary.removed} removed`,
+  ].filter(Boolean)
+  let text = parts.length > 0 ? `GitHub: ${parts.join(', ')}.` : 'GitHub: everything is up to date.'
+  if (!summary.complete) text += ' Only the first 1,000 open issues were imported.'
+  return text
 }
 
 export function errorMessage(error: unknown): string {

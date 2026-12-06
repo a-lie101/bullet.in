@@ -19,12 +19,15 @@ export function CardDialog({ card, onClose, onSave, onDelete }: Props) {
   const [description, setDescription] = useState(card.description)
   const [dueDate, setDueDate] = useState(card.dueDate ?? '')
   const [labels, setLabels] = useState(card.labels.join(', '))
+  const [notes, setNotes] = useState(card.notes)
   const [column, setColumn] = useState<ColumnId>(card.column)
   const [busy, setBusy] = useState(false)
   const [confirmingDelete, setConfirmingDelete] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  // GitHub and AI cards (later phases) keep their source's title and description.
+  // GitHub and AI cards keep their source's title and description; GitHub
+  // cards their labels too. Notes are the user's on imported cards.
   const editable = card.source === 'manual'
+  const labelsEditable = card.source !== 'github'
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -43,7 +46,8 @@ export function CardDialog({ card, onClose, onSave, onDelete }: Props) {
     if (editable && description !== card.description) changes.description = description
     if ((dueDate || null) !== card.dueDate) changes.dueDate = dueDate || null
     const parsedLabels = parseLabels(labels)
-    if (parsedLabels.join('\n') !== card.labels.join('\n')) changes.labels = parsedLabels
+    if (labelsEditable && parsedLabels.join('\n') !== card.labels.join('\n')) changes.labels = parsedLabels
+    if (!editable && notes !== card.notes) changes.notes = notes
 
     setBusy(true)
     setError(null)
@@ -92,6 +96,21 @@ export function CardDialog({ card, onClose, onSave, onDelete }: Props) {
           Edit card
         </h2>
 
+        {card.github && (
+          <p className="card-source">
+            GitHub issue{' '}
+            {card.externalUrl ? (
+              <a href={card.externalUrl} target="_blank" rel="noopener noreferrer">
+                {card.github.repo}#{card.github.number}
+              </a>
+            ) : (
+              `${card.github.repo}#${card.github.number}`
+            )}
+            {card.github.state === 'closed' ? ' (closed)' : ''}. Its title, description and labels come from GitHub.
+            Removing it from the board keeps it from being imported again.
+          </p>
+        )}
+
         <label className="field">
           <span>Title</span>
           <input
@@ -99,21 +118,34 @@ export function CardDialog({ card, onClose, onSave, onDelete }: Props) {
             onChange={(e) => setTitle(e.target.value)}
             maxLength={300}
             required
-            disabled={!editable}
+            readOnly={!editable}
           />
         </label>
 
         <label className="field">
-          <span>Notes</span>
+          <span>{editable ? 'Notes' : 'Description'}</span>
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             rows={6}
             maxLength={20000}
-            disabled={!editable}
-            placeholder="Add details, links, next steps…"
+            readOnly={!editable}
+            placeholder={editable ? 'Add details, links, next steps…' : 'No description'}
           />
         </label>
+
+        {!editable && (
+          <label className="field">
+            <span>Your notes</span>
+            <textarea
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+              rows={3}
+              maxLength={20000}
+              placeholder="Add details, links, next steps…"
+            />
+          </label>
+        )}
 
         <div className="field-row">
           <label className="field">
@@ -137,12 +169,15 @@ export function CardDialog({ card, onClose, onSave, onDelete }: Props) {
           <input
             value={labels}
             onChange={(e) => setLabels(e.target.value)}
-            placeholder="work, errands"
-            aria-describedby="labels-hint"
+            placeholder={labelsEditable ? 'work, errands' : 'No labels'}
+            readOnly={!labelsEditable}
+            aria-describedby={labelsEditable ? 'labels-hint' : undefined}
           />
-          <small id="labels-hint" className="muted">
-            Separate labels with commas.
-          </small>
+          {labelsEditable && (
+            <small id="labels-hint" className="muted">
+              Separate labels with commas.
+            </small>
+          )}
         </label>
 
         {error && (
@@ -158,7 +193,13 @@ export function CardDialog({ card, onClose, onSave, onDelete }: Props) {
             onClick={handleDelete}
             disabled={busy}
           >
-            {confirmingDelete ? 'Click again to delete' : 'Delete'}
+            {card.source === 'github'
+              ? confirmingDelete
+                ? 'Click again to remove'
+                : 'Remove from board'
+              : confirmingDelete
+                ? 'Click again to delete'
+                : 'Delete'}
           </button>
           <span className="spacer" />
           <button type="button" className="button button--ghost" onClick={onClose} disabled={busy}>

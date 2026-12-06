@@ -15,6 +15,11 @@ if (sessionSecret.length < 32) {
 
 const isProduction = process.env.NODE_ENV === 'production';
 
+const syncMinutes = Number(process.env.GITHUB_SYNC_INTERVAL_MINUTES ?? 10);
+if (!Number.isFinite(syncMinutes) || syncMinutes < 0) {
+  throw new Error('GITHUB_SYNC_INTERVAL_MINUTES must be a number of minutes, or 0 to turn scheduled syncs off.');
+}
+
 export const config = {
   // Production: one server serves the app and the API on PORT.
   // Development: the API runs on API_PORT behind Vite's dev server, which forwards /api to it.
@@ -29,4 +34,8 @@ export const config = {
   allowRegistration: process.env.ALLOW_REGISTRATION === 'true',
   // Set when running behind a reverse proxy (nginx, Caddy, etc.) so secure cookies work.
   trustProxy: process.env.TRUST_PROXY === 'true',
+  // GitHub's REST API. Change it for GitHub Enterprise Server (https://<host>/api/v3).
+  githubApiUrl: (process.env.GITHUB_API_URL || 'https://api.github.com').replace(/\/+$/, ''),
+  // How often to import GitHub issues for every connected account. 0 turns it off.
+  githubSyncIntervalMinutes: syncMinutes,
 };

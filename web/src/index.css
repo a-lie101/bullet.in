@@ -270,7 +270,9 @@ select {
 }
 
 .field input:disabled,
-.field textarea:disabled {
+.field textarea:disabled,
+.field input:read-only,
+.field textarea:read-only {
   background: var(--surface-sunken);
   color: var(--text-muted);
 }
@@ -350,6 +352,10 @@ select {
   min-width: 0;
 }
 
+.header-right .button {
+  white-space: nowrap;
+}
+
 .header-user {
   font-size: 0.875rem;
   overflow: hidden;
@@ -366,6 +372,20 @@ select {
   background: var(--danger-soft);
   color: var(--danger);
   font-size: 0.875rem;
+}
+
+.banner--info {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.attention-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: var(--danger);
 }
 
 /* ---------- Board ---------- */
@@ -608,9 +628,49 @@ select {
 }
 
 /* ---------- Small screens ---------- */
+.dialog-title {
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+.github-status {
+  display: grid;
+  gap: 8px;
+  font-size: 0.875rem;
+}
+
+.card-source {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.github-status a,
+.card-source a {
+  color: var(--accent);
+}
+
+code {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--surface-sunken);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85em;
+}
+
+.chip--github {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
 @media (max-width: 640px) {
   .app-header {
     padding: 0 16px;
+  }
+
+  /* Room for the GitHub buttons on small screens. */
+  .header-user,
+  .wide-only {
+    display: none;
   }
 
   .board {

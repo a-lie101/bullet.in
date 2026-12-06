@@ -8,6 +8,7 @@ import { createSessionMiddleware } from './auth/session.js';
 import { errorHandler } from './error-handler.js';
 import { authRouter } from './routes/auth.js';
 import { cardsRouter } from './routes/cards.js';
+import { githubRouter } from './routes/github.js';
 import { settingsRouter } from './routes/settings.js';
 
 export function createApp() {
@@ -25,6 +26,7 @@ export function createApp() {
   app.use('/api/auth', authRouter);
   app.use('/api/cards', cardsRouter);
   app.use('/api/settings', settingsRouter);
+  app.use('/api/github', githubRouter);
   app.use('/api', (_req, res) => {
     res.status(404).json({ error: 'Not found' });
   });

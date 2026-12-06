@@ -7,12 +7,19 @@ import type { Card } from '../types'
 // What a card shows. Shared by the board and the drag preview.
 export function CardContent({ card }: { card: Card }) {
   const due = card.dueDate && card.column !== 'done' ? dueState(card.dueDate) : null
+  // An imported card's description comes from its source; only notes are the user's.
+  const hasNotes = Boolean(card.source === 'manual' ? card.description : card.notes)
 
   return (
     <>
       <p className="card-title">{card.title}</p>
-      {(card.dueDate || card.labels.length > 0 || card.description) && (
+      {(card.github || card.dueDate || card.labels.length > 0 || hasNotes) && (
         <div className="card-meta">
+          {card.github && (
+            <span className="chip chip--github" title={`GitHub issue ${card.github.repo}#${card.github.number}`}>
+              {card.github.repo.split('/')[1] ?? card.github.repo}#{card.github.number}
+            </span>
+          )}
           {card.dueDate && (
             <span className={`chip chip--due${due ? ` chip--${due}` : ''}`}>
               {due === 'overdue' ? 'Overdue · ' : due === 'today' ? 'Today · ' : ''}
@@ -24,7 +31,7 @@ export function CardContent({ card }: { card: Card }) {
               {label}
             </span>
           ))}
-          {card.description && (
+          {hasNotes && (
             <span className="card-has-notes" title="Has notes" aria-label="Has notes">
               ≡
             </span>

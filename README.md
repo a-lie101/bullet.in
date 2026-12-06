@@ -1,8 +1,19 @@
 # bullet.in
 
-A self-hosted personal kanban board. It's being built in phases: today it's a private board for your own tasks; next it pulls in GitHub issues assigned to you and AI-suggested action items from your email, Slack and GitHub mentions.
+A self-hosted personal kanban board. It's being built in phases: today it's a private board for your own tasks plus the GitHub issues assigned to you; next come AI-suggested action items from your email, Slack and GitHub mentions.
 
-**Status:** Phase 1. Sign-in, a four-column board (To do, In progress, Blocked, Done) with drag-and-drop, and full create, edit and delete for your own cards.
+**Status:** Phase 2. Sign-in, a four-column board (To do, In progress, Blocked, Done) with drag-and-drop, full create, edit and delete for your own cards, and GitHub issues imported onto the board.
+
+## GitHub issues
+
+Click **Connect GitHub** and paste a personal access token. bullet.in imports the open issues assigned to you, from every repository the token can see, and syncs them every 10 minutes (or when you click **Sync GitHub**):
+
+- New issues land at the bottom of To do. You move and annotate them like any card; GitHub keeps the title, description and labels.
+- A closed issue moves to Done, and back to To do if it's reopened.
+- An issue that's no longer assigned to you leaves the board. So does one you remove yourself, for good.
+- Pull requests aren't imported.
+
+Use a [classic token](https://github.com/settings/tokens/new?scopes=repo&description=bullet.in) with the `repo` scope to include private repositories, or no scopes for public ones only. A fine-grained token works too, but only covers one account or organization. The token is stored encrypted with a key derived from `SESSION_SECRET`, so changing that secret means pasting the token again.
 
 ## Quick start
 
@@ -43,11 +54,12 @@ To run in production: `npm run build`, then `NODE_ENV=production npm start`. Beh
 
 ```
 src/           Express API (TypeScript)
-  routes/      auth, cards, settings
+  routes/      auth, cards, settings, github
   models/      User, Card
-  auth/        password hashing (scrypt) and sessions (stored in MongoDB)
+  auth/        password hashing (scrypt), sessions (stored in MongoDB), secret encryption
+  github/      GitHub API client, issue sync, scheduled syncs
 web/           React app (Vite)
-  src/components/  Board, columns, cards, card dialog, sign-in
+  src/components/  Board, columns, cards, card dialog, GitHub panel, sign-in
 test/          API tests
 scripts/       Development helpers
 ```
@@ -55,7 +67,7 @@ scripts/       Development helpers
 ## Roadmap
 
 1. ~~Foundation: sign-in, data model, kanban board~~
-2. GitHub: issues assigned to you appear on the board automatically
+2. ~~GitHub: issues assigned to you appear on the board automatically~~
 3. AI sidebar: action items from Outlook (personal accounts first) and GitHub mentions, using Claude (Haiku by default; configurable)
 4. Slack DMs and mentions as an AI source; work Microsoft 365 mailboxes
 5. Self-host packaging (Docker Compose) and a setup guide
