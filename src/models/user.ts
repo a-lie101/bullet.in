@@ -14,6 +14,19 @@ const userSchema = new mongoose.Schema(
     settings: {
       aiModel: { type: String, enum: AI_MODELS, default: 'claude-haiku-5-5' },
     },
+    // Set while a GitHub account is connected (see src/github/).
+    github: {
+      // The personal access token, encrypted with src/auth/secret-box.ts.
+      // select: false keeps it out of every query unless asked for explicitly.
+      token: { type: String, select: false },
+      login: { type: String },
+      connectedAt: { type: Date },
+      lastSyncAt: { type: Date },
+      lastSyncError: { type: String },
+      // GitHub rejected the token, or it can't be decrypted: scheduled syncs
+      // skip this account until a new token is saved.
+      needsToken: { type: Boolean },
+    },
   },
   { timestamps: true },
 );

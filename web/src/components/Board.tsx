@@ -16,11 +16,12 @@ import {
 } from '@dnd-kit/core'
 import { arrayMove, sortableKeyboardCoordinates } from '@dnd-kit/sortable'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ApiError, api, errorMessage } from '../api'
-import { COLUMNS, isColumnId, type Card, type CardChanges, type ColumnId, type User } from '../types'
+import { ApiError, api, describeSync, errorMessage } from '../api'
+import { COLUMNS, isColumnId, type Card, type CardChanges, type ColumnId, type GithubStatus, type User } from '../types'
 import { BoardColumn } from './BoardColumn'
 import { CardDialog } from './CardDialog'
 import { CardContent } from './CardTile'
+import { GithubDialog } from './GithubDialog'
 
 // Card IDs in display order, per column.
 type Layout = Record<ColumnId, string[]>
@@ -60,6 +61,11 @@ export function Board({ user, onSignedOut }: { user: User; onSignedOut: () => vo
   const [cards, setCards] = useState<Card[]>([])
   const [loaded, setLoaded] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  // Results such as "GitHub: 2 new." Shown until dismissed or replaced.
+  const [notice, setNotice] = useState<string | null>(null)
+  const [github, setGithub] = useState<GithubStatus | null>(null)
+  const [showGithub, setShowGithub] = useState(false)
+  const [syncing, setSyncing] = useState(false)
   const [openCardId, setOpenCardId] = useState<string | null>(null)
   const [activeId, setActiveId] = useState<string | null>(null)
   // While dragging, the board shows this layout instead of the saved one.
@@ -131,10 +137,36 @@ export function Board({ user, onSignedOut }: { user: User; onSignedOut: () => vo
     }
   }
 
+  async function loadGithub() {
+    try {
+      setGithub((await api.githubStatus()).github)
+    } catch (caught) {
+      handleError(caught)
+    }
+  }
+
   useEffect(() => {
     void loadCards()
+    void loadGithub()
     // eslint-disable-next-line react-hooks/exhaustive-deps -- load once on mount
   }, [])
+
+  async function syncGithub() {
+    setSyncing(true)
+    setNotice(null)
+    try {
+      const result = await api.syncGithub()
+      setGithub(result.github)
+      setNotice(describeSync(result.summary))
+      await loadCards()
+    } catch (caught) {
+      handleError(caught)
+      // The failure is also saved on the connection: show it there.
+      void loadGithub()
+    } finally {
+      setSyncing(false)
+    }
+  }
 
   function setDrag(next: Layout | null) {
     dragLayoutRef.current = next
@@ -266,6 +298,27 @@ export function Board({ user, onSignedOut }: { user: User; onSignedOut: () => vo
           bullet.in
         </div>
         <div className="header-right">
+          {github?.connected && (
+            <button
+              className="button button--ghost button--small"
+              onClick={syncGithub}
+              disabled={syncing}
+              aria-label={syncing ? 'Syncing GitHub' : 'Sync GitHub'}
+            >
+              {syncing ? 'Syncing…' : <>Sync<span className="wide-only"> GitHub</span></>}
+            </button>
+          )}
+          {github && (
+            <button className="button button--ghost button--small" onClick={() => setShowGithub(true)}>
+              {github.connected ? 'GitHub' : 'Connect GitHub'}
+              {github.lastSyncError && (
+                <>
+                  <span className="attention-dot" aria-hidden="true" />
+                  <span className="visually-hidden"> (needs attention)</span>
+                </>
+              )}
+            </button>
+          )}
           <span className="muted header-user">{user.name ?? user.email}</span>
           <button className="button button--ghost button--small" onClick={signOut}>
             Sign out
@@ -277,6 +330,15 @@ export function Board({ user, onSignedOut }: { user: User; onSignedOut: () => vo
         <div className="banner" role="alert">
           <span>{error}</span>
           <button className="link-button" onClick={() => setError(null)}>
+            Dismiss
+          </button>
+        </div>
+      )}
+
+      {notice && (
+        <div className="banner banner--info" role="status">
+          <span>{notice}</span>
+          <button className="link-button" onClick={() => setNotice(null)}>
             Dismiss
           </button>
         </div>
@@ -320,6 +382,27 @@ export function Board({ user, onSignedOut }: { user: User; onSignedOut: () => vo
           onClose={() => setOpenCardId(null)}
           onSave={(changes, column) => saveCard(openCard, changes, column)}
           onDelete={() => deleteCard(openCard)}
+        />
+      )}
+
+      {showGithub && github && (
+        <GithubDialog
+          status={github}
+          onClose={() => setShowGithub(false)}
+          onConnected={(status, summary, syncError) => {
+            setGithub(status)
+            setShowGithub(false)
+            setNotice(summary)
+            // A new token replaces any earlier GitHub error.
+            setError(syncError)
+            void loadCards()
+          }}
+          onDisconnected={() => {
+            setShowGithub(false)
+            setNotice('GitHub disconnected. Imported cards stay on the board.')
+            void loadGithub()
+          }}
+          onSignedOut={onSignedOut}
         />
       )}
     </div>

@@ -34,9 +34,13 @@ const updateSchema = z
     description: z.string().max(20000),
     dueDate: dateOnly.nullable(),
     labels,
+    notes: z.string().max(20000),
   })
   .partial()
   .strict();
+
+// Cards the user removed from the board after GitHub imported them.
+const VISIBLE = { dismissedAt: { $exists: false } };
 
 const moveSchema = z.object({
   column: z.enum(COLUMNS),
@@ -52,13 +56,13 @@ async function findOwnedCard(req: Request) {
   if (typeof id !== 'string' || !mongoose.isValidObjectId(id)) {
     throw new HttpError(404, 'Card not found');
   }
-  const card = await Card.findOne({ _id: id, userId: currentUserId(req) });
+  const card = await Card.findOne({ _id: id, userId: currentUserId(req), ...VISIBLE });
   if (!card) throw new HttpError(404, 'Card not found');
   return card;
 }
 
 async function listCards(userId: string) {
-  const cards = await Card.find({ userId }).sort({ column: 1, position: 1 }).lean();
+  const cards = await Card.find({ userId, ...VISIBLE }).sort({ column: 1, position: 1 }).lean();
   return cards.map(toPublicCard);
 }
 
@@ -72,7 +76,7 @@ cardsRouter.post('/', async (req, res) => {
   const column = input.column ?? 'todo';
 
   // New cards go to the bottom of their column.
-  const last = await Card.findOne({ userId, column }).sort({ position: -1 }).select('position').lean();
+  const last = await Card.findOne({ userId, column, ...VISIBLE }).sort({ position: -1 }).select('position').lean();
 
   const card = await Card.create({
     userId,
@@ -92,14 +96,19 @@ cardsRouter.patch('/:id', async (req, res) => {
   const input = updateSchema.parse(req.body);
   const card = await findOwnedCard(req);
 
-  // Imported cards get their title and description from GitHub/AI (later phases).
+  // Imported cards get their title and description from their source, and
+  // GitHub cards their labels too. Notes are the user's on every card.
   if (card.source !== 'manual' && (input.title !== undefined || input.description !== undefined)) {
     throw new HttpError(400, "Imported cards keep their source's title and description");
+  }
+  if (card.source === 'github' && input.labels !== undefined) {
+    throw new HttpError(400, 'GitHub cards keep their labels from GitHub');
   }
 
   if (input.title !== undefined) card.set('title', input.title);
   if (input.description !== undefined) card.set('description', input.description);
   if (input.labels !== undefined) card.set('labels', input.labels);
+  if (input.notes !== undefined) card.set('notes', input.notes);
   if (input.dueDate !== undefined) {
     card.set('dueDate', input.dueDate === null ? undefined : toUtcDate(input.dueDate));
   }
@@ -115,7 +124,7 @@ cardsRouter.post('/:id/move', async (req, res) => {
   const card = await findOwnedCard(req);
   const userId = card.userId;
 
-  const others = await Card.find({ userId, column, _id: { $ne: card._id } })
+  const others = await Card.find({ userId, column, _id: { $ne: card._id }, ...VISIBLE })
     .sort({ position: 1 })
     .select('_id')
     .lean();
@@ -144,6 +153,12 @@ cardsRouter.post('/:id/move', async (req, res) => {
 
 cardsRouter.delete('/:id', async (req, res) => {
   const card = await findOwnedCard(req);
-  await card.deleteOne();
+  if (card.source === 'github') {
+    // Deleting it would let the next sync import it again.
+    card.set('dismissedAt', new Date());
+    await card.save();
+  } else {
+    await card.deleteOne();
+  }
   res.status(204).end();
 });
