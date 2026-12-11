@@ -60,6 +60,8 @@ On GitHub, the action replaces `.claude/`, `CLAUDE.md`, `CLAUDE.local.md`, `AGEN
 
 List the changed files with `git diff --numstat <BASE>...HEAD`. Leave out generated files: lockfiles such as `package-lock.json`, `dist/` and other build output.
 
+Check this list for untested changes: files under `src/auth/`, `src/routes/` or `src/models/` changed while no file under `test/` did. If any file under `test/` is in the list, or no file under those three folders is, there are no untested changes. Step 7 uses this.
+
 Stop, and say why in one line (and with `--comment`, post it with `gh pr comment <PR> --body "..."`), if the change is trivial and obviously correct: only comments, copy text, renames or version bumps, with no change in behaviour. Read the diff to decide.
 
 **Re-review**: if step 2 found a last review that was full, its commit isn't headRefOid, and `git rev-parse --verify <sha>^{commit}` succeeds, keep only the files that `git diff --name-only <sha> HEAD` lists. Otherwise review all of them: after a partial review the areas it left out still need reviewing, and after a force-push the old commit can be gone. Reviewers still use the full diff command for the files they get.
@@ -112,13 +114,13 @@ Start all of them in one message, in the foreground (not as background tasks), s
 
 ## 7. Report
 
-Print the result:
+Print the result. The last three items are conditional: print each only when its condition holds, and otherwise leave it out entirely. Never write one to say it doesn't apply or that there's nothing to list.
 
 - `Reviewed <first 7 characters of headRefOid> with: <reviewers that ran>`. When re-reviewing, add `(re-review since <first 7 characters of the last reviewed commit>)`. Name any reviewer that didn't finish and any area left out, with the reason.
 - each confirmed issue: severity, `file:line`, title, one-sentence explanation. Print `No issues found.` only when every reviewer that should have run finished.
-- `<N> lower-priority findings weren't checked.` when step 6 left some out.
-- `Still open from earlier reviews:` and the findings step 6 set aside, if any.
-- `No tests changed for: <files>`, only when the PR changes files under `src/auth/`, `src/routes/` or `src/models/` but nothing under `test/`. Otherwise leave this line out.
+- `<N> lower-priority findings weren't checked.`, only when step 6 left some out.
+- `Still open from earlier reviews:` and the findings step 6 set aside, only when it set some aside.
+- `No tests changed for: <files>`, only when step 4 found untested changes. List those source files.
 
 Without `--comment`, stop here.
 
@@ -142,7 +144,7 @@ Reviewed <first 7 characters of headRefOid> with: <reviewers that ran>.
 
 <one bullet per confirmed issue: **<severity>** [`<file>:<line>`](<link>) <title>>
 <or: No issues found.>
-<the other lines from the printed report that apply>
+<the printed report's other lines, only those whose condition holds>
 
 <sub>To review new commits, add the `claude-review` label. Reviewers: `.claude/agents/review-*.md`.</sub>
 <!-- review-pr:sha=<full headRefOid> scope=<partial if the large-change limit left areas out, otherwise full> -->
