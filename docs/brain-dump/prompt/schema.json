@@ -1,0 +1,306 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "safety",
+    "items",
+    "set_aside"
+  ],
+  "properties": {
+    "safety": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tier",
+        "segments"
+      ],
+      "properties": {
+        "tier": {
+          "type": "string",
+          "enum": [
+            "none",
+            "possible",
+            "acute"
+          ]
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Segment ids that raised the tier; [] when none."
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "segments",
+          "quote",
+          "kind",
+          "title",
+          "lang",
+          "origin",
+          "certainty",
+          "flags",
+          "started",
+          "waiting_on",
+          "details",
+          "checklist",
+          "when",
+          "board",
+          "topic",
+          "labels",
+          "size",
+          "first_step"
+        ],
+        "properties": {
+          "segments": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Ids of every segment the item draws on, e.g. [\"s3\",\"s4\"]."
+          },
+          "quote": {
+            "type": "string",
+            "description": "Copied character for character from one cited segment; about 80 characters at most."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "action",
+              "project",
+              "collection",
+              "waiting",
+              "done",
+              "decision",
+              "question",
+              "idea",
+              "someday",
+              "worry",
+              "reference"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "description": "In the item's language; the person's words."
+          },
+          "lang": {
+            "type": "string",
+            "description": "BCP-47 primary subtag, e.g. en, es, hi."
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "explicit",
+              "implied"
+            ]
+          },
+          "certainty": {
+            "type": "string",
+            "enum": [
+              "clear",
+              "probable",
+              "unsure"
+            ]
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "maybe_joke",
+                "maybe_not_mine",
+                "needs_context",
+                "vague",
+                "self_corrected",
+                "from_pasted",
+                "help_seeking",
+                "sensitive",
+                "urgent_stated",
+                "avoidance_stated",
+                "date_unclear",
+                "date_hedged"
+              ]
+            },
+            "description": "Only flags that apply; often []."
+          },
+          "started": {
+            "type": "boolean"
+          },
+          "waiting_on": {
+            "type": "string",
+            "description": "Who or what, as written; \"\" if not waiting."
+          },
+          "details": {
+            "type": "string",
+            "description": "Facts from the dump that don't fit the title; \"\" if none."
+          },
+          "checklist": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Members or steps stated in the dump; often []."
+          },
+          "when": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "phrase",
+              "type",
+              "date",
+              "alt_date",
+              "time",
+              "rrule",
+              "anchor",
+              "shift_days",
+              "shift_dir"
+            ],
+            "properties": {
+              "phrase": {
+                "type": "string",
+                "description": "Time words copied exactly from the item's segments; \"\" if none."
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "do_on",
+                  "due_by",
+                  "window",
+                  "vague",
+                  "event",
+                  "recurring",
+                  "shift"
+                ]
+              },
+              "date": {
+                "type": "string",
+                "description": "YYYY-MM-DD copied from the run context, or \"\"."
+              },
+              "alt_date": {
+                "type": "string",
+                "description": "The other reading when date_unclear, YYYY-MM-DD, or \"\"."
+              },
+              "time": {
+                "type": "string",
+                "description": "HH:MM only if unambiguous, or \"\"."
+              },
+              "rrule": {
+                "type": "string",
+                "description": "FREQ, INTERVAL, BYDAY, BYMONTHDAY only, e.g. FREQ=WEEKLY;BYDAY=TU; or \"\"."
+              },
+              "anchor": {
+                "type": "string",
+                "description": "The event a date depends on, e.g. \"the trip\"; or \"\"."
+              },
+              "shift_days": {
+                "type": "integer",
+                "description": "Days to move a card's date when type is shift; else 0."
+              },
+              "shift_dir": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "earlier",
+                  "later",
+                  "unclear"
+                ]
+              }
+            }
+          },
+          "board": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "card",
+              "op"
+            ],
+            "properties": {
+              "card": {
+                "type": "string",
+                "description": "A board alias such as c17, or \"\"."
+              },
+              "op": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "duplicate",
+                  "update",
+                  "attach",
+                  "related",
+                  "let_go"
+                ]
+              }
+            }
+          },
+          "topic": {
+            "type": "string",
+            "description": "Up to 3 words grouping related items, or \"\"."
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only labels from the board's vocabulary; often []."
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "quick",
+              "medium",
+              "big",
+              "unknown"
+            ]
+          },
+          "first_step": {
+            "type": "string",
+            "description": "One physical action, 10 words or fewer, or \"\"."
+          }
+        }
+      },
+      "description": "In order of first appearance. [] is a valid answer."
+    },
+    "set_aside": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "segments",
+          "reason"
+        ],
+        "properties": {
+          "segments": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "feeling",
+              "musing",
+              "context",
+              "repeat",
+              "superseded",
+              "joke",
+              "noise",
+              "pasted",
+              "aimed_at_ai",
+              "safety"
+            ]
+          }
+        }
+      },
+      "description": "Segments that no item cites, grouped by reason."
+    }
+  }
+}

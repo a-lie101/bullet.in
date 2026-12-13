@@ -1,6 +1,6 @@
 # bullet.in
 
-A self-hosted personal kanban board. It's being built in phases: today it's a private board for your own tasks plus the GitHub issues assigned to you; next come AI-suggested action items from your email, Slack and GitHub mentions.
+A self-hosted personal kanban board. It's being built in phases: today it's a private board for your own tasks plus the GitHub issues assigned to you. Next comes Brain dump, which turns everything on your mind into proposed cards, then AI-suggested action items from your email, Slack and GitHub mentions.
 
 **Status:** Phase 2. Sign-in, a four-column board (To do, In progress, Blocked, Done) with drag-and-drop, full create, edit and delete for your own cards, and GitHub issues imported onto the board.
 
@@ -68,6 +68,7 @@ scripts/       Development helpers
 
 1. ~~Foundation: sign-in, data model, kanban board~~
 2. ~~GitHub: issues assigned to you appear on the board automatically~~
-3. AI sidebar: action items from Outlook (personal accounts first) and GitHub mentions, using Claude (Haiku by default; configurable)
-4. Slack DMs and mentions as an AI source; work Microsoft 365 mailboxes
-5. Self-host packaging (Docker Compose) and a setup guide
+3. Brain dump: write or dictate everything on your mind, in any order and any state. Claude (Haiku by default; configurable) proposes new cards, changes to existing ones and things to keep off the board; you tick what you want, and one Undo reverses it. This builds the AI sidebar's foundations: your Anthropic key, the review panel, accept and undo, and a daily spend cap. Design and research: [docs/brain-dump](docs/brain-dump/README.md)
+4. AI sidebar sources: action items from Outlook (personal accounts first) and GitHub mentions, reviewed in the same panel
+5. Slack DMs and mentions as an AI source; work Microsoft 365 mailboxes
+6. Self-host packaging (Docker Compose) and a setup guide
