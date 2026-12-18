@@ -9,10 +9,10 @@ This file lets a new Claude Code chat continue the project without the old conve
 | Phase 1: sign-in, cards API, React board | `main` (PR #2, plus the 401 fix in #8) | Merged |
 | Phase 2: GitHub issues assigned to you | `main` (PR #10, merge 3872ed8) | Merged. Tested only against a local fake GitHub, **never with the owner's real token**. |
 | Claude review team on PRs | `main` (PRs #3, #4, #6, #7, #9, #11) | Merged and working. See [`docs/code-review.md`](code-review.md). |
-| Brain dump: spec, research, prompt, stress test, raw data | Branch `docs/brain-dump-spec`, **PR #12, open** | Partial automatic review: "No issues found". Waiting on the owner's decisions (§2). Also holds this file and `CLAUDE.md`. |
+| Brain dump: spec, research, prompt, stress test, raw data | Branch `docs/brain-dump-spec`, **PR #12, open** | The automatic review covered only the first commit (fae815c), and only its harness scripts and the root README: "No issues found". Later commits (raw data, this file, `CLAUDE.md`) aren't reviewed, because pushes don't start a review. Waiting on the owner's decisions (§2). |
 | Pre-Phase-1 project and ticket CRUD routes | Branch `backup/pre-phase-1-crud-routes`, and the local `git stash` it came from | Backup only, never merge |
 
-`main` is at 1bad710. The old branches for PRs #1 to #11 are all merged and could be deleted (ask first). The remote branch `add-claude-github-actions-…` came from the Claude GitHub App's setup PR (#3).
+`main` is at 1bad710. The old branches for PRs #1 to #11 are all merged and could be deleted, and the stash could be dropped now that the backup branch holds it (ask first). The remote branch `add-claude-github-actions-…` came from the Claude GitHub App's setup PR (#3).
 
 **PR #12 follow-up:** Auto-fix (the desktop app's CI and review-comment watcher) was on in the old chat. A new chat should bind PR #12 and turn Auto-fix on again, if wanted.
 
@@ -26,17 +26,28 @@ This file lets a new Claude Code chat continue the project without the old conve
    - crisis wording shipped as a draft on the owner's instance, and reviewed by someone qualified before any public release;
    - multi-user instances off until enabled.
 3. **Merge PR #12.** It's docs only, so it can merge before or after these decisions. Merging it also puts `CLAUDE.md` on `main`.
+   - Optionally, first add the `claude-review` label for a full review, which uses Pro usage.
+   - The raw stress-test data in `docs/brain-dump/eval/runs/` (about 4 MB, local paths scrubbed) becomes public with it. It could be dropped if the owner prefers.
 4. **A license.** `package.json` says ISC, but there's no LICENSE file. That's Brain dump PR 1's job, but the owner picks the license.
 5. **Later, for Phase 4 (AI sidebar sources):**
-   - Scan on a timer or on demand.
-   - Which source comes first: GitHub mentions or Outlook.
+   - Scan on a timer or on demand. Recommended: on demand first.
+   - Which source comes first. Recommended: GitHub mentions.
+   - Outlook needs a free Azure app registration with `Mail.Read` for personal accounts. Claude walks the owner through it.
    - Before Phase 5: whether the owner's Slack workspace lets members install apps. To check, create an app at api.slack.com/apps with the `search:read` user scope and try Install to Workspace.
 
    Brain dump's spec settles whose Anthropic key is used: the owner's own Console key, billed per use and separate from the Pro plan.
 6. **Owner-only account chores:**
    - Confirm that usage credits are off in claude.ai settings, so reaching the plan limit pauses reviews instead of charging. This was never confirmed.
    - Renew the `CLAUDE_CODE_OAUTH_TOKEN` repository secret before it expires, around 2027-11-18, using `claude setup-token`.
-7. **The real-token test of Phase 2.** The owner pastes their own GitHub token into their own instance; Claude must never handle it. Advice given: a classic token with the `repo` scope covers private repositories, and no scopes covers public ones only.
+7. **The real-token test of Phase 2.** Claude must never handle the token. Steps for the owner:
+   - Run `npm run db:dev` and `npm run dev`, then create the owner account.
+   - Click Connect GitHub and paste their own token.
+   - Close or unassign an issue, click Sync GitHub, and check the board.
+
+   Token advice given:
+   - A classic token with only `repo` for private repositories, or no scopes for public ones only.
+   - A fine-grained token with read-only Issues also works, but covers one owner.
+   - About 90 days' expiry, and authorize it for SSO organizations.
 
 ## 3. Next work for Claude
 
@@ -57,6 +68,11 @@ In order, once the owner says go:
      - take a worry's `first_step` only from the person's own words;
      - a sub-step of an existing card becomes an `attach`.
    - The judges' full notes are in `brain-dump/eval/runs/workflow-results/r2-blind-judges-all-sets.json`.
+   - Run `overlap.py` (see the eval README's "Rerunning it") before grading any new version. Don't trust a reviser's own changelog: `changes-v3.md` needed corrections.
+   - Smaller spec questions the judges raised, to settle while building PRs 6 and 11:
+     - whether venting about a card counts as a mention;
+     - whether list lines may add facts to a matching card or only mark it "related";
+     - whether a worry kept as a question is acceptable.
 5. **Small things, any time (ask first for workflow changes):**
    - Markdown-only PRs, including changes to the reviewers' own `.claude/**/*.md`, are never reviewed automatically. The fix is the skip rule at `.github/workflows/claude-code-review.yml:78`. A PR that changes that file isn't reviewed itself, and the change only takes effect once merged.
    - On the next real PR review, check that the summary's "No tests changed for:" line appears only when server files changed without test changes. PR #11 changed this, and a synthetic test never reproduced the original stray line.
@@ -87,6 +103,8 @@ In order, once the owner says go:
   - [`docs/code-review.md`](code-review.md): the review team.
   - [`docs/brain-dump/README.md`](brain-dump/README.md): the index of the spec, research, designs, prompt and stress test.
 - **PR descriptions:** `gh pr view <n>` for #1 to #12. They explain each change and how it was tested.
+- **Review cost:** the reviews so far cost $0.07 to $0.57 each at nominal API prices. Check `/usage` now and then.
 - **On the owner's machine only, not in the repo:**
+  - `.claude/handoff-notes.local.md` (git-ignored): the full consolidated notes from the old chat. It has dates, commit SHAs, every decision with its rationale, the CI debugging history and the research facts, plus local paths and notes on the owner's other projects, which is why it isn't committed. Read it when this file isn't enough.
   - Claude Code's memory notes for this folder, which a new chat in the same folder loads automatically.
   - The old chat's full transcript, a 24 MB JSONL file in Claude Code's project folder. It's searchable if something here turns out to be missing.

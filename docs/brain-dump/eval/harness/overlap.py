@@ -1,7 +1,9 @@
 # Overfitting check: lists 2- to 4-word phrases, names and numbers that a prompt
 # shares with the test dumps, so a revision can be checked for copied test wording.
 # Usage: python3 -I overlap.py <work>/design <prompt.txt>
-# Add heldout2-cases.json to the file list below to check against held-out set 2 too.
+# <work>/design holds the case files under their working names (see ../README.md, "Rerunning it"):
+# test-cases.json = cases/original.json, heldout-cases.json = cases/heldout-1.json.
+# Add heldout2-cases.json (cases/heldout-2.json) to the file list below to check held-out set 2 too.
 import json, re, sys
 design = sys.argv[1]
 prompt = open(sys.argv[2]).read()

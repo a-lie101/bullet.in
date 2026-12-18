@@ -123,7 +123,19 @@ Every Haiku output, judge verdict, blind key and workflow script is in [`runs/`]
 
 ## Rerunning it
 
-The scripts expect a working folder with `design/`, holding the case files and `system-prompt-vN.txt`, and `runs/`.
+The scripts expect a working folder with `design/` and `runs/`. They use the file names from the original working folder, so set one up like this:
+
+```bash
+mkdir -p work/design work/runs
+cp docs/brain-dump/eval/cases/original.json work/design/test-cases.json
+cp docs/brain-dump/eval/cases/heldout-1.json work/design/heldout-cases.json
+cp docs/brain-dump/eval/cases/heldout-2.json work/design/heldout2-cases.json
+cp docs/brain-dump/prompt/system-prompt-v*.txt docs/brain-dump/eval/harness/* work/
+mv work/system-prompt-v*.txt work/design/
+cd work
+```
+
+Run the steps below from `work/`. Pass a case file other than `test-cases.json` as `build-inputs.mjs`'s second argument, for example `node build-inputs.mjs design heldout2-cases.json heldout2-built.json`. Before grading a new prompt version, run `python3 -I overlap.py design design/system-prompt-vN.txt` to catch test wording copied into the prompt.
 
 1. Build the request inputs:
    - `node build-inputs.mjs design test-cases.json cases-built.json` builds segments (spec §6.1 stage B), the board block and the run context with its calendar.
