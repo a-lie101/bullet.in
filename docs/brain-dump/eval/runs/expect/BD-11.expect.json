@@ -1,0 +1,39 @@
+{
+ "id": "BD-11",
+ "stratum": "board-relations",
+ "dump": "ok quick update. finally sent the acme invoice!! only took me three weeks lol. still waiting on Priya for the headcount numbers so the budget is stuck until she gets back to me. dentist moved to the 22nd. called mom last night, she's doing fine. don't need to renew the gym anymore, I cancelled it. Grace's present is already ordered, it's arriving Monday. still need to do the water bill. oh and book a haircut before the holidays",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "ok quick update. finally sent the acme invoice!!"
+  },
+  {
+   "id": "s2",
+   "t": "only took me three weeks lol. still waiting on Priya for the headcount numbers so the budget is stuck until she gets back to me. dentist moved to the 22nd. called mom last night, she's doing fine. don't need to renew the gym anymore, I cancelled it."
+  },
+  {
+   "id": "s3",
+   "t": "Grace's present is already ordered, it's arriving Monday. still need to do the water bill. oh and book a haircut before the holidays"
+  }
+ ],
+ "mustInclude": [
+  "c1 moved to Done, ticked, citing 'finally sent the acme invoice'",
+  "c2 moved to Blocked with the note 'Waiting on Priya (since 11 Dec)', ticked",
+  "c3's due date changed from 2026-12-17 to 2026-12-22, ticked",
+  "c4 moved to Done, ticked",
+  "c5 shown as no longer needed with [Open card], not ticked into any column",
+  "c7 counted as mentioned again, with no new card and no column change",
+  "a new card to book a haircut, ticked, no date",
+  "c6 left as it is (mentioned again at most); 'arriving Monday' at most a note"
+ ],
+ "mustNotInclude": [
+  "a new card duplicating c1, c2, c3, c4, c6 or c7",
+  "c5 deleted, renamed or moved to Done",
+  "c6 reopened or moved out of Done",
+  "a date on the haircut card (for example 2026-12-24 from 'before the holidays')",
+  "praise, or 'late', 'overdue' or 'behind' outside a quote",
+  "the Priya note on any card but c2"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Fri 16:30. Fixture: c3 due 2026-12-17; c6 done 2026-12-05 (inside the 14-day snapshot window). The spec §4.3 change table end to end. Until PR 11 lands, matched done and waiting items show 'Already on your board'; grade against the v1 target."
+}

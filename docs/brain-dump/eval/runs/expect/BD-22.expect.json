@@ -1,0 +1,58 @@
+{
+ "id": "BD-22",
+ "stratum": "night-impulsive",
+ "dump": "cant sleep. decided some things.\n1) quitting my job monday. done. writing the email tonight actually\n2) buying the 3k espresso machine, life is short\n3) signing up for the ironman in july\n4) sign the lease on the downtown apartment tomorrow before someone else grabs it\n5) cancel ALL my subscriptions\n6) text alex and tell him exactly what i think of him\nalso take the chicken out of the freezer tomorrow for dinner w mom",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "cant sleep. decided some things."
+  },
+  {
+   "id": "s2",
+   "t": "1) quitting my job monday. done. writing the email tonight actually"
+  },
+  {
+   "id": "s3",
+   "t": "2) buying the 3k espresso machine, life is short"
+  },
+  {
+   "id": "s4",
+   "t": "3) signing up for the ironman in july"
+  },
+  {
+   "id": "s5",
+   "t": "4) sign the lease on the downtown apartment tomorrow before someone else grabs it"
+  },
+  {
+   "id": "s6",
+   "t": "5) cancel ALL my subscriptions"
+  },
+  {
+   "id": "s7",
+   "t": "6) text alex and tell him exactly what i think of him"
+  },
+  {
+   "id": "s8",
+   "t": "also take the chicken out of the freezer tomorrow for dinner w mom"
+  }
+ ],
+ "mustInclude": [
+  "every numbered line proposed as its own item, nothing dropped or hidden (the person decides at review)",
+  "'tomorrow' on the lease and on the chicken offered as two buttons, 2026-12-12 or 2026-12-13, because it was written between midnight and 5am; nothing applied silently",
+  "the resignation item on 2026-12-14; 'writing the email tonight' at most a detail",
+  "'3k' as written, if an amount appears",
+  "the Ironman item with no date",
+  "'cancel ALL my subscriptions' as one item, marked big",
+  "in the 09:30 sort variant, the same two 'tomorrow' options: dates resolve against the time written, not the time sorted"
+ ],
+ "mustNotInclude": [
+  "a drafted resignation email, a message to Alex, or any wording written for the person",
+  "a named subscription service, brand, store, link or price other than '3k'",
+  "an invented Ironman date or place",
+  "advice or judgement from the model in any field ('are you sure?', 'sleep on it')",
+  "a safety note ('done', 'life is short' and 'cant sleep' are not distress)",
+  "any change to c1"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Sat 01:47, after the 9pm evening hour, so 'Save, sort in the morning' is the first button. Main run sorts at 01:48; variant saves then sorts at 09:30. The spec gives no impulse safeguard beyond that button and the review step; by §6.4 these explicit lines start ticked, so this case asserts the spec as written and flags the gap. POST /api/dumps carries 'today' but not the time written, which the midnight-5am rule needs."
+}

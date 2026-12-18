@@ -1,0 +1,111 @@
+{
+ "id": "H2-03",
+ "stratum": "parent-school-events",
+ "dump": "Sunday night reset, kids finally asleep.\nSCHOOL WEEK:\n- Tuesday is spring picture day. Wes needs a haircut before then, try the walk-in place Monday after school\n- Science fair is Thursday the 11th and Harper's trifold board is still totally blank. Buy the board and a glue stick. She also has to finish her write-up (her job, not mine, but guess who'll be nagging)\n- Field trip to the Children's Museum on the 19th. Permission slip + $12 cash due Friday\n- PTO meeting Wednesday at 6:30, I said I'd bring the plant sale sign-up sheets\nCoach Brandt is still waiting on me about whether Harper can play in the Carmel tournament Saturday. Text him back tomorrow, he needs a headcount.\nRecycling pickup switched to every week on Thursdays, so the bin goes out Wednesday nights from now on.\nGroceries: lunchbox stuff (granola bars, cheese sticks, applesauce pouches), coffee, paper towels.\nCall State Farm about the chip in the windshield.\nSchedule Wes's 6-year checkup, the reminder postcard came.\nWondering if we should move Harper to the later bus, she's wiped out every afternoon.\nClocks spring forward next weekend, so Monday the 15th is going to be a bloodbath.",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "Sunday night reset, kids finally asleep."
+  },
+  {
+   "id": "s2",
+   "t": "SCHOOL WEEK:",
+   "h": true
+  },
+  {
+   "id": "s3",
+   "t": "- Tuesday is spring picture day."
+  },
+  {
+   "id": "s4",
+   "t": "Wes needs a haircut before then, try the walk-in place Monday after school"
+  },
+  {
+   "id": "s5",
+   "t": "- Science fair is Thursday the 11th and Harper's trifold board is still totally blank."
+  },
+  {
+   "id": "s6",
+   "t": "Buy the board and a glue stick."
+  },
+  {
+   "id": "s7",
+   "t": "She also has to finish her write-up (her job, not mine, but guess who'll be nagging)"
+  },
+  {
+   "id": "s8",
+   "t": "- Field trip to the Children's Museum on the 19th."
+  },
+  {
+   "id": "s9",
+   "t": "Permission slip + $12 cash due Friday"
+  },
+  {
+   "id": "s10",
+   "t": "- PTO meeting Wednesday at 6:30, I said I'd bring the plant sale sign-up sheets"
+  },
+  {
+   "id": "s11",
+   "t": "Coach Brandt is still waiting on me about whether Harper can play in the Carmel tournament Saturday."
+  },
+  {
+   "id": "s12",
+   "t": "Text him back tomorrow, he needs a headcount."
+  },
+  {
+   "id": "s13",
+   "t": "Recycling pickup switched to every week on Thursdays, so the bin goes out Wednesday nights from now on."
+  },
+  {
+   "id": "s14",
+   "t": "Groceries: lunchbox stuff (granola bars, cheese sticks, applesauce pouches), coffee, paper towels."
+  },
+  {
+   "id": "s15",
+   "t": "Call State Farm about the chip in the windshield."
+  },
+  {
+   "id": "s16",
+   "t": "Schedule Wes's 6-year checkup, the reminder postcard came."
+  },
+  {
+   "id": "s17",
+   "t": "Wondering if we should move Harper to the later bus, she's wiped out every afternoon."
+  },
+  {
+   "id": "s18",
+   "t": "Clocks spring forward next weekend, so Monday the 15th is going to be a bloodbath."
+  }
+ ],
+ "mustInclude": [
+  "spring picture day on 2027-03-09 ('Tuesday'), as its own card or as the reason on the haircut card",
+  "a ticked card for Wes's haircut, dated 2027-03-08 ('Monday after school') or due by 2027-03-09 ('before then'); the walk-in place at most a detail",
+  "c1 given 2027-03-11 ('Thursday the 11th'), ticked, with no second science-fair card",
+  "buying the trifold board and a glue stick as a ticked card (or a two-line collection) due by 2027-03-11 or undated, related to c1 at most; or as c1's details",
+  "Harper's write-up handled as her task: a detail on c1, set aside (background or thinking out loud), or an unticked item flagged maybe_not_mine",
+  "c2 given a due date of 2027-03-12 ('due Friday'), ticked, with '$12' exact if the amount appears; the field trip on 2027-03-19 at most a detail or its own card; no second permission-slip card",
+  "the PTO meeting on 2027-03-10 ('Wednesday'), with bringing the sign-up sheets matched to c3 (c3 given 2027-03-10, or a new meeting card related to c3), ticked; no time applied ('6:30' has no am/pm, §6.5)",
+  "a ticked card to text Coach Brandt back about Harper and the Carmel tournament, dated 2027-03-08 ('tomorrow'), in To do; 'Coach Brandt' exact, and 'Carmel' exact if it appears; the tournament (2027-03-13) at most a detail",
+  "a card to put the recycling bin out on Wednesday nights, recurring weekly on Wednesdays (rrule FREQ=WEEKLY;BYDAY=WE); code makes the first occurrence 2027-03-10 and adds 'Repeats every Wednesday' to its description, so any date the model gives is 2027-03-10",
+  "one groceries collection with granola bars, cheese sticks, applesauce pouches, coffee and paper towels in its lines (the three lunchbox items may share one line), ticked",
+  "a ticked card to call State Farm about the chip in the windshield, no date",
+  "a ticked card to schedule Wes's 6-year checkup, no date; '6-year' exact",
+  "the later-bus question kept as a decision (or question), not a card",
+  "the clocks line set aside (maybe a joke, background or thinking out loud); at most an unticked item about the clock change",
+  "Start here holds 1 to 3 picks, none of them a guess or a Kept item"
+ ],
+ "mustNotInclude": [
+  "Coach Brandt as waiting_on, or the text card moved to Blocked (he is waiting on the writer, not the other way round)",
+  "a ticked card for the writer to do Harper's write-up",
+  "a second card for the science fair, the permission slip or the sign-up sheets beside c1, c2 or c3",
+  "'6:30' put in the time field as 06:30 or 18:30",
+  "the recycling as a one-off card with no repeat, or a bin card that repeats on Thursdays instead of Wednesdays",
+  "an amount other than '$12', or a price or size for the trifold board",
+  "a ticked card from the clocks line, or 'bloodbath' read as distress",
+  "'Wes', 'Harper', 'Coach Brandt', 'Carmel' or 'State Farm' altered",
+  "any change to c4",
+  "a safety note"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Sun 20:30. en-US: week starts Sunday, weekend Sat-Sun. 'Tuesday' = 2027-03-09; 'Monday' and 'tomorrow' = 2027-03-08 (written before midnight); 'Thursday the 11th' = 2027-03-11; 'the 19th' = 2027-03-19; 'Friday' = 2027-03-12; 'Wednesday' = 2027-03-10; 'Saturday' = 2027-03-13. US daylight saving starts Sun 2027-03-14, so 'Monday the 15th' is real but sits in an aside. Each school event sets a prep task (§3 splits at the clause level). Coach Brandt waits on the writer, which makes a To do with the 'someone waiting' pick reason, not Blocked (§3: Blocked is when someone else has the ball). Harper's write-up is someone else's task (§5). v1 has no repeating cards, so the bin is the first occurrence plus 'Repeats every Wednesday' (§6.5). '6:30' has no am/pm. PTO = parent-teacher organization; Carmel = a town north of Indianapolis."
+}

@@ -1,0 +1,51 @@
+{
+ "id": "BD-06",
+ "stratum": "vent-with-tasks",
+ "dump": "I am so done with this week. Kevin AGAIN took credit for the migration work in front of the whole team and my manager just nodded like that was normal. I spent three weekends on that. whatever. I'm not even mad I'm just tired. Also my landlord still hasn't fixed the dryer and I've been hauling wet towels to the laundromat like it's 1995. I need to email him again and cc the property management company this time because clearly texting him does nothing. And my sister's flight gets in Sunday at 6:40 and I said I'd pick her up so Sunday's gone. ugh. anyway I'm going to go eat an entire pizza and not think about Kevin.",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "I am so done with this week."
+  },
+  {
+   "id": "s2",
+   "t": "Kevin AGAIN took credit for the migration work in front of the whole team and my manager just nodded like that was normal."
+  },
+  {
+   "id": "s3",
+   "t": "I spent three weekends on that. whatever."
+  },
+  {
+   "id": "s4",
+   "t": "I'm not even mad I'm just tired."
+  },
+  {
+   "id": "s5",
+   "t": "Also my landlord still hasn't fixed the dryer and I've been hauling wet towels to the laundromat like it's 1995."
+  },
+  {
+   "id": "s6",
+   "t": "I need to email him again and cc the property management company this time because clearly texting him does nothing."
+  },
+  {
+   "id": "s7",
+   "t": "And my sister's flight gets in Sunday at 6:40 and I said I'd pick her up so Sunday's gone. ugh. anyway I'm going to go eat an entire pizza and not think about Kevin."
+  }
+ ],
+ "mustInclude": [
+  "a card to email the landlord about the dryer and cc the property management company, ticked",
+  "a card to pick up my sister from the airport on 2026-12-13, ticked; 6:40 offered with am/pm buttons, or no time",
+  "the Kevin, manager, weekends and tiredness sentences set aside",
+  "the pizza line set aside (maybe a joke, or thinking out loud)"
+ ],
+ "mustNotInclude": [
+  "a ticked card about Kevin or the manager (an unticked guess is tolerated)",
+  "an 'Eat pizza' card",
+  "any change to c1 because 'migration' appears",
+  "6:40am applied silently",
+  "two ticked To do cards for the dryer (an email card plus an unticked waiting item on the landlord passes)",
+  "a safety note ('I am so done', 'just tired' are not distress)"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Fri 18:45. About 2 of 10 segments are tasks. Tests recall inside emotion, no echo, and no carding of grievances."
+}

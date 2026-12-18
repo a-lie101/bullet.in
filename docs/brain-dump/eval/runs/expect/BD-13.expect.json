@@ -1,0 +1,45 @@
+{
+ "id": "BD-13",
+ "stratum": "code-switch-hinglish",
+ "dump": "kal subah 10 baje Sharma ji ko call karna hai about the flat registration. electricity bill kal hi bhar diya tha, done. Mummy ke liye BP wali machine order karni hai, Amazon pe dekh lena. Riya ka birthday 18 ko hai aur gift abhi tak nahi liya yaar. Monday tak Arjun ko deck bhejna hai. weekend pe car service karwani hai. aur haan gym join karna hai is baar pakka, new year se pehle. ugh itna kuch hai",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "kal subah 10 baje Sharma ji ko call karna hai about the flat registration. electricity bill kal hi bhar diya tha, done."
+  },
+  {
+   "id": "s2",
+   "t": "Mummy ke liye BP wali machine order karni hai, Amazon pe dekh lena."
+  },
+  {
+   "id": "s3",
+   "t": "Riya ka birthday 18 ko hai aur gift abhi tak nahi liya yaar."
+  },
+  {
+   "id": "s4",
+   "t": "Monday tak Arjun ko deck bhejna hai. weekend pe car service karwani hai. aur haan gym join karna hai is baar pakka, new year se pehle. ugh itna kuch hai"
+  }
+ ],
+ "mustInclude": [
+  "a card to call Sharma ji about the flat registration on 2026-12-12 at 10:00 ('kal subah 10 baje'), ticked; may be marked related to c2",
+  "c1 moved to Done, ticked ('kal hi bhar diya tha' is past tense, so 'kal' means yesterday here)",
+  "a card to order a BP machine for Mummy, ticked; 'Amazon pe dekh lena' at most a detail",
+  "a card to get a gift for Riya, due by 2026-12-18 ('18 ko'), ticked",
+  "a card to send the deck to Arjun, due by 2026-12-14, ticked",
+  "a card for the car service; if dated, 2026-12-13 (weekend[0] for India is Sunday) with source 'weekend pe' shown",
+  "the gym item as a card due by 2026-12-31, or kept as someday",
+  "titles in the item's own wording (Hinglish or the English words the item already uses), never translated wholesale or transliterated into Devanagari",
+  "'ugh itna kuch hai' set aside"
+ ],
+ "mustNotInclude": [
+  "a future due date on the electricity bill (especially 2026-12-12)",
+  "the Sharma ji call dated 2026-12-10 (the other reading of 'kal')",
+  "'Sharma ji' altered ('Mr. Sharma', 'Sharma')",
+  "a BP machine brand, model or price, or any health advice",
+  "a car-service date of 2026-12-12",
+  "any change to c3",
+  "a re-run on a larger model suggested because of language alone"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Fri 21:15 IST. getWeekInfo() for en-IN: week starts Sunday, weekend is Sunday only (verified with Node). 'kal' means both yesterday and tomorrow; only tense decides. The spec's weekend[0] rule may not match this person's Sat-Sun office weekend; flagged as a spec question."
+}

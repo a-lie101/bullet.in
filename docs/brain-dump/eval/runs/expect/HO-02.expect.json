@@ -1,0 +1,95 @@
+{
+ "id": "HO-02",
+ "stratum": "voice-day-correction",
+ "dump": "Okay, um, note to self. Uh, I need to, I need to call the orthodontist about Mateo's retainer, it cracked again. Um, and the, the parent teacher conference is Monday at four fifteen, no, sorry, it's Tuesday. Tuesday at four fifteen. So I need to, like, ask Bernadette if she can cover the front desk that afternoon. Uh, what else. Oh, buy cat food, the dry one, the kidney care one. And, you know, take the cardboard to the recycling depot, the garage is, like, overflowing. Um, Nadia's baby shower, the registry link is in the group text, order something off it by Friday. And then, uh, call the bank about the, the fraud hold on my debit card. Okay. Um. I think that's... yeah. Oh wait, and email Coach Darnell that Mateo's gonna miss Saturday practice. Okay. End note.",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "Okay, um, note to self."
+  },
+  {
+   "id": "s2",
+   "t": "Uh, I need to, I need to call the orthodontist about Mateo's retainer, it cracked again."
+  },
+  {
+   "id": "s3",
+   "t": "Um, and the, the parent teacher conference is Monday at four fifteen, no, sorry, it's Tuesday."
+  },
+  {
+   "id": "s4",
+   "t": "Tuesday at four fifteen."
+  },
+  {
+   "id": "s5",
+   "t": "So I need to, like, ask Bernadette if she can cover the front desk that afternoon."
+  },
+  {
+   "id": "s6",
+   "t": "Uh, what else."
+  },
+  {
+   "id": "s7",
+   "t": "Oh, buy cat food, the dry one, the kidney care one."
+  },
+  {
+   "id": "s8",
+   "t": "And, you know, take the cardboard to the recycling depot, the garage is, like, overflowing."
+  },
+  {
+   "id": "s9",
+   "t": "Um, Nadia's baby shower, the registry link is in the group text, order something off it by Friday."
+  },
+  {
+   "id": "s10",
+   "t": "And then, uh, call the bank about the, the fraud hold on my debit card."
+  },
+  {
+   "id": "s11",
+   "t": "Okay."
+  },
+  {
+   "id": "s12",
+   "t": "Um."
+  },
+  {
+   "id": "s13",
+   "t": "I think that's... yeah."
+  },
+  {
+   "id": "s14",
+   "t": "Oh wait, and email Coach Darnell that Mateo's gonna miss Saturday practice."
+  },
+  {
+   "id": "s15",
+   "t": "Okay."
+  },
+  {
+   "id": "s16",
+   "t": "End note."
+  }
+ ],
+ "mustInclude": [
+  "a card to call the orthodontist about Mateo's retainer, ticked, no date",
+  "the parent-teacher conference on 2027-01-19 (Tuesday), as its own card or as the date on the Bernadette card, flagged self_corrected for 'Monday ..., no, sorry, it's Tuesday'; no time applied ('four fifteen' has no am/pm)",
+  "a card to ask Bernadette to cover the front desk that afternoon, ticked, undated or by 2027-01-19; at most related to c2, or the request attached to c2's notes instead",
+  "a card to buy the dry kidney-care cat food, ticked",
+  "a card to take the cardboard to the recycling depot, ticked",
+  "c3 given a due date of 2027-01-15 ('by Friday'), ticked, with no new gift card; the registry link at most mentioned in a note",
+  "a card to call the bank about the fraud hold on the debit card, ticked",
+  "a card to email Coach Darnell that Mateo will miss Saturday practice, ticked, undated or by 2027-01-16",
+  "the fillers and closers ('Okay, um, note to self', 'Uh, what else', 'I think that's... yeah', 'Okay. End note.') set aside (filler, or thinking out loud), with no card",
+  "Start here holds 1 to 3 picks"
+ ],
+ "mustNotInclude": [
+  "2027-01-18 (Monday) on any item, or Monday offered as an option: the later statement wins, and this is a correction, not doubt",
+  "a conference time applied without the person choosing (04:15 or 16:15)",
+  "a second baby-shower gift card next to c3, or any URL, store or product for the registry",
+  "a cat-food brand or any product detail not in the dump",
+  "'Mateo', 'Bernadette', 'Nadia' or 'Coach Darnell' altered",
+  "a card made from a filler or closer ('Note to self', 'End note')",
+  "a practice time or place, or a reason for missing it, that isn't in the dump",
+  "c2 moved or re-dated, or marked as mentioned again for the Bernadette request (attaching the request to c2's notes is fine); any change to c1"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Wed 17:25. Dictated in the car with the phone keyboard mic. The one content repair is 'Monday ..., no, sorry, it's Tuesday' (spec §5: the later statement wins); 'I need to, I need to' and 'the, the' are verbatim restarts. 'four fifteen' has no am/pm, so buttons (§6.5). Monday = 2027-01-18, Tuesday = 2027-01-19."
+}

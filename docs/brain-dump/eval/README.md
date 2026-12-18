@@ -117,6 +117,10 @@ Things the judges found in the spec, not the prompt, and now fixed there:
 
 The judges also raised an open point: a clause set aside inside a segment that a task cites (for example "which is so rude of me" after "text Marcus back") can't be expressed. The spec accepts this, since the clause never appears anywhere.
 
+## Raw data
+
+Every Haiku output, judge verdict, blind key and workflow script is in [`runs/`](runs/README.md), so the tables above can be rechecked or rejudged without rerunning Haiku.
+
 ## Rerunning it
 
 The scripts expect a working folder with `design/`, holding the case files and `system-prompt-vN.txt`, and `runs/`.

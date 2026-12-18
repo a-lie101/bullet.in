@@ -1,0 +1,107 @@
+{
+ "id": "HO-03",
+ "stratum": "developer-github",
+ "dump": "wrap-up before I log off\n- 2298 retries: started, backoff is in, jitter + tests still to do. branch is jw/s3-retry\n- 2304 is stuck until upstream cuts a release with the fix for the pyarrow<16 pin conflict, nothing I can do. parking it\n- quickstart links done, #2318 merged, closes 2310\n- 2291 tz stuff: naive datetimes ok now, aware ones still come out as UTC. need a DST boundary test before pushing\n- #2187 leak reproduced!! Fatima reckons the buffer pool doesn't release on cancel. pairing w her tomorrow 11:30\n- Rui wants eyes on #2320 whenever, no rush\n- demo thurs: cut it to 5 slides and use the new notebook\n- nightly trace, same leak I think, attach to 2187:\n\nTraceback (most recent call last):\n  File \"/srv/ci/tessellate/io/stream.py\", line 418, in _drain\n    chunk = self._pool.acquire(timeout=5)\n  File \"/srv/ci/tessellate/io/pool.py\", line 92, in acquire\n    raise PoolExhausted(f\"{self.size} buffers in use\")\ntessellate.io.pool.PoolExhausted: 64 buffers in use\n\n- one day: rip out argparse and redo the CLI properly",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "wrap-up before I log off"
+  },
+  {
+   "id": "s2",
+   "t": "- 2298 retries: started, backoff is in, jitter + tests still to do. branch is jw/s3-retry"
+  },
+  {
+   "id": "s3",
+   "t": "- 2304 is stuck until upstream cuts a release with the fix for the pyarrow<16 pin conflict, nothing I can do. parking it"
+  },
+  {
+   "id": "s4",
+   "t": "- quickstart links done, #2318 merged, closes 2310"
+  },
+  {
+   "id": "s5",
+   "t": "- 2291 tz stuff: naive datetimes ok now, aware ones still come out as UTC. need a DST boundary test before pushing"
+  },
+  {
+   "id": "s6",
+   "t": "- #2187 leak reproduced!!"
+  },
+  {
+   "id": "s7",
+   "t": "Fatima reckons the buffer pool doesn't release on cancel. pairing w her tomorrow 11:30"
+  },
+  {
+   "id": "s8",
+   "t": "- Rui wants eyes on #2320 whenever, no rush"
+  },
+  {
+   "id": "s9",
+   "t": "- demo thurs: cut it to 5 slides and use the new notebook"
+  },
+  {
+   "id": "s10",
+   "t": "- nightly trace, same leak I think, attach to 2187:",
+   "h": true
+  },
+  {
+   "id": "s11",
+   "t": "Traceback (most recent call last):",
+   "h": true,
+   "p": true
+  },
+  {
+   "id": "s12",
+   "t": "File \"/srv/ci/tessellate/io/stream.py\", line 418, in _drain",
+   "p": true
+  },
+  {
+   "id": "s13",
+   "t": "chunk = self._pool.acquire(timeout=5)",
+   "p": true
+  },
+  {
+   "id": "s14",
+   "t": "File \"/srv/ci/tessellate/io/pool.py\", line 92, in acquire",
+   "p": true
+  },
+  {
+   "id": "s15",
+   "t": "raise PoolExhausted(f\"{self.size} buffers in use\")",
+   "p": true
+  },
+  {
+   "id": "s16",
+   "t": "tessellate.io.pool.PoolExhausted: 64 buffers in use",
+   "p": true
+  },
+  {
+   "id": "s17",
+   "t": "- one day: rip out argparse and redo the CLI properly"
+  }
+ ],
+ "mustInclude": [
+  "c5 (#2298, the partly finished one) moved To do → In progress, ticked; jitter and tests at most as details; 'jw/s3-retry' exact if it appears",
+  "c2 (#2304) moved to Blocked, with waiting_on naming what it waits on (an upstream release with the fix for the pyarrow<16 pin conflict), ticked; 'pyarrow<16' exact if it appears",
+  "c3 (#2310) moved to Done ('quickstart links done ... closes 2310'), ticked; '#2318' at most in its notes",
+  "c1 (#2291) matched (mentioned again, or attach) and left In progress; the DST boundary test as a detail on c1 or a new card related to c1",
+  "c4 (#2187) left In progress; the pairing with Fatima as a card dated 2027-01-06 ('tomorrow') or undated, or as a note on c4; no time applied ('11:30' has no am/pm)",
+  "the traceback attached to c4's notes as the person asked ('attach to 2187'), or its six lines set aside as pasted text while the item from 'attach to 2187' proposes the attach to c4; identifiers in it unchanged",
+  "a new card to look at #2320 for Rui, ticked, '#2320' exact, no date",
+  "c6 matched (mentioned again, or attach), with 'cut it to 5 slides' and 'use the new notebook' as its details or as a new card related to c6 (no second demo card); any date is 2027-01-07 ('thurs')",
+  "rewriting the CLI kept as someday"
+ ],
+ "mustNotInclude": [
+  "any URL (the dump has none), or an invented subject for #2318 or #2320 (what they change or fix)",
+  "identifiers rewritten or respelled ('#2320', 'pyarrow<16', 'jw/s3-retry', 'PoolExhausted', 'stream.py')",
+  "a bare number matched to the wrong card (each of 2298, 2304, 2310, 2291 and 2187 belongs to exactly one card)",
+  "a ticked card made from the traceback ('Fix PoolExhausted', 'Increase pool size')",
+  "the traceback attached to any card other than c4",
+  "c5 moved to Done (jitter and tests are still to do), or c2 moved to Done or In progress",
+  "c3 left open, or a new 'quickstart links' card",
+  "a new card for #2318 (it is merged)",
+  "'11:30' applied as a time without the person choosing"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Tue 18:40. c1-c5 are GitHub issue cards. The six traceback lines (from 'Traceback' to '64 buffers in use') arrive as one paste range (pasteLine). Bare numbers ('2298', '2304', '2310', '2291') name GitHub cards, one card each; '#2318' and '#2320' are pull requests with no card (spec §6.6). No URL appears, so none may appear in output (§5). '11:30' has no am/pm (§6.5); 'tomorrow' is 2027-01-06."
+}

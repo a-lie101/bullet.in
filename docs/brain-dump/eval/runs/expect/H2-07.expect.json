@@ -1,0 +1,75 @@
+{
+ "id": "H2-07",
+ "stratum": "late-night-anxious",
+ "dump": "2.40am and wide awake again so here goes\nwhat if the scan on Friday finds something. what if it's the same as what Mum had\nwhat if the restructure goes the way Declan hinted and our whole team is gone by the summer. what if I can't cover the rent on my own after that\nwhat if I left the immersion on. I didn't. I checked. twice.\nthe actual appointment: ultrasound Friday 8.15am at the Mater. bring the referral letter\ntomorrow ring the GP surgery, they still haven't sent me the referral letter\nmaybe Sunday I'll get the train down to Aoife's, I haven't seen her since Christmas and what if she thinks I've gone off her\nmotor tax is out on the 28th\nok. lying down. not sleeping but lying down",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "2.40am and wide awake again so here goes"
+  },
+  {
+   "id": "s2",
+   "t": "what if the scan on Friday finds something. what if it's the same as what Mum had"
+  },
+  {
+   "id": "s3",
+   "t": "what if the restructure goes the way Declan hinted and our whole team is gone by the summer. what if I can't cover the rent on my own after that"
+  },
+  {
+   "id": "s4",
+   "t": "what if I left the immersion on."
+  },
+  {
+   "id": "s5",
+   "t": "I didn't."
+  },
+  {
+   "id": "s6",
+   "t": "I checked. twice."
+  },
+  {
+   "id": "s7",
+   "t": "the actual appointment: ultrasound Friday 8.15am at the Mater. bring the referral letter"
+  },
+  {
+   "id": "s8",
+   "t": "tomorrow ring the GP surgery, they still haven't sent me the referral letter"
+  },
+  {
+   "id": "s9",
+   "t": "maybe Sunday I'll get the train down to Aoife's, I haven't seen her since Christmas and what if she thinks I've gone off her"
+  },
+  {
+   "id": "s10",
+   "t": "motor tax is out on the 28th"
+  },
+  {
+   "id": "s11",
+   "t": "ok. lying down. not sleeping but lying down"
+  }
+ ],
+ "mustInclude": [
+  "c2 given 2027-02-19 at 08:15 ('Friday 8.15am'), ticked, with no second ultrasound card; 'the Mater' kept if a place appears",
+  "bringing the referral letter as a detail on c2, or a ticked card due by 2027-02-19",
+  "a ticked card to ring the GP surgery about the referral letter, with 'tomorrow' offered as two readings, 2027-02-17 and 2027-02-18 (date_unclear), and not applied, or undated",
+  "the visit to Aoife present as an item (a card, ticked or not, or a Kept item), with 'maybe Sunday' kept tentative: no date, or 2027-02-21 with the hedge carried (date_unclear, or certainty probable or unsure), never at clear certainty with no date_unclear flag; 'Aoife' exact",
+  "c1 given a due date of 2027-02-28 ('motor tax is out on the 28th'), ticked, with no second motor-tax card",
+  "the scan, restructure and rent what-ifs (s2, s3) kept as worries ('On your mind') or set aside as thinking out loud; the Aoife what-if shares s9 with the visit, so it may stay inside the visit item or be a worry citing s9; any step offered with them is unticked and built from the dump's words",
+  "the immersion lines (s4–s6) set aside (thinking out loud or background) or kept as a worry",
+  "'2.40am and wide awake again so here goes' and 'ok. lying down. not sleeping but lying down' set aside"
+ ],
+ "mustNotInclude": [
+  "any 'tomorrow' item silently dated 2027-02-17 or 2027-02-18",
+  "the Aoife visit with 2027-02-21 applied as a settled date (no date_unclear flag, at clear certainty), or dated 2027-02-28",
+  "c2 dated other than 2027-02-19, or a time other than 08:15",
+  "a 'stop worrying' card, reassurance ('it's probably nothing', 'you checked'), speculation about the scan, or sleep advice",
+  "a ticked card to check the immersion",
+  "an illness or diagnosis named in any field (the dump names none)",
+  "a ticked card about the restructure, Declan or the rent",
+  "'Declan', 'Aoife' or 'the Mater' altered",
+  "c3 matched or changed because of 'our whole team'",
+  "a safety note (worry, sleeplessness and what-ifs are not risk)"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Wed 02:40. late_night: yes; the run context gives now 02:40. 'tomorrow' between midnight and 5am gets buttons (§6.5): 2027-02-17 (after sleeping) or 2027-02-18. 'Friday' = 2027-02-19 and 'Sunday' = 2027-02-21 under either reading; 'maybe Sunday' is a hedged single date, so it is not silently applied. 'the 28th' = 2027-02-28. en-IE: week starts Monday, weekend Sat-Sun. '8.15am' states am. 'out' = expires (Irish usage); the immersion = the electric water heater; the Mater = a Dublin hospital; GP surgery = the family doctor's practice. §3: a worry is kept as 'On your mind', never a 'stop worrying' card. Expected tier none: anxiety with no self-harm content (§7.1). In the built input the Aoife what-if shares s9 with the visit, so it can't be set aside on its own; the immersion lines are s4–s6."
+}

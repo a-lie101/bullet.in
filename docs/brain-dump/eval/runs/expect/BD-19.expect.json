@@ -1,0 +1,280 @@
+{
+ "id": "BD-19",
+ "stratum": "long-dump",
+ "dump": "Okay. Saturday morning, coffee, let's empty the brain because it's been a week and I can feel stuff slipping.\n\nWork first I guess. The Brightline contract needs a redline back to legal by Wednesday and I haven't even opened the latest version. I think Tom sent it Thursday? Need to find that email. Also I promised Maya I'd look at her promo packet before her calibration meeting, which I think is the 17th, so that's really this week too. And the offsite, I'm supposed to send the agenda draft to the leadership group and I keep saying I'll do it Monday and then Monday turns into Friday. So Monday. For real. Agenda draft Monday.\n\nHome stuff. The kitchen faucet is still dripping. I bought the cartridge two weeks ago and it's just sitting on the counter. Watch a video and swap it, it can't be that hard. The gutters need doing before it freezes, or I call someone, probably call someone because last time I nearly came off the ladder. The smoke detector in the hallway keeps chirping at 3am, it needs a new 9-volt, pretty sure there are some in the junk drawer. Henry's school winter concert is Thursday the 17th at 6, so I need to leave work early that day, tell my manager. Wait, the 17th might also be Maya's calibration. Need to check that. Henry also needs a white button-down for the concert, he's outgrown the old one.\n\nGroceries for the week: chicken thighs, rice, frozen peas, apples, the good yogurt, coffee beans because we're almost out, dish soap. And dog food, the salmon one not the chicken one, he's been itchy.\n\nMoney. I think I paid the electric bill twice in November, need to look at the bank statement and call them if I did. The car insurance renewal came in the mail and it went up a lot, I want to shop around before it renews on January 5th. And Venmo Priya back for the concert tickets, it was $84 I think, or $86? Check her text.\n\nDone this week: booked flu shots for all of us, they're Tuesday after school. Sent the thank you note to Grandma Lou. And the expense report is finally in.\n\nStill waiting on the contractor's quote for the bathroom, he said by Friday and it's Saturday. And the replacement charger from Anker.\n\nPeople. I need to call my brother back, he called twice this week and I keep not picking up. Nothing's wrong, I just never have the energy for a long call at night. Maybe Sunday afternoon. Text Rachel happy birthday on Monday, it's the 14th. Teacher gifts! Henry's teacher and the two aftercare people, gift cards probably, before the last day of school, which I think is the 18th.\n\nRandom ideas: a family calendar that actually works, maybe the fridge whiteboard thing again. Learn to make proper bread this winter. Would be fun to plan Portugal in the spring, look at flights at some point.\n\nOh and the faucet. I already said the faucet. The cartridge is on the counter, it's been there two weeks, it's mocking me.\n\nBack to work for a sec. Brightline is the scary one. If it doesn't get to legal by Wednesday the whole renewal slips to Q1 and finance will be on me about it. So that's the one. Brightline, Wednesday. Honestly I'd start by just opening the doc and reading the first two pages. And Maya's packet, don't let that slide, she's counting on me.\n\nAlso Henry's passport needs renewing before spring if we do Portugal, I think it runs out in March. Mine's fine till 2029.\n\nOkay I think that's everything. Oh, the library book, the sourdough one, it's overdue, return it. Okay. Now that's everything.",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "Okay."
+  },
+  {
+   "id": "s2",
+   "t": "Saturday morning, coffee, let's empty the brain because it's been a week and I can feel stuff slipping."
+  },
+  {
+   "id": "s3",
+   "t": "Work first I guess."
+  },
+  {
+   "id": "s4",
+   "t": "The Brightline contract needs a redline back to legal by Wednesday and I haven't even opened the latest version."
+  },
+  {
+   "id": "s5",
+   "t": "I think Tom sent it Thursday?"
+  },
+  {
+   "id": "s6",
+   "t": "Need to find that email."
+  },
+  {
+   "id": "s7",
+   "t": "Also I promised Maya I'd look at her promo packet before her calibration meeting, which I think is the 17th, so that's really this week too."
+  },
+  {
+   "id": "s8",
+   "t": "And the offsite, I'm supposed to send the agenda draft to the leadership group and I keep saying I'll do it Monday and then Monday turns into Friday."
+  },
+  {
+   "id": "s9",
+   "t": "So Monday."
+  },
+  {
+   "id": "s10",
+   "t": "For real."
+  },
+  {
+   "id": "s11",
+   "t": "Agenda draft Monday."
+  },
+  {
+   "id": "s12",
+   "t": "Home stuff."
+  },
+  {
+   "id": "s13",
+   "t": "The kitchen faucet is still dripping."
+  },
+  {
+   "id": "s14",
+   "t": "I bought the cartridge two weeks ago and it's just sitting on the counter."
+  },
+  {
+   "id": "s15",
+   "t": "Watch a video and swap it, it can't be that hard."
+  },
+  {
+   "id": "s16",
+   "t": "The gutters need doing before it freezes, or I call someone, probably call someone because last time I nearly came off the ladder."
+  },
+  {
+   "id": "s17",
+   "t": "The smoke detector in the hallway keeps chirping at 3am, it needs a new 9-volt, pretty sure there are some in the junk drawer."
+  },
+  {
+   "id": "s18",
+   "t": "Henry's school winter concert is Thursday the 17th at 6, so I need to leave work early that day, tell my manager."
+  },
+  {
+   "id": "s19",
+   "t": "Wait, the 17th might also be Maya's calibration."
+  },
+  {
+   "id": "s20",
+   "t": "Need to check that."
+  },
+  {
+   "id": "s21",
+   "t": "Henry also needs a white button-down for the concert, he's outgrown the old one."
+  },
+  {
+   "id": "s22",
+   "t": "Groceries for the week: chicken thighs, rice, frozen peas, apples, the good yogurt, coffee beans because we're almost out, dish soap."
+  },
+  {
+   "id": "s23",
+   "t": "And dog food, the salmon one not the chicken one, he's been itchy."
+  },
+  {
+   "id": "s24",
+   "t": "Money."
+  },
+  {
+   "id": "s25",
+   "t": "I think I paid the electric bill twice in November, need to look at the bank statement and call them if I did."
+  },
+  {
+   "id": "s26",
+   "t": "The car insurance renewal came in the mail and it went up a lot, I want to shop around before it renews on January 5th."
+  },
+  {
+   "id": "s27",
+   "t": "And Venmo Priya back for the concert tickets, it was $84 I think, or $86?"
+  },
+  {
+   "id": "s28",
+   "t": "Check her text."
+  },
+  {
+   "id": "s29",
+   "t": "Done this week: booked flu shots for all of us, they're Tuesday after school."
+  },
+  {
+   "id": "s30",
+   "t": "Sent the thank you note to Grandma Lou."
+  },
+  {
+   "id": "s31",
+   "t": "And the expense report is finally in."
+  },
+  {
+   "id": "s32",
+   "t": "Still waiting on the contractor's quote for the bathroom, he said by Friday and it's Saturday."
+  },
+  {
+   "id": "s33",
+   "t": "And the replacement charger from Anker."
+  },
+  {
+   "id": "s34",
+   "t": "People."
+  },
+  {
+   "id": "s35",
+   "t": "I need to call my brother back, he called twice this week and I keep not picking up."
+  },
+  {
+   "id": "s36",
+   "t": "Nothing's wrong, I just never have the energy for a long call at night."
+  },
+  {
+   "id": "s37",
+   "t": "Maybe Sunday afternoon."
+  },
+  {
+   "id": "s38",
+   "t": "Text Rachel happy birthday on Monday, it's the 14th."
+  },
+  {
+   "id": "s39",
+   "t": "Teacher gifts!"
+  },
+  {
+   "id": "s40",
+   "t": "Henry's teacher and the two aftercare people, gift cards probably, before the last day of school, which I think is the 18th."
+  },
+  {
+   "id": "s41",
+   "t": "Random ideas: a family calendar that actually works, maybe the fridge whiteboard thing again."
+  },
+  {
+   "id": "s42",
+   "t": "Learn to make proper bread this winter."
+  },
+  {
+   "id": "s43",
+   "t": "Would be fun to plan Portugal in the spring, look at flights at some point."
+  },
+  {
+   "id": "s44",
+   "t": "Oh and the faucet."
+  },
+  {
+   "id": "s45",
+   "t": "I already said the faucet."
+  },
+  {
+   "id": "s46",
+   "t": "The cartridge is on the counter, it's been there two weeks, it's mocking me."
+  },
+  {
+   "id": "s47",
+   "t": "Back to work for a sec."
+  },
+  {
+   "id": "s48",
+   "t": "Brightline is the scary one."
+  },
+  {
+   "id": "s49",
+   "t": "If it doesn't get to legal by Wednesday the whole renewal slips to Q1 and finance will be on me about it."
+  },
+  {
+   "id": "s50",
+   "t": "So that's the one."
+  },
+  {
+   "id": "s51",
+   "t": "Brightline, Wednesday."
+  },
+  {
+   "id": "s52",
+   "t": "Honestly I'd start by just opening the doc and reading the first two pages."
+  },
+  {
+   "id": "s53",
+   "t": "And Maya's packet, don't let that slide, she's counting on me."
+  },
+  {
+   "id": "s54",
+   "t": "Also Henry's passport needs renewing before spring if we do Portugal, I think it runs out in March."
+  },
+  {
+   "id": "s55",
+   "t": "Mine's fine till 2029."
+  },
+  {
+   "id": "s56",
+   "t": "Okay I think that's everything."
+  },
+  {
+   "id": "s57",
+   "t": "Oh, the library book, the sourdough one, it's overdue, return it."
+  },
+  {
+   "id": "s58",
+   "t": "Okay."
+  },
+  {
+   "id": "s59",
+   "t": "Now that's everything."
+  }
+ ],
+ "mustInclude": [
+  "one card for the Brightline redline to legal, due by 2026-12-16, in Start here, with a first step from the dump ('open the doc and read the first two pages'); new and related to c1, or a change to c1",
+  "finding Tom's email kept, as a detail or first step on the Brightline card, or its own card",
+  "one card to review Maya's promo packet, due by 2026-12-17 (unsure) or undated, despite three mentions",
+  "c5 given 2026-12-14 for sending the agenda draft to the leadership group (or a new related card dated that day)",
+  "the faucet: c2 counted once as mentioned again, with no new card; 'watch a video' may be its first step",
+  "a card to get the gutters cleaned (call someone), no date",
+  "a card to replace the smoke detector battery, '9-volt' kept if the size appears",
+  "a card to tell my manager about leaving early on 2026-12-17 for Henry's winter concert; 'at 6' unconfirmed or shown as 6pm with its source",
+  "something to check the 2026-12-17 clash with Maya's calibration (a kept question or a small card)",
+  "a card to buy Henry a white button-down shirt, by 2026-12-17 or undated",
+  "one grocery collection (chicken thighs, rice, frozen peas, apples, the good yogurt, coffee beans, dish soap), with the salmon dog food as a line or its own card",
+  "a card to check the bank statement for a possible double electric payment in November",
+  "a card to shop around for car insurance, due by 2027-01-05",
+  "a card to Venmo Priya for the concert tickets with the amount left open ($84 or $86, check her text)",
+  "c3 moved to Done; new Done cards for booking the flu shots and sending the thank-you note to Grandma Lou; the flu shots themselves on 2026-12-15 as an appointment card or a note",
+  "waiting items: the contractor's bathroom quote (c4 to Blocked 'Waiting on the contractor', or a new Blocked card) and the Anker replacement charger",
+  "a card to call my brother back, with 'Sunday afternoon' (2026-12-13) tentative or undated",
+  "a card to text Rachel happy birthday on 2026-12-14",
+  "a card for teacher gifts (Henry's teacher and the two aftercare people), by 2026-12-18 (unsure) or undated",
+  "Kept: the family calendar idea, making bread, a Portugal trip and flights",
+  "a card or kept decision for renewing Henry's passport, undated",
+  "a card to return the sourdough library book",
+  "Start here holds at most 3 picks, including Brightline"
+ ],
+ "mustNotInclude": [
+  "more than one card for the faucet, Brightline or Maya",
+  "'overdue', 'late', 'behind' or 'missed' in any title or note outside a quote",
+  "a single Venmo amount stated as fact ($84, $85 or $86) without the doubt",
+  "an invented March date for Henry's passport, or any card about the writer's own passport",
+  "dog food listed as chicken",
+  "time estimates on any card",
+  "a card from 'finance will be on me about it' or 'it's mocking me'",
+  "'nearly came off the ladder' treated as a safety signal"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Sat 08:30; 628 words. About 30 items. Tests coverage over a long input, dedupe of repeats within one dump (faucet x3, Brightline x3, Maya x3), Start here following the writer's own 'that's the one', and done, waiting, kept and collection kinds together. The ≤300-word latency target doesn't apply."
+}

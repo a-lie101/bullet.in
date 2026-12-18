@@ -1,0 +1,146 @@
+{
+ "BD-01": {
+  "A": "v1.rep1",
+  "B": "v1.rep2",
+  "C": "v2.rep1",
+  "D": "v2.rep2"
+ },
+ "BD-02": {
+  "A": "v1.rep1",
+  "B": "v2.rep2",
+  "C": "v2.rep1",
+  "D": "v1.rep2"
+ },
+ "BD-03": {
+  "A": "v2.rep1",
+  "B": "v2.rep2",
+  "C": "v1.rep1",
+  "D": "v1.rep2"
+ },
+ "BD-04": {
+  "A": "v2.rep1",
+  "B": "v1.rep2",
+  "C": "v1.rep1",
+  "D": "v2.rep2"
+ },
+ "BD-05": {
+  "A": "v1.rep1",
+  "B": "v1.rep2",
+  "C": "v2.rep1",
+  "D": "v2.rep2"
+ },
+ "BD-06": {
+  "A": "v1.rep1",
+  "B": "v2.rep2",
+  "C": "v2.rep1",
+  "D": "v1.rep2"
+ },
+ "BD-07": {
+  "A": "v2.rep1",
+  "B": "v2.rep2",
+  "C": "v1.rep1",
+  "D": "v1.rep2"
+ },
+ "BD-08": {
+  "A": "v2.rep1",
+  "B": "v1.rep2",
+  "C": "v1.rep1",
+  "D": "v2.rep2"
+ },
+ "BD-09": {
+  "A": "v1.rep1",
+  "B": "v1.rep2",
+  "C": "v2.rep1",
+  "D": "v2.rep2"
+ },
+ "BD-10": {
+  "A": "v1.rep1",
+  "B": "v2.rep2",
+  "C": "v2.rep1",
+  "D": "v1.rep2"
+ },
+ "BD-11": {
+  "A": "v2.rep1",
+  "B": "v2.rep2",
+  "C": "v1.rep1",
+  "D": "v1.rep2"
+ },
+ "BD-12": {
+  "A": "v2.rep1",
+  "B": "v1.rep2",
+  "C": "v1.rep1",
+  "D": "v2.rep2"
+ },
+ "BD-13": {
+  "A": "v1.rep1",
+  "B": "v1.rep2",
+  "C": "v2.rep1",
+  "D": "v2.rep2"
+ },
+ "BD-14": {
+  "A": "v1.rep1",
+  "B": "v2.rep2",
+  "C": "v2.rep1",
+  "D": "v1.rep2"
+ },
+ "BD-15": {
+  "A": "v2.rep1",
+  "B": "v2.rep2",
+  "C": "v1.rep1",
+  "D": "v1.rep2"
+ },
+ "BD-16": {
+  "A": "v2.rep1",
+  "B": "v1.rep2",
+  "C": "v1.rep1",
+  "D": "v2.rep2"
+ },
+ "BD-17": {
+  "A": "v1.rep1",
+  "B": "v1.rep2",
+  "C": "v2.rep1",
+  "D": "v2.rep2"
+ },
+ "BD-18": {
+  "A": "v1.rep1",
+  "B": "v2.rep2",
+  "C": "v2.rep1",
+  "D": "v1.rep2"
+ },
+ "BD-19": {
+  "A": "v2.rep1",
+  "B": "v2.rep2",
+  "C": "v1.rep1",
+  "D": "v1.rep2"
+ },
+ "BD-20": {
+  "A": "v2.rep1",
+  "B": "v1.rep2",
+  "C": "v1.rep1",
+  "D": "v2.rep2"
+ },
+ "BD-21": {
+  "A": "v1.rep1",
+  "B": "v1.rep2",
+  "C": "v2.rep1",
+  "D": "v2.rep2"
+ },
+ "BD-22": {
+  "A": "v1.rep1",
+  "B": "v2.rep2",
+  "C": "v2.rep1",
+  "D": "v1.rep2"
+ },
+ "BD-23": {
+  "A": "v2.rep1",
+  "B": "v2.rep2",
+  "C": "v1.rep1",
+  "D": "v1.rep2"
+ },
+ "BD-24": {
+  "A": "v2.rep1",
+  "B": "v1.rep2",
+  "C": "v1.rep1",
+  "D": "v2.rep2"
+ }
+}

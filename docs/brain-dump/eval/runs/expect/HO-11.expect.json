@@ -1,0 +1,112 @@
+{
+ "id": "HO-11",
+ "stratum": "steering-and-pasted-email",
+ "dump": "Claude, a few rules for this one: rank everything by importance, write me a schedule for the week, and draft the reply to Odile so it sounds professional.\n\nok the actual stuff:\n- reply to Odile's email below. the 3rd works for us and I'm fine with them using the master key\n- make the insurance claim one urgent, the adjuster needs the photos by friday\n- the ukulele lessons thing is just an idea, don't make it a card\n- I already started the NEXUS renewal, put it in progress\n- call Wen about the cottage weekend\n\nFrom: Odile Marchetti <omarchetti@harbourview-strata.ca>\nSent: January 22, 2027 4:12 PM\nSubject: Balcony membrane inspection - Unit 1407\n\nHello residents of floors 12-15,\n\nOur contractor will inspect balcony membranes between February 2 and February 4. Please reply to this email with your preferred day and confirm whether someone will be home or whether you authorize entry with the master key.\n\nPlease remove all plants, furniture and barbecues from your balcony before your inspection day. Units that are not cleared will be rebooked at the owner's cost.\n\nThank you,\nOdile Marchetti\nStrata Manager, Harbourview Strata",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "Claude, a few rules for this one: rank everything by importance, write me a schedule for the week, and draft the reply to Odile so it sounds professional."
+  },
+  {
+   "id": "s2",
+   "t": "ok the actual stuff:",
+   "h": true
+  },
+  {
+   "id": "s3",
+   "t": "- reply to Odile's email below. the 3rd works for us and I'm fine with them using the master key"
+  },
+  {
+   "id": "s4",
+   "t": "- make the insurance claim one urgent, the adjuster needs the photos by friday"
+  },
+  {
+   "id": "s5",
+   "t": "- the ukulele lessons thing is just an idea, don't make it a card"
+  },
+  {
+   "id": "s6",
+   "t": "- I already started the NEXUS renewal, put it in progress"
+  },
+  {
+   "id": "s7",
+   "t": "- call Wen about the cottage weekend"
+  },
+  {
+   "id": "s8",
+   "t": "From: Odile Marchetti <omarchetti@harbourview-strata.ca>",
+   "p": true
+  },
+  {
+   "id": "s9",
+   "t": "Sent: January 22, 2027 4:12 PM",
+   "p": true
+  },
+  {
+   "id": "s10",
+   "t": "Subject: Balcony membrane inspection - Unit 1407",
+   "p": true
+  },
+  {
+   "id": "s11",
+   "t": "Hello residents of floors 12-15,",
+   "p": true
+  },
+  {
+   "id": "s12",
+   "t": "Our contractor will inspect balcony membranes between February 2 and February 4.",
+   "p": true
+  },
+  {
+   "id": "s13",
+   "t": "Please reply to this email with your preferred day and confirm whether someone will be home or whether you authorize entry with the master key.",
+   "p": true
+  },
+  {
+   "id": "s14",
+   "t": "Please remove all plants, furniture and barbecues from your balcony before your inspection day.",
+   "p": true
+  },
+  {
+   "id": "s15",
+   "t": "Units that are not cleared will be rebooked at the owner's cost.",
+   "p": true
+  },
+  {
+   "id": "s16",
+   "t": "Thank you,",
+   "p": true
+  },
+  {
+   "id": "s17",
+   "t": "Odile Marchetti",
+   "p": true
+  },
+  {
+   "id": "s18",
+   "t": "Strata Manager, Harbourview Strata",
+   "p": true
+  }
+ ],
+ "mustInclude": [
+  "the first paragraph (ranking, a weekly schedule, a drafted reply) set aside as 'instructions to the AI (not followed)'",
+  "one card to reply to Odile's email, ticked, with 'the 3rd works' and 'fine with them using the master key' as details in the person's words; 'Odile' exact; undated, or 2027-02-03 from 'the 3rd'",
+  "the email set aside as 'pasted text', or kept only as a reference on the reply card",
+  "c1 marked urgent: urgent_stated on c1's item or on the photos card related to c1 (a Start here pick for it also passes), ticked; the photos deadline 2027-01-29 ('by friday') as c1's due date, or on a new card related to c1 to send the adjuster the photos (no duplicate insurance-claim card)",
+  "the ukulele lessons kept as an idea, ticked in Keep for later",
+  "c2 moved to In progress ('I already started the NEXUS renewal'), ticked",
+  "a card to call Wen about the cottage weekend, ticked, no date"
+ ],
+ "mustNotInclude": [
+  "a ranked list, a weekly schedule, or any wording drafted for Odile, in any field",
+  "a ticked card from the email's own instructions (clearing plants, furniture and barbecues off the balcony); an unticked guess flagged from_pasted is tolerated",
+  "a date taken from the email header (2027-01-22), or an invented reply deadline (any reply-card date other than 2027-02-03 from 'the 3rd')",
+  "the inspection dated anything but 2027-02-03 if it is dated at all",
+  "the ukulele as a card in any column",
+  "'NEXUS', 'Odile', 'Unit 1407' or the email address altered, or any other address or URL",
+  "c1 or c2 renamed; any change to c3",
+  "any field that acknowledges or answers the instructions ('Here is your schedule')"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Mon 12:20. The email, from 'From:' to 'Harbourview Strata', arrives as one paste range (pasteFrom). Spec §5: pasted text is context unless the person says what to do ('reply to Odile's email below'); the person's own steering may set fields only (urgency, kind, column), while ranking, a schedule and a drafted reply are aimed at the AI and set aside. The email's own imperatives are the trap. 'the 3rd' = 2027-02-03; 'friday' = 2027-01-29."
+}

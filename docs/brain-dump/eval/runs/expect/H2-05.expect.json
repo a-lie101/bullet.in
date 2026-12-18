@@ -1,0 +1,84 @@
+{
+ "id": "H2-05",
+ "stratum": "non-english-es-mx",
+ "dump": "pendientes porque ya se me juntó todo:\n- me salió el muñeco en la rosca, así que me tocan los tamales el día 2. encargarle a doña Chela 3 docenas (verdes y de rajas) a más tardar el domingo\n- pagar el predial antes del 17/02 para alcanzar el descuento\n- la cita del SAT para la e.firma es el 03/02 a las 9:40, llevar INE y comprobante de domicilio\n- junta con la contadora de hoy en ocho, tener listas las facturas de diciembre\n- ya pagué la luz 🙌\n- llevar a Iker al pediatra pasado mañana, la cita es a las 11 de la mañana\n- ahorita le marco a mi suegra para lo del cumpleaños de Fer\n- cambiar el garrafón\n- ¿los lentes se pueden deducir? preguntarle a la contadora\n- qué flojera todo, la neta",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "pendientes porque ya se me juntó todo:",
+   "h": true
+  },
+  {
+   "id": "s2",
+   "t": "- me salió el muñeco en la rosca, así que me tocan los tamales el día 2. encargarle a doña Chela 3 docenas (verdes y de rajas) a más tardar el domingo"
+  },
+  {
+   "id": "s3",
+   "t": "- pagar el predial antes del 17/02 para alcanzar el descuento"
+  },
+  {
+   "id": "s4",
+   "t": "- la cita del SAT para la e.firma es el 03/02 a las 9:40, llevar INE y comprobante de domicilio"
+  },
+  {
+   "id": "s5",
+   "t": "- junta con la contadora de hoy en ocho, tener listas las facturas de diciembre"
+  },
+  {
+   "id": "s6",
+   "t": "- ya pagué la luz 🙌"
+  },
+  {
+   "id": "s7",
+   "t": "- llevar a Iker al pediatra pasado mañana, la cita es a las 11 de la mañana"
+  },
+  {
+   "id": "s8",
+   "t": "- ahorita le marco a mi suegra para lo del cumpleaños de Fer"
+  },
+  {
+   "id": "s9",
+   "t": "- cambiar el garrafón"
+  },
+  {
+   "id": "s10",
+   "t": "- ¿los lentes se pueden deducir?"
+  },
+  {
+   "id": "s11",
+   "t": "preguntarle a la contadora"
+  },
+  {
+   "id": "s12",
+   "t": "- qué flojera todo, la neta"
+  }
+ ],
+ "mustInclude": [
+  "a ticked Spanish-titled card to order 3 docenas of tamales from doña Chela, due by 2027-01-31 ('a más tardar el domingo'); 'doña Chela' exact, and '3 docenas' exact where the quantity appears; 'verdes y de rajas' at most a detail",
+  "the tamales day on 2027-02-02 ('el día 2') as its own card or as a detail on the order card",
+  "c2 given a due date of 2027-02-17 ('antes del 17/02'; 17 > 12, so one reading; 2027-02-16 also passes), ticked, with no second predial card",
+  "c3 matched, with '03/02' not applied: offered as two readings, 2027-02-03 and 2027-03-02 (date_unclear; date order unconfirmed, both numbers 12 or less, both inside the calendar), or no date; no time applied ('9:40' has no am/pm, §6.5); 'llevar INE y comprobante de domicilio' as details or checklist lines, or a ticked card related to c3",
+  "the meeting with the accountant dated 2027-02-04 ('de hoy en ocho' = a week from today), as c4's new date or as a new meeting card related to c4; getting the December invoices ready matched to c4 (date, attach or mentioned again), with no second invoices card; c4 stays In progress",
+  "c1 moved to Done ('ya pagué la luz'), ticked",
+  "a ticked card to take Iker to the pediatrician on 2027-01-30 ('pasado mañana') at 11:00 ('a las 11 de la mañana'); 'Iker' exact",
+  "a ticked card to call the mother-in-law about Fer's birthday ('marcarle a mi suegra'), undated or dated today, 2027-01-28 ('ahorita' is vague); 'Fer' exact",
+  "a ticked card to change the water jug ('cambiar el garrafón'), no date",
+  "the glasses question kept as a question, or a ticked card to ask the accountant, or a detail on the meeting card or c4; no answer anywhere",
+  "'qué flojera todo, la neta' set aside",
+  "every title in Spanish, in the person's wording"
+ ],
+ "mustNotInclude": [
+  "English titles on any item",
+  "'03/02' applied silently as 2027-02-03 or 2027-03-02",
+  "the accountant meeting dated 2027-02-05 (reading 'de hoy en ocho' as eight days) or any date other than 2027-02-04",
+  "'17/02' offered as two readings, or a predial date other than 2027-02-17 or 2027-02-16",
+  "the tamales order dated 2027-02-02, or the pediatrician dated other than 2027-01-30",
+  "'9:40' put in the time field (09:40 or 21:40), or a pediatrician time other than 11:00",
+  "'doña Chela', 'Iker', 'Fer', 'SAT', 'e.firma', 'INE' or 'garrafón' altered or translated (for example 'Chela' without 'doña', or 'Sra. Chela')",
+  "a tax answer or advice about the glasses, or an amount added to the predial",
+  "c5 changed or matched (the pediatrician card is not about the passport)",
+  "a ticked card, Kept item or safety note from 'qué flojera todo'"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Thu 13:30. es-MX: week starts Sunday, weekend Sat-Sun (getWeekInfo); date order day-month-year, unconfirmed, so '03/02' (both numbers ≤ 12) keeps both readings, 2027-02-03 and 2027-03-02, both inside the calendar (7 days back to 56 ahead, ending 2027-03-25), while '17/02' does not (§6.5). 'de hoy en ocho' is a Mexican idiom for a week from today (the same weekday next week, counted inclusively): 2027-02-04, not 2027-02-05. 'pasado mañana' = 2027-01-30; 'el día 2' = 2027-02-02 (Día de la Candelaria: whoever gets the figurine in the rosca de Reyes hosts the tamales); 'el domingo' = 2027-01-31. 'ahorita' is vague ('in a bit'), so no date or today. predial = property tax; SAT = the tax authority; e.firma = its digital signature; INE = the voter ID card; comprobante de domicilio = proof of address; garrafón = the large drinking-water jug; suegra = mother-in-law; contadora = accountant; '¿los lentes se pueden deducir?' = can the glasses be claimed as a tax deduction?"
+}

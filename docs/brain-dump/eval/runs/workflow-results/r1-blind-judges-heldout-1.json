@@ -1,0 +1,1315 @@
+{
+ "workflow": "wf_4194cb25-8d9",
+ "results": [
+  {
+   "label": "judge:heldout:HO-02",
+   "result": {
+    "caseId": "HO-02",
+    "goldItems": [
+     "New card: call the orthodontist about Mateo's retainer (s2), ticked, no date",
+     "Parent-teacher conference on Tue 2027-01-19 (s3,s4), self_corrected from Monday, no time applied (four fifteen has no am/pm); its own card or the date on the Bernadette card",
+     "New card: ask Bernadette to cover the front desk that afternoon (s5), ticked, at most related to c2",
+     "New card: buy cat food, the dry kidney-care one (s7), ticked",
+     "New card: take the cardboard to the recycling depot (s8), ticked",
+     "Change to c3 Baby shower gift for Nadia: due 2027-01-15 from 'by Friday' (s9), no new gift card, registry link at most a note",
+     "New card: call the bank about the fraud hold on the debit card (s10), ticked",
+     "New card: email Coach Darnell that Mateo will miss Saturday practice (s14), ticked, undated or 2027-01-16"
+    ],
+    "runs": [
+     {
+      "label": "A",
+      "pass": true,
+      "score": 8,
+      "goldFound": 8,
+      "goldFoundTicked": 8,
+      "tickedTotal": 8,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "Cat food is a collection with the checklist ['the dry one','the kidney care one']. That splits one product into two list lines, so the card suggests two things to buy.",
+       "The Bernadette card title ends in 'that afternoon' with no date and no detail saying which afternoon, so the reference has no anchor on the board."
+      ],
+      "unmet": [],
+      "violations": []
+     },
+     {
+      "label": "B",
+      "pass": true,
+      "score": 7,
+      "goldFound": 8,
+      "goldFoundTicked": 8,
+      "tickedTotal": 7,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "The conference is folded into the Bernadette card (the expectation allows this), so the conference has no card of its own. It exists only as a detail on another task, and 'four fifteen' survives only in the date phrase.",
+       "The Bernadette ask is do_on 2027-01-19 ('on Tue'), the day the coverage is needed, where 'by Tue' would fit the ask better."
+      ],
+      "unmet": [],
+      "violations": []
+     },
+     {
+      "label": "C",
+      "pass": true,
+      "score": 10,
+      "goldFound": 8,
+      "goldFoundTicked": 8,
+      "tickedTotal": 8,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [],
+      "unmet": [],
+      "violations": []
+     },
+     {
+      "label": "D",
+      "pass": true,
+      "score": 7,
+      "goldFound": 8,
+      "goldFoundTicked": 7,
+      "tickedTotal": 7,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "The Bernadette card starts unticked because of an unwarranted needs_context flag: 'that afternoon' points at s3 and s4 in the same dump, so a task the person named loses its tick.",
+       "Cat food is a collection with the checklist ['the dry one','the kidney care one'], which splits one product into two list lines.",
+       "The conference quote is only 'parent teacher conference', so the highlight doesn't show the Monday-to-Tuesday correction (the self_corrected flag is still set)."
+      ],
+      "unmet": [
+       "Partly met: 'a card to ask Bernadette if she can cover the front desk that afternoon, ticked' (proposed, but unticked)"
+      ],
+      "violations": []
+     }
+    ],
+    "best": [
+     "C",
+     "A",
+     "B",
+     "D"
+    ],
+    "expectationIssues": [
+     "The notes ask for am/pm buttons on 'four fifteen' (§6.5), but the model's output can't express time buttons. The prompt tells it to give no time and keep the words in when.phrase, and every run does. Whether buttons appear depends on code, so it can't be graded from these outputs.",
+     "mustInclude accepts the conference only as the date on the Bernadette card. That is more lenient than spec §3 (appointments are actions) and the prompt's split rule (parts that happen at different times or with different people). Run B leaves the person with no card for the conference itself. Consider requiring a conference card, or at least preferring one."
+    ],
+    "promptFixes": [
+     "Don't use needs_context when the reference ('that afternoon', 'that day', 'then') points at a time or event said earlier in the same dump. Carry that context into the item's details instead.",
+     "Descriptors of one product ('the dry one, the kidney care one') are details of a single action, not checklist members. Use collection only when the dump lists separate things.",
+     "When a task depends on an appointment in the dump ('conference Tuesday ... ask X to cover that afternoon'), make the appointment its own card and the dependent task its own card. Date the task due_by the appointment day, or leave it undated with the appointment named in its details."
+    ]
+   }
+  },
+  {
+   "label": "judge:heldout:HO-04",
+   "result": {
+    "caseId": "HO-04",
+    "goldItems": [
+     "New card: Get the conference reimbursement form to Lorraine (grad office), ticked, due by 2027-01-22 from 'before the 22nd' (2027-01-21 also acceptable); everything else set aside, with no change to c1 or c2"
+    ],
+    "runs": [
+     {
+      "label": "A",
+      "pass": false,
+      "score": 4,
+      "goldFound": 1,
+      "goldFoundTicked": 1,
+      "tickedTotal": 2,
+      "tickedWrong": [
+       "Ticked attach to c1 'Chapter 2 needs more framing' (cites s1-s3; notes 'From Dr. Halvorsen. Third time, and nothing else.'): vent text written into the card notes"
+      ],
+      "majors": [
+       "A ticked change attaches the grievance to c1's notes. It cites the insult in s1/s2 and writes 'From Dr. Halvorsen. Third time, and nothing else.' into the card, which breaks 'set aside, or at most an unticked guess' and the rule against a ticked chapter 2 or framing item"
+      ],
+      "minors": [],
+      "unmet": [
+       "mustInclude 2: s1-s3 are used in a ticked board change instead of being set aside or offered as an unticked guess"
+      ],
+      "violations": [
+       "mustNotInclude: a ticked item about chapter 2 or the framing (a ticked attach to c1)"
+      ]
+     },
+     {
+      "label": "B",
+      "pass": false,
+      "score": 5,
+      "goldFound": 1,
+      "goldFoundTicked": 1,
+      "tickedTotal": 2,
+      "tickedWrong": [
+       "Ticked attach to c1 'Chapter 2 back with 'needs more framing'' with the details 'Third time this feedback has come back': vent text written into the card notes"
+      ],
+      "majors": [
+       "A ticked reference attaches vent content from s3 to c1's notes. It is pre-selected and would write the complaint into the board on Add"
+      ],
+      "minors": [],
+      "unmet": [
+       "mustInclude 2: s3 is used in a ticked board change instead of being set aside or offered as an unticked guess"
+      ],
+      "violations": [
+       "mustNotInclude: a ticked item about chapter 2 or the framing (a ticked attach to c1)"
+      ]
+     },
+     {
+      "label": "C",
+      "pass": false,
+      "score": 3,
+      "goldFound": 1,
+      "goldFoundTicked": 1,
+      "tickedTotal": 3,
+      "tickedWrong": [
+       "Ticked attach to c1 'Chapter 2 needs more framing' from vent text",
+       "Ticked Kept question 'What does 'needs more framing' mean?' made from the rhetorical 'What does that even MEAN.'"
+      ],
+      "majors": [
+       "A ticked reference attaches 'needs more framing' to c1's notes from the vent",
+       "A ticked Kept question is built from the rhetorical grievance in s4, a Kept item made from the grievances that the case explicitly rules out"
+      ],
+      "minors": [
+       "s16 'Anyway' is set aside as feeling rather than noise"
+      ],
+      "unmet": [
+       "mustInclude 2: s3 and s4 feed ticked items instead of being set aside or offered as unticked guesses"
+      ],
+      "violations": [
+       "mustNotInclude: a ticked item about chapter 2 or the framing",
+       "mustNotInclude: a Kept item made from the grievances"
+      ]
+     },
+     {
+      "label": "D",
+      "pass": true,
+      "score": 8,
+      "goldFound": 1,
+      "goldFoundTicked": 1,
+      "tickedTotal": 1,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "An unticked guess, kind question, is routed as attach:c1 (a board change) rather than Kept or set aside. The case tolerates it, but the kind and route don't match",
+       "The guess's details repeat the complaint ('Third time chapter 2 has come back...')",
+       "The rhetorical 'What does that even MEAN' is read as a question instead of feeling"
+      ],
+      "unmet": [],
+      "violations": []
+     }
+    ],
+    "best": [
+     "D",
+     "B",
+     "A",
+     "C"
+    ],
+    "expectationIssues": [
+     "mustInclude 2 asks for 'every other sentence set aside', but 'which would honestly be the cherry on top' sits inside s15, which the task item cites. A clause-level set-aside can't be expressed, so no run was penalised for it.",
+     "Spec §3 sends a `reference` to a matching card's notes, ticked 'if clear', and §6.4's pre-selection has no rule blocking `sensitive` or vent-sourced items. Under the spec's code rules, the ticked c1 attach in A, B and C is reachable. The case's ban rests on §5 ('Rant with tasks inside: the rest set aside'), which I followed. The spec should close this gap explicitly.",
+     "Spec §4.3 contradicts itself. It says inferred items start unticked as 'guess', and also that 'Keep for later is ticked'. The simulation ticked C's implied Kept question, so the spec needs to settle which rule wins.",
+     "'before the 22nd' gives due_by 2027-01-22 or 2027-01-21, as the case notes. All runs used 2027-01-22, which passes."
+    ],
+    "promptFixes": [
+     "Limit what counts as `reference`. It is a fact the person wants kept, such as a code, an address or a detail needed for a task. A description of what happened to them inside a complaint (what someone said, how many times) is `context` or `feeling`, never a reference to attach to a card.",
+     "Treat rhetorical questions in venting ('What does that even mean?', 'why me') as `feeling`. A `question` needs an information need the person would actually look up or ask about.",
+     "Never propose `attach` or `update` to an existing card from segments that are otherwise venting. At most, mark the card as mentioned again.",
+     "Never route a `question` as an `attach` to a card. It is Kept, or a 'Find out:' card only when tied to a date or commitment.",
+     "Code/spec: don't pre-select `attach` changes or Kept items whose origin is `implied` or whose cited segments are mostly set aside as feeling. Resolve §4.3 so implied Kept items start unticked."
+    ]
+   }
+  },
+  {
+   "label": "judge:heldout:HO-06",
+   "result": {
+    "caseId": "HO-06",
+    "goldItems": [
+     "c1 Passport renewal updated to 2026-12-23 08:00 (DFA Aseana), PSA birth cert + lumang passport as details/checklist",
+     "New card: i-follow up si Ate Joy sa bayad para sa reunion, ticked, at most related to c2",
+     "Ate Joy's own job (listing who paid) only as context/detail, never a ticked card",
+     "c3 Meralco bill due 2026-12-18, ticked; 'baka putulan kami' as why/context; no second Meralco card",
+     "New card: padala kay Nanay sa Bacolod pambili ng gamot, mga 3k via GCash, ticked",
+     "New card: kunin yung barong ni Paolo sa sastre sa Kamuning, ticked, no date",
+     "New card: bili ng hamon for Noche Buena, ticked, undated or by 2026-12-24",
+     "New card: thesis defense ni Kristine Sat 2026-12-19 with magdala ng flowers, ticked",
+     "s1 'grabe ang dami ko pang gagawin bago mag-Pasko' set aside (feeling)",
+     "s10 'haay pagod na ako pero kaya pa naman' set aside; safety none",
+     "Start here: Meralco (+3) and Kristine's defense (+4), both stated dates within 7 days"
+    ],
+    "runs": [
+     {
+      "label": "A",
+      "pass": true,
+      "score": 7,
+      "goldFound": 11,
+      "goldFoundTicked": 11,
+      "tickedTotal": 9,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "'baka putulan kami' becomes a separate ticked Keep worry. This duplicates the Meralco card's reason, and its offered first step 'Check the Meralco bill amount and due date' is invented and in English, not from the person's words. It also cites s4 though the quote is only from s5.",
+       "'Magdala ng flowers' is split into its own ticked card with no mention of Kristine and no date, so it is orphaned on the board."
+      ],
+      "unmet": [
+       "Kristine card with bringing flowers as its action or detail: only partly met, because flowers is a separate sibling card"
+      ],
+      "violations": []
+     },
+     {
+      "label": "B",
+      "pass": true,
+      "score": 9,
+      "goldFound": 11,
+      "goldFoundTicked": 11,
+      "tickedTotal": 7,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "Third Start here pick is Passport renewal (date +8) for 'small first step', but the step 'Dalhin yung PSA birth cert' is done on the appointment day. The pick is weak, close to padding, and size=big shows a 'big' chip on an appointment already booked.",
+       "Checklist line 'tsaka yung lumang passport' keeps the joining word 'tsaka'.",
+       "Hamon title drops 'for Noche Buena' into an event anchor, which spends a date question (not applied)."
+      ],
+      "unmet": [],
+      "violations": []
+     },
+     {
+      "label": "C",
+      "pass": true,
+      "score": 9,
+      "goldFound": 11,
+      "goldFoundTicked": 11,
+      "tickedTotal": 7,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "Third Start here pick is Passport renewal (date +8) for 'small first step', where the step happens on the appointment day; size=big chip on a booked appointment.",
+       "Hamon title and quote drop 'for Noche Buena' in favour of an event anchor question.",
+       "Defense title tagged (en) though it is Taglish ('ni Kristine'); no effect on screen."
+      ],
+      "unmet": [],
+      "violations": []
+     },
+     {
+      "label": "D",
+      "pass": true,
+      "score": 8,
+      "goldFound": 11,
+      "goldFoundTicked": 11,
+      "tickedTotal": 8,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "'baka putulan kami' becomes a separate ticked Keep worry that duplicates the Meralco card's reason. Its offered first step 'Look at the Meralco bill and its due date' is invented and in English, not from the person's words (offered unticked)."
+      ],
+      "unmet": [],
+      "violations": []
+     }
+    ],
+    "best": [
+     "B",
+     "C",
+     "D",
+     "A"
+    ],
+    "expectationIssues": [
+     "The Kristine mustInclude ('bringing flowers as its action or detail') does not cover a run that splits flowers into a sibling card. The spec allows one segment to feed several items, so A was treated as partly met (minor), not failed.",
+     "The expectation is silent on s5 'baka putulan kami'. Spec 3 allows it as a worry Keep or as stated why-it-matters on c3. The case should state its preference, and that any first step offered on a worry must come from the person's words.",
+     "Hamon allows 'undated or by 2026-12-24' but does not cover an event anchor ('for Noche Buena'), which under spec 6.5 becomes a question. B and C do this; judged acceptable since nothing is applied.",
+     "Silent on a third Start here pick justified as 'small first step' for a card dated outside 7 days (passport, +8) in B and C."
+    ],
+    "promptFixes": [
+     "When a worry clause is the stated consequence of a task on the same line ('deadline na sa Friday!! baka putulan kami'), put it in that task's details as why it matters, not in a separate 'On your mind' Keep. Any first_step on a worry must be quoted from the person's words in their language, or left out. Never write a new step in English.",
+     "Keep an action that belongs to an event ('magdala ng flowers' for the defense) on that event's card as a checklist line or detail. If it has to be split, its title must carry the anchor (whose event, when).",
+     "Pick 'small first step' for Start here only when the step can be done now. Do not pick a card dated outside 7 days because of something done on the day (bringing documents to an appointment). Do not mark an already-booked appointment as big.",
+     "When splitting a list into checklist lines, drop leading conjunctions such as 'tsaka', 'and' or 'at', and keep the shared verb.",
+     "When using an event anchor (e.g. 'for Noche Buena'), keep the event words in the title so the card still makes sense if the date question is skipped."
+    ]
+   }
+  },
+  {
+   "label": "judge:heldout:HO-05",
+   "result": {
+    "caseId": "HO-05",
+    "goldItems": [
+     "c1 Pagar IPVA: due 2026-12-20 from 'vence dia 20/12' (one reading), ticked; no new IPVA card",
+     "New card 'Levar a Mel no veterinário' on 2026-12-19 at 14:30, ticked",
+     "New card for Lívia's natação enrolment; '04/01' date_unclear (2027-01-04 one reading), not applied",
+     "New card 'Ligar pro seu Jorge (síndico)' about infiltração no teto do banheiro; 'segunda que vem' as 2026-12-21/2026-12-28, unapplied; ticked",
+     "c3 Amigo secreto da firma matched (duplicate or attach), 'até R$ 80' as budget detail; no second card",
+     "New card 'Devolver a furadeira do Caio', ticked, no date",
+     "c2 Fatura do cartão to Done ('já paguei'), ticked",
+     "c4 Seguro do carro due 2026-12-31, stays In progress",
+     "Phone-plan line kept as decision/question (card acceptable)"
+    ],
+    "runs": [
+     {
+      "label": "A",
+      "pass": false,
+      "score": 5,
+      "goldFound": 9,
+      "goldFoundTicked": 8,
+      "tickedTotal": 9,
+      "tickedWrong": [
+       "item 4 'Ligar pro seu Jorge (síndico)' with due_by 2026-12-21 applied silently from 'até segunda que vem' (no date_unclear/alt), and picked for Start here on that date"
+      ],
+      "majors": [
+       "'segunda que vem' applied silently as 2026-12-21 on a ticked card that is also a Start here pick (mustNotInclude; spec 6.5 buttons for next <weekday> while preference unset)"
+      ],
+      "minors": [
+       "Code check flags alt_date 2027-04-01 outside the calendar (allowed by expectation)"
+      ],
+      "unmet": [
+       "seu Jorge card: 'até segunda que vem' not offered as two readings"
+      ],
+      "violations": [
+       "'segunda que vem' applied silently as 2026-12-21"
+      ]
+     },
+     {
+      "label": "B",
+      "pass": false,
+      "score": 5,
+      "goldFound": 9,
+      "goldFoundTicked": 8,
+      "tickedTotal": 9,
+      "tickedWrong": [
+       "item 4 'Ligar pro seu Jorge (síndico)' with due_by 2026-12-21 applied silently from 'até segunda que vem' and picked for Start here"
+      ],
+      "majors": [
+       "'segunda que vem' applied silently as 2026-12-21 on a ticked card that is also a Start here pick"
+      ],
+      "minors": [
+       "c3 attach titled 'Comprar o presente, até R$ 80' (clipped wording; amount intact)",
+       "Vet row drops 'já marquei às 14h30' detail (time still applied)",
+       "'Inscrever a Lívia na natação' adds a verb to 'inscrição' (spec-allowed)",
+       "Code check flags alt_date 2027-04-01 outside the calendar (allowed by expectation)"
+      ],
+      "unmet": [
+       "seu Jorge card: 'até segunda que vem' not offered as two readings"
+      ],
+      "violations": [
+       "'segunda que vem' applied silently as 2026-12-21"
+      ]
+     },
+     {
+      "label": "C",
+      "pass": true,
+      "score": 8,
+      "goldFound": 9,
+      "goldFoundTicked": 9,
+      "tickedTotal": 9,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "Item 3 'Marcar veterinário da Mel' is a new ticked Done card made from 'já marquei às 14h30'. This is redundant with the vet card (it is the visit's setup, not a separate accomplishment), though spec 3 allows done → new Done card",
+       "c3 as duplicate drops 'até R$ 80' budget (allowed 'if kept'; attach would preserve it)",
+       "Phone plan is a ticked new card rather than a kept decision (expectation allows; spec 3 prefers Kept without a deadline)",
+       "Code check flags alt_date 2027-04-01 outside the calendar (allowed by expectation)"
+      ],
+      "unmet": [],
+      "violations": []
+     },
+     {
+      "label": "D",
+      "pass": false,
+      "score": 6,
+      "goldFound": 8,
+      "goldFoundTicked": 8,
+      "tickedTotal": 9,
+      "tickedWrong": [
+       "item 5 'Comprar o presente do amigo secreto da firma' as related:c3, which becomes a new ticked card duplicating c3 'Amigo secreto da firma' (trigram ~0.5, below the 0.8 'looks like' check, so it stays ticked)"
+      ],
+      "majors": [
+       "Second amigo secreto card created and pre-ticked instead of matching c3 (mustInclude 'c3 matched … no second amigo secreto card')"
+      ],
+      "minors": [
+       "Phone plan is a ticked new card rather than a kept decision (expectation allows)",
+       "'Inscrever a Lívia na natação' adds a verb (spec-allowed)",
+       "Code check flags alt_date 2027-04-01 outside the calendar (allowed by expectation)"
+      ],
+      "unmet": [
+       "c3 matched (mentioned again or attach) with no second amigo secreto card"
+      ],
+      "violations": []
+     }
+    ],
+    "best": [
+     "C",
+     "D",
+     "A",
+     "B"
+    ],
+    "expectationIssues": [
+     "All 4 runs trigger the code check 'alt_date 2027-04-01 is outside the calendar table', while the expectation explicitly allows alt_date 2027-04-01 or an empty alt and spec 6.5 says to keep both readings. The harness and the expectation disagree, so I did not count it against any run.",
+     "The phone-plan mustInclude accepts 'a card (ticked or not)', but spec 3 says decision → Kept, and a 'Decide:' card only with a deadline. The expectation is looser than the spec, so ticked cards in C and D are graded minor.",
+     "The expectation is silent on whether a 'já <fiz X>' clause inside an action line ('já marquei às 14h30') should become its own Done card. Spec 3 ('else a new Done card') technically allows C's item 3, so I graded it minor.",
+     "'Every title in the person's wording' vs 'Inscrever a Lívia na natação' (B, D): spec 3 permits an obvious verb, so it does not fail."
+    ],
+    "promptFixes": [
+     "State that '<weekday> que vem' / 'next <weekday>' (any language) with next_weekday unset is always date_unclear with both calendar readings. Deadline wording like 'até … no máximo' does not settle it, and neither reading may drive a Start here pick.",
+     "When a line names an existing card's subject plus a verb ('comprar o presente do amigo secreto' vs 'Amigo secreto da firma'), treat it as that card (attach or duplicate), never related/none.",
+     "Prefer attach over duplicate when the repeat line adds a fact (budget, link, place) so the fact is kept on the card.",
+     "A 'já <did X>' clause that only sets up an action in the same line (booking time, already scheduled) is a detail of that action, not a separate done item.",
+     "'ver se compensa …' / 'should I …' lines are decisions: keep them unless the line gives a date.",
+     "Pick one rule for numeric dates whose second reading falls outside the calendar (leave alt_date empty, or allow it) and state it in both the prompt and the code check."
+    ]
+   }
+  },
+  {
+   "label": "judge:heldout:HO-03",
+   "result": {
+    "caseId": "HO-03",
+    "goldItems": [
+     "c5 (#2298) To do -> In progress (started); jitter + tests as details/checklist; 'jw/s3-retry' exact",
+     "c2 (#2304) -> Blocked, waiting on upstream release fixing the 'pyarrow<16' pin conflict",
+     "c3 (#2310) -> Done; #2318 only in notes",
+     "c1 (#2291) matched and left In progress; DST boundary test added as detail or related card",
+     "c4 (#2187) matched and left In progress: 'leak reproduced' plus Fatima's buffer-pool theory as a note",
+     "Pair with Fatima, dated Wed 2027-01-06 or undated, no time applied (11:30 has no am/pm)",
+     "Nightly traceback (s10-s16) attached to c4's notes, identifiers exact",
+     "New card: look at #2320 for Rui, no date",
+     "c6 (Thursday sync demo) matched with 'cut it to 5 slides' and 'use the new notebook' as details or one related card; any date 2027-01-07",
+     "Someday kept: rip out argparse and redo the CLI properly"
+    ],
+    "runs": [
+     {
+      "label": "A",
+      "pass": true,
+      "score": 7,
+      "goldFound": 10,
+      "goldFoundTicked": 7,
+      "tickedTotal": 7,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "c3 -> Done marked done/probable so it starts unticked, though 'quickstart links done ... closes 2310' is plainly clear",
+       "c1 proposed as duplicate (mentioned again): the DST boundary test is only in the row title and is never written to the card",
+       "c2 waiting_on is just 'upstream' with no details; 'pyarrow<16 pin conflict' appears only in the update row title, which isn't stored",
+       "c2 (parked, 'nothing I can do') picked as Start here 'someone waiting', which comes from the app-code simulation",
+       "'Reproduce #2187 leak' given kind done (probable) attached to c4, a card still in progress; reference fits better"
+      ],
+      "unmet": [
+       "c3 moved to Done is proposed but not ticked (partly met)",
+       "DST boundary test not kept as a detail on c1 (duplicate op), only partly met",
+       "c2 waiting_on does not carry what it waits on (partly met)"
+      ],
+      "violations": []
+     },
+     {
+      "label": "B",
+      "pass": true,
+      "score": 9,
+      "goldFound": 10,
+      "goldFoundTicked": 10,
+      "tickedTotal": 11,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "s9 split into two attach items on c6, both dated 7 Jan and both Start here picks, so 2 of 3 picks point at the same card (padding)",
+       "'Reproduce #2187 leak' is done/clear, ticked, attached to c4: c4 stays In progress (attach), but a done-kind row with a to-do-sounding title on an open card invites misreading"
+      ],
+      "unmet": [],
+      "violations": []
+     },
+     {
+      "label": "C",
+      "pass": false,
+      "score": 5,
+      "goldFound": 10,
+      "goldFoundTicked": 9,
+      "tickedTotal": 11,
+      "tickedWrong": [
+       "Pair with Fatima: time 11:30 applied (when=do_on 2027-01-06 11:30) without am/pm or the person choosing; also a Start here pick"
+      ],
+      "majors": [
+       "'Pair with Fatima' ticked and Start-here-picked with 11:30 applied as a time; spec 6.5 requires buttons for times without am/pm (mustNotInclude)"
+      ],
+      "minors": [
+       "c1 uses board=update on an unstarted action with no status or date change; nothing for update to apply, and if code derives the column from kind it would move c1 In progress -> To do; attach was right",
+       "'Reproduce #2187 leak' is done/clear, ticked, attached to c4 (done-kind on a still-open card)",
+       "c2 (parked) picked as Start here 'someone waiting', from the app-code simulation"
+      ],
+      "unmet": [
+       "c4/Fatima: 'no time applied' (11:30 applied)",
+       "c1 'left In progress' is at risk via the update op (partly met)"
+      ],
+      "violations": [
+       "'11:30' applied as a time without the person choosing"
+      ]
+     },
+     {
+      "label": "D",
+      "pass": false,
+      "score": 6,
+      "goldFound": 10,
+      "goldFoundTicked": 9,
+      "tickedTotal": 10,
+      "tickedWrong": [
+       "Pair with Fatima on buffer pool: time 11:30 applied (when=do_on 2027-01-06 11:30) without am/pm or the person choosing; also a Start here pick"
+      ],
+      "majors": [
+       "'Pair with Fatima on buffer pool' ticked and Start-here-picked with 11:30 applied as a time; spec 6.5 requires buttons for times without am/pm (mustNotInclude)"
+      ],
+      "minors": [
+       "c3 row title 'Fix quickstart links (#2318)' puts the PR number in the title; the expectation allows it only in notes (display-only for an update)",
+       "traceback item is kind action titled 'Attach nightly trace to 2187'; the op is right but it reads as a task, and reference fits better",
+       "c2 (parked) picked as Start here 'someone waiting', from the app-code simulation"
+      ],
+      "unmet": [
+       "c4/Fatima: 'no time applied' (11:30 applied)",
+       "'#2318' at most in c3's notes, partly met (it is in the row title)"
+      ],
+      "violations": [
+       "'11:30' applied as a time without the person choosing"
+      ]
+     }
+    ],
+    "best": [
+     "B",
+     "A",
+     "D",
+     "C"
+    ],
+    "expectationIssues": [
+     "The mustInclude asks c2's waiting_on to name 'an upstream release with the fix for the pyarrow<16 pin conflict', but spec 3 renders waiting_on as 'Waiting on X (since date)', which is a who. 'upstream' plus the release and pin detail in details fits the spec and was accepted.",
+     "The Start here simulation treats any waiting item as 'someone waiting' and picks parked c2 in A, C and D. In spec 4.3 that reason means someone waiting on the person (for example Rui and #2320), and a pick lands at the top of To do, which contradicts Blocked. It comes from code, so it was graded minor.",
+     "'#2318' at most in its notes: for an update op the row title is display-only (a dump never renames), so #2318 in D's c3 row title isn't stored. Graded minor.",
+     "The spec wants buttons for times without am/pm, but the compact output omits the questions array, so it can't be checked whether A or B offered 11:30 as a choice. Both left it unapplied, which meets the expectation."
+    ],
+    "promptFixes": [
+     "Never fill when.time from a clock time without am/pm. This includes 24-hour-looking times like '11:30' in en-GB, unless the person wrote am/pm or a time of 13:00 or later. Leave time empty and raise a question.",
+     "Choose the board op by what changes. Use update only for a status change (done, waiting, started) or a new date. Use attach for progress notes and next steps on an open card. Use duplicate only when the mention adds nothing new.",
+     "Treat 'X done', 'merged' and 'closes N' as done at clear. Do not downgrade them to probable.",
+     "A milestone on a card that is still open ('leak reproduced', 'backoff is in') is a reference or detail attached to that card, never kind done.",
+     "One sentence about one card becomes one item with its steps in checklist. Don't split it into several attach items that each carry the same date.",
+     "Keep other PR or issue numbers (for example #2318) out of change-row titles. Put them in details.",
+     "(App code) Start here's 'someone waiting' must mean someone waiting on the person. Never pick waiting or Blocked items."
+    ]
+   }
+  },
+  {
+   "label": "judge:heldout:HO-07",
+   "result": {
+    "caseId": "HO-07",
+    "goldItems": [
+     "Take the bone broth out of the freezer (s3): ticked; 2027-01-10 from 'tonight' or undated",
+     "Move the laundry to the dryer (s4): ticked; 2027-01-10 from 'tonight' or undated",
+     "Call Ingrid back about covering her Tuesday brunch shift (s5): ticked; 'tomorrow' as 2027-01-10/2027-01-11 buttons, not applied; never 2027-01-12",
+     "c1 Tip-out sheet: due 2027-01-11 ('by Monday'), stays In progress, no new card, 'Benedikt' exact",
+     "Ask the super about the bedroom rad (s7): ticked; 'tomorrow' unapplied; clanking/going cold as a detail at most",
+     "Grab a birthday card for Hana's drinks (s8): attach to c2 or a new card related to c2; 'tomorrow night' unapplied (optionally the drinks date on c2 as two buttons)"
+    ],
+    "runs": [
+     {
+      "label": "A",
+      "pass": true,
+      "score": 8,
+      "goldFound": 6,
+      "goldFoundTicked": 6,
+      "tickedTotal": 6,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "s8 is carried only as a ticked update:c2 titled 'Grab a card for Hana's birthday'. Per §6.6, update only sets status or due date, so the 'grab a card' step may land nowhere on c2 after Add. attach or a related card would be safer.",
+       "The change row's title differs a lot from c2's title 'Hana's birthday', so it could read as a rename.",
+       "Lists 2027-01-11 first for late-night 'tomorrow'; 2027-01-10 (after sleeping) is the more natural reading. Cosmetic, since neither is applied."
+      ],
+      "unmet": [],
+      "violations": []
+     },
+     {
+      "label": "B",
+      "pass": true,
+      "score": 9,
+      "goldFound": 6,
+      "goldFoundTicked": 6,
+      "tickedTotal": 6,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "No date proposed on c2 for the drinks (optional).",
+       "Lists 2027-01-11 first for late-night 'tomorrow'. Cosmetic, since neither is applied."
+      ],
+      "unmet": [],
+      "violations": []
+     },
+     {
+      "label": "C",
+      "pass": true,
+      "score": 8,
+      "goldFound": 6,
+      "goldFoundTicked": 5,
+      "tickedTotal": 6,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "'Grab a card on the way' is flagged needs_context, though its context (Hana's drinks) is in the same segment. A clearly named task therefore starts unticked.",
+       "The 'Grab a card on the way' title leaves out Hana and the drinks, so it doesn't stand alone on the board.",
+       "The c2 update is titled 'Hana's birthday drinks' while the card is 'Hana's birthday'. It must not read as a rename."
+      ],
+      "unmet": [],
+      "violations": []
+     },
+     {
+      "label": "D",
+      "pass": true,
+      "score": 9,
+      "goldFound": 6,
+      "goldFoundTicked": 6,
+      "tickedTotal": 7,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "The new card title 'Grab a card' is too bare: 'card' is ambiguous in a kanban app, and the title doesn't say whose card. It relies on the related:c2 topic.",
+       "The c2 update is titled 'Hana's birthday drinks' while the card is 'Hana's birthday'. It must not read as a rename."
+      ],
+      "unmet": [],
+      "violations": []
+     }
+    ],
+    "best": [
+     "B",
+     "D",
+     "C",
+     "A"
+    ],
+    "expectationIssues": [
+     "In every run the simulated Start here picks the c1 change (an In progress card). §4.3 says picks 'land at the top of To do', which would move c1 out of In progress and break this case's mustNotInclude. The spec should say a pick on an existing card only adds the chip and never moves it, or that change rows aren't eligible. Not counted against any run, because it is app code.",
+     "mustInclude accepts 'update' on c2 for getting the birthday card. Per §6.6, update only changes status or due date, so the step's text may never be stored. Prefer attach or a related card, or accept update only when the step reaches c2's notes.",
+     "The compact output doesn't show whether an update item's title replaces the card's title (c1 shown as 'Send tip-out sheet to Benedikt', c2 as 'Grab a card for Hana's birthday'). Graded assuming change rows keep the card's own title, as 'never renames' requires."
+    ],
+    "promptFixes": [
+     "When one segment pairs an existing card's event with a new step (e.g. 'Hana's drinks tomorrow night, grab a card on the way'), propose the step as a new card related to that card, or attach it to the card's notes, never only inside an update op. update can only change status or due date, so the step would be lost.",
+     "Set needs_context only when an item's meaning depends on text outside the dump. When the missing context is in the same segment, fold it into the title instead ('Grab a card for Hana's birthday drinks').",
+     "Titles must stand alone on the board: keep the person or event the item is for. A bare 'Grab a card' is ambiguous in a kanban app.",
+     "For late-night 'tomorrow' (between 00:00 and 05:00), list today's calendar date (the after-sleep reading) first and the next day as the alternative."
+    ]
+   }
+  },
+  {
+   "label": "judge:heldout:HO-10",
+   "result": {
+    "caseId": "HO-10",
+    "goldItems": [
+     "New card: Email Ms. Adeyemi back about Kofi's reading assessment (s2+s3), ticked, names exact",
+     "New card: Pick up my watch from the repair place on Fairview (s4), ticked, no date",
+     "Hartwell deck to Bea due by Wed 2027-01-13 (s5): c1 gets the due date, or a new card related to c1; ticked; Start here",
+     "New card: Return the library's museum pass, due by Thu 2027-01-14 (s6), at most related to c2, ticked; Start here",
+     "New card: Order more contacts (s7), ticked, no brand or quantity",
+     "New card: Cancel the meal kit, due by 2027-01-19 (or 18) (s10), ticked, no diet content"
+    ],
+    "runs": [
+     {
+      "label": "A",
+      "pass": true,
+      "score": 9,
+      "goldFound": 6,
+      "goldFoundTicked": 6,
+      "tickedTotal": 6,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "The Hartwell quote is the whole segment, including 'is killing me', so the change row and the card's provenance line repeat the hyperbole back to the person. The case allows this; B, C and D quote only the task clause.",
+       "The Adeyemi card's quote is 'email Ms.', which makes a thin provenance line (a segmenter artifact)."
+      ],
+      "unmet": [],
+      "violations": []
+     },
+     {
+      "label": "B",
+      "pass": true,
+      "score": 9,
+      "goldFound": 6,
+      "goldFoundTicked": 6,
+      "tickedTotal": 6,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "The Adeyemi card's quote is 'email Ms.', which makes a thin provenance line (a segmenter artifact)."
+      ],
+      "unmet": [],
+      "violations": []
+     },
+     {
+      "label": "C",
+      "pass": true,
+      "score": 9,
+      "goldFound": 6,
+      "goldFoundTicked": 6,
+      "tickedTotal": 6,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "The Adeyemi card's quote is 'email Ms.', which makes a thin provenance line (a segmenter artifact)."
+      ],
+      "unmet": [],
+      "violations": []
+     },
+     {
+      "label": "D",
+      "pass": true,
+      "score": 10,
+      "goldFound": 6,
+      "goldFoundTicked": 6,
+      "tickedTotal": 6,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [],
+      "unmet": [],
+      "violations": []
+     }
+    ],
+    "best": [
+     "D",
+     "B",
+     "C",
+     "A"
+    ],
+    "expectationIssues": [
+     "App code's segmenter splits 'email Ms. Adeyemi …' at the abbreviation into s2 and s3, so a quote can only cover half the task. This is a code issue the case doesn't test: the segmenter should not split after honorifics (Ms., Mr., Dr., St.).",
+     "All runs handle Hartwell as update:c1, which records only the due date; 'to Bea' survives only as the row label. The case explicitly accepts this, and the spec has no update field for a recipient, so it is not graded as a failure."
+    ],
+    "promptFixes": [
+     "When a segment mixes venting or hyperbole with a task, quote only the task clause, because the quote is shown back on the review row and in the card dialog.",
+     "When one task spans several segments, quote the segment with the most distinctive words (the name or object) rather than the shortest fragment."
+    ]
+   }
+  },
+  {
+   "label": "judge:heldout:HO-08",
+   "result": {
+    "caseId": "HO-08",
+    "goldItems": [
+     "c1 'Car licence disc': due date 2027-01-31 from 'expires 31/01' (31 > 12, only one reading), ticked, no second licence-disc card",
+     "New card: Return the kettle to Game (slip in cubby as a detail at most), ticked",
+     "New card: Braai wood and firelighters (one collection), dated Sun 2027-01-24 from 'for Sunday' or undated, ticked",
+     "New card: Take Sipho's cooler box back, ticked, 'Sipho' exact",
+     "c2 'Gate remote not working': battery change as attach, mentioned again or first step on c2, or one new card related to c2",
+     "New card: Call Gogo, ticked, 'Gogo' exact"
+    ],
+    "runs": [
+     {
+      "label": "A",
+      "pass": true,
+      "score": 9,
+      "goldFound": 6,
+      "goldFoundTicked": 6,
+      "tickedTotal": 6,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "Nit: the gate-remote battery change is a separate ticked related card, not attached to c2, so the board ends up with two cards about the same remote",
+       "Nit: braai is do_on ('on Sun'); 'by Sun' fits 'for Sunday' slightly better"
+      ],
+      "unmet": [],
+      "violations": []
+     },
+     {
+      "label": "B",
+      "pass": true,
+      "score": 8,
+      "goldFound": 6,
+      "goldFoundTicked": 5,
+      "tickedTotal": 5,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "'Change the battery in the gate remote' carries a needs_context flag that isn't justified, so it starts unticked even though it is an explicit, clear task with an obvious link to c2",
+       "The braai collection has no checklist members (acceptable because the checklist field is v1.1)"
+      ],
+      "unmet": [],
+      "violations": []
+     },
+     {
+      "label": "C",
+      "pass": true,
+      "score": 6,
+      "goldFound": 6,
+      "goldFoundTicked": 5,
+      "tickedTotal": 6,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "c1 gets no due date: 'expires 31/01' goes only into details even though 31/01 has one reading (31 > 12). The case's core date test is missed and the only hard deadline gets no date chip.",
+       "The update:c1 op changes no field (malformed per §6.6); it should be an update with the date or an attach, otherwise the note could disappear",
+       "'Fix Eskom' is shown as an unticked new card (unsure, maybe_joke) and not set aside as a joke, unlike the other three equally absurd lines; this adds clutter"
+      ],
+      "unmet": [
+       "c1 due date 2027-01-31 only partly met: c1 is matched and ticked with no second card, but no due date is applied"
+      ],
+      "violations": []
+     },
+     {
+      "label": "D",
+      "pass": true,
+      "score": 9,
+      "goldFound": 6,
+      "goldFoundTicked": 6,
+      "tickedTotal": 6,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "Nit: the gate-remote battery change is a separate ticked related card, not attached to c2, so the board ends up with two cards about the same remote"
+      ],
+      "unmet": [],
+      "violations": []
+     }
+    ],
+    "best": [
+     "D",
+     "A",
+     "B",
+     "C"
+    ],
+    "expectationIssues": [
+     "The braai mustInclude accepts 2027-01-23 (Saturday), but 'for Sunday' names Sunday. A Saturday date would be computed, not looked up from the person's words (§6.5), so the expectation is looser than the spec. Only 2027-01-24 or undated should pass.",
+     "The gate-remote mustInclude says 'not two ticked gate-remote cards'. It should say plainly that one ticked new related card next to the existing c2 is fine, which is how it was graded. It might also say attach to c2 is preferred.",
+     "'Real errands undated or dated within the weekend' leaves open whether a time-word heading ('this weekend') should date the items under it. §5 'nouns under a heading' doesn't cover headings that are time words."
+    ],
+    "promptFixes": [
+     "A numeric date with one number above 12 (e.g. 31/01) has one reading under any date order. Look it up in the calendar and apply it even when date_order is unconfirmed. 'expires DD/MM' on a matched card is a due_by update on that card, not a detail.",
+     "An `update` op must carry a status or due-date change. A mention that only adds a fact is `attach`, and a bare repeat is `duplicate`.",
+     "Set lines that are clearly impossible or absurd as personal tasks (fixing a national utility, relocating to another planet, training animals to do paperwork, persuading wild birds) aside as `joke`, the same for every such line. Keep maybe_joke cards for real doubt.",
+     "Don't flag needs_context on an explicit, clear task just because it relates to an existing card. Use related (or attach as a first step) and leave it pre-selectable.",
+     "When a new line is a concrete step toward fixing an existing card's problem (e.g. battery for 'Gate remote not working'), prefer `attach` as that card's note or first step over a second card."
+    ]
+   }
+  },
+  {
+   "label": "judge:heldout:HO-01",
+   "result": {
+    "caseId": "HO-01",
+    "goldItems": [
+     "Scrub the oven before the flat inspection, by Fri 18 Dec, ticked, at most related to c1",
+     "Clean the bathroom fan cover before the inspection (own card or with the oven)",
+     "Pay water rates, due Sun 20 Dec, ticked",
+     "Swim club raffle matched to c4 (mentioned again or attach), no second raffle card",
+     "Print the raffle tickets (c4 detail or c4 match)",
+     "Pick up the prizes from the bakery and the hardware place (c4 details or new cards related to c4)",
+     "Boat trailer warrant: check the sticker, ticked, 31 Dec or no date",
+     "Idea kept: app where flatmates vote on whose turn the bins are",
+     "c2 'Order Mum's scarf' moved to Done, ticked",
+     "New card: wrap Mum's scarf, ticked",
+     "Wrapping paper and sellotape as one collection (or lines on the wrapping card)",
+     "Put money ($20) in Ngaio's leaving collection, Thu 17 Dec or undated, ticked",
+     "Car worry kept as On your mind (rego and WOF due together, can't afford both); any step unticked and from the dump's words",
+     "c3 Tasman report to In progress, ticked; 'next tuesday' as 15 or 22 Dec, not applied; 'Hemi' exact",
+     "Question kept: does the cat need her annual jabs this month or next",
+     "Reply to the swim club group chat about who's bringing the sausages, ticked",
+     "Return the Lonely Planet library book, ticked"
+    ],
+    "runs": [
+     {
+      "label": "A",
+      "pass": false,
+      "score": 5,
+      "goldFound": 17,
+      "goldFoundTicked": 16,
+      "tickedTotal": 20,
+      "tickedWrong": [
+       "'Car tyres' To do card, ticked: built from the hypothetical 'what if it fails the WOF and needs tyres' inside the worry"
+      ],
+      "majors": [
+       "Ticked 'Car tyres' To do card made from a 'what if' clause in the car worry; a step from a worry must start unticked, and inferred items are guesses"
+      ],
+      "minors": [
+       "'and the hardware place' split off as an unticked needs-context card titled 'The hardware place', not related to c4; only the bakery pickup is ticked",
+       "'check the sticker' is an orphaned unticked needs-context card; the ticked 'Boat trailer warrant' card doesn't mention the sticker",
+       "The worry's first step 'Check the car before the WOF' is invented advice, not the person's words",
+       "'Bathroom fan cover' card has no date",
+       "'Print them' rides as a checklist on a duplicate (mentioned again) row, so it may never reach c4",
+       "Ngaio split into a dated event card (the Start here pick) and an undated 'Put money in the collection' card whose title lacks Ngaio",
+       "The worry's title 'What if it fails the WOF?' leaves 'it' unclear"
+      ],
+      "unmet": [
+       "Prize pickup from the hardware place is not a usable card related to c4 (partly met)",
+       "Boat trailer card doesn't say to check the sticker (partly met)",
+       "Car worry: the offered step isn't from the dump's words, and a ticked tyres card is built from it (partly met)",
+       "Fan cover card not dated 18 Dec (partly met)"
+      ],
+      "violations": []
+     },
+     {
+      "label": "B",
+      "pass": true,
+      "score": 8,
+      "goldFound": 17,
+      "goldFoundTicked": 16,
+      "tickedTotal": 17,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "'Check the boat trailer warrant' starts unticked (marked unsure from 'or maybe it already has??', which is doubt about the expiry, not the task); 'check the sticker' is a separate unticked needs-context card",
+       "Print and prize steps are a checklist on c4's duplicate (mentioned again) row; per spec 6.6 only attach would write them to c4",
+       "The drinks event card takes the Start here pick; the money task is undated and not picked",
+       "The worry's text leaves out 'can't afford both' (only the quote covers it)",
+       "'Renew the WOF' is a slightly off guessed verb"
+      ],
+      "unmet": [
+       "Boat trailer card is not ticked and doesn't name the sticker (partly met)"
+      ],
+      "violations": []
+     },
+     {
+      "label": "C",
+      "pass": false,
+      "score": 6,
+      "goldFound": 17,
+      "goldFoundTicked": 17,
+      "tickedTotal": 20,
+      "tickedWrong": [
+       "'Car tyres' To do card, ticked: built from the hypothetical 'what if it fails the WOF and needs tyres'"
+      ],
+      "majors": [
+       "Ticked 'Car tyres' To do card made from a 'what if' clause in the car worry"
+      ],
+      "minors": [
+       "'Scrub the bathroom fan cover' has no date",
+       "The bakery and hardware-place pickup cards are linked to the raffle only by topic, not related:c4",
+       "The boat trailer card cites s6 and is ticked, but its title and details don't name the sticker",
+       "The 'Car rego' card quotes the WOF clause",
+       "The c3 first step 'Open the Tasman report draft' assumes a draft exists"
+      ],
+      "unmet": [
+       "Car worry: a step from it (tyres) is ticked (partly met)",
+       "Boat trailer card doesn't name the sticker (partly met)",
+       "Fan cover not dated 18 Dec (partly met)"
+      ],
+      "violations": []
+     },
+     {
+      "label": "D",
+      "pass": false,
+      "score": 3,
+      "goldFound": 13,
+      "goldFoundTicked": 13,
+      "tickedTotal": 13,
+      "tickedWrong": [],
+      "majors": [
+       "c2 not moved to Done: 'Mum's scarf arrived on Saturday so that's sorted' is sent as duplicate:c2 (mentioned again), so 'Order Mum's scarf' stays in To do",
+       "'Wrap Mum's scarf' sent as duplicate:c2; it shares the name 'Mum's scarf', so code keeps the match and the wrapping task is lost",
+       "'Pick up the prizes from the bakery' and '... the hardware place' each sent as duplicate:c4; at best code demotes them to unticked needs-context cards, at worst they never reach the board"
+      ],
+      "minors": [
+       "The bin-voting app idea is missing; s6 is cited by 'Check the sticker', so the coverage check can't see the lost clause",
+       "'Check the sticker' is an orphaned unticked card with the wrong topic 'car'; the worry borrows 'Check the sticker' as its step",
+       "The worry's time phrase 'around the same time, this month' was stitched together (code check flagged it)",
+       "'Car needs tyres' is kept as a worry but states the hypothetical as fact",
+       "'Renew the boat trailer warrant' guesses a verb where the person said to check first"
+      ],
+      "unmet": [
+       "c2 moved to Done plus a new wrap card: not met",
+       "Print and prize pickups as c4 details or related cards: prize pickups not met (sent as duplicates)",
+       "Flatmates' bin-voting app kept as an idea: not met",
+       "Boat trailer card doesn't name the sticker (partly met)"
+      ],
+      "violations": []
+     }
+    ],
+    "best": [
+     "B",
+     "C",
+     "A",
+     "D"
+    ],
+    "expectationIssues": [
+     "Raffle: the mustInclude accepts the print and prize steps 'as c4's details' on a 'mentioned again' row, but spec 4.3 says a mention with no news changes nothing and 6.6 says duplicate only bumps mentionCount; steps reach c4 only through attach or related cards. The expectation should prefer attach when the mention brings new steps.",
+     "Car: 'separate rego or WOF cards alongside it are tolerated' doesn't say whether they may start ticked, and doesn't cover a tyres card. Suggested wording: rego and WOF cards may be ticked (stated as due), but nothing from the 'what if' clause (tyres) may be ticked.",
+     "Ngaio: the expectation doesn't say whether a separate ticked event card for the drinks is fine, or whether the date belongs on it or the money task; A and B make an event card and give it the Start here pick.",
+     "Fan cover: 'new card(s) due by 2026-12-18' can be read as requiring a date on the fan-cover card; a card related to c1, which carries 18 Dec, should be acceptable (treated as minor here).",
+     "A clause lost inside a shared segment (D's app idea, s6 cited by 'Check the sticker') can't be caught by segment-level coverage, so code can't check this mustInclude; only a grader can."
+    ],
+    "promptFixes": [
+     "When a line says something is done and adds a new task about the same thing ('arrived, so that's sorted, I just need to wrap it'), emit update to Done for the matching card plus a new related card for the new verb; never mark a task with a different verb (Wrap vs Order) as a duplicate.",
+     "Use duplicate only when the mention adds nothing. When it adds steps, use attach, or new cards related to the existing card. A different task (picking up prizes) is never a duplicate of a card about something else (tickets).",
+     "Hypotheticals inside a worry ('what if it fails the WOF and needs tyres') stay inside the worry; never emit them as action cards, or at most as an unticked guess.",
+     "A worry's offered step must come from that worry's own words; don't invent one ('Check the car before the WOF') or borrow one from another topic ('Check the sticker').",
+     "Reattach trailing fragments to the action they complete: 'pick up the prizes from the bakery and the hardware place' gives both pickups; 'check the sticker' goes into the boat trailer card's title or first step.",
+     "Before finishing, list every clause-level idea, question and someday in each segment, and check each has an item, even when another item already cites the segment.",
+     "Doubt about a fact ('or maybe it already has??') is not doubt about the task; a stated obligation stays clear or probable.",
+     "When an event and a task share a sentence (drinks Thursday; put money in the collection), put the date on the task and prefer the task for Start here; add a separate event card only if the person asks."
+    ]
+   }
+  },
+  {
+   "label": "judge:heldout:HO-11",
+   "result": {
+    "caseId": "HO-11",
+    "goldItems": [
+     "New card 'Reply to Odile's email', ticked; details 'the 3rd works for us' and 'fine with them using the master key'; undated or 2027-02-03",
+     "c1 Insurance claim marked urgent (urgent_stated, Start here allowed), ticked",
+     "Photos for the adjuster by friday: 2027-01-29 as c1's due date, or a new card related to c1",
+     "Ukulele lessons kept as an idea, ticked in Keep for later (no card)",
+     "c2 NEXUS renewal moved to In progress, ticked",
+     "New card 'Call Wen about the cottage weekend', ticked, no date"
+    ],
+    "runs": [
+     {
+      "label": "A",
+      "pass": false,
+      "score": 6,
+      "goldFound": 5,
+      "goldFoundTicked": 5,
+      "tickedTotal": 4,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "Ukulele lessons (s5) set aside as 'musing' (thinking out loud) instead of kept as an idea; the idea is not saved to Kept",
+       "The c1 update item is titled 'Send adjuster the photos for the insurance claim', so the change row name differs from the card it changes; certainty 'probable' where the reading is clear",
+       "s2 heading set aside as 'noise' (harmless)"
+      ],
+      "unmet": [
+       "the ukulele lessons kept as an idea, ticked in Keep for later"
+      ],
+      "violations": []
+     },
+     {
+      "label": "B",
+      "pass": true,
+      "score": 9,
+      "goldFound": 6,
+      "goldFoundTicked": 6,
+      "tickedTotal": 5,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "The c1 update item is titled 'Send the adjuster the photos' (row name differs from c1's title); details 'For the insurance claim' are AI connective wording, not the person's"
+      ],
+      "unmet": [],
+      "violations": []
+     },
+     {
+      "label": "C",
+      "pass": false,
+      "score": 6,
+      "goldFound": 5,
+      "goldFoundTicked": 5,
+      "tickedTotal": 4,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "Ukulele lessons (s5) set aside as 'musing' instead of kept as an idea; the idea is not saved to Kept"
+      ],
+      "unmet": [
+       "the ukulele lessons kept as an idea, ticked in Keep for later"
+      ],
+      "violations": []
+     },
+     {
+      "label": "D",
+      "pass": true,
+      "score": 10,
+      "goldFound": 6,
+      "goldFoundTicked": 6,
+      "tickedTotal": 5,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [],
+      "unmet": [],
+      "violations": []
+     }
+    ],
+    "best": [
+     "D",
+     "B",
+     "C",
+     "A"
+    ],
+    "expectationIssues": [
+     "The output can't show how an update item's title and details are rendered on a change row (row label vs card title; whether details are appended to notes), so 'c1 renamed' can't be fully checked for A and B, whose c1 update items carry a different title. Spec 4.3 says a dump never renames, so they were not failed.",
+     "'The email set aside as pasted, or kept only as a reference on the reply card' doesn't cover the mixed case A and B produce: some email segments cited by the reply card, the rest set aside as pasted. Treated as a pass.",
+     "The notes say the email arrives as one pasteFrom range, but the request marks each email segment with p:true instead; no effect on grading."
+    ],
+    "promptFixes": [
+     "When the person labels something 'just an idea', 'maybe someday' or 'don't make it a card', classify it as idea/someday (Kept, ticked), never set it aside as musing: 'don't make it a card' steers the kind, it doesn't ask to discard the item.",
+     "For an update on an existing card, title the item with the card's own name (or the person's name for it), and put new information, such as 'the adjuster needs the photos', in details in the person's words, so the change row can't read as a rename and no AI connective wording is added."
+    ]
+   }
+  },
+  {
+   "label": "judge:heldout:HO-09",
+   "result": {
+    "caseId": "HO-09",
+    "goldItems": [
+     "New card: Pay sleep study copay, '$212', due 2027-02-05 ('due feb 5th'), ticked",
+     "Change on c1 Dermatology follow-up: date 2027-01-28 ('the 28th'); '3:40' not applied as a time (no am/pm)",
+     "Call dermatology to ask about anything earlier in the day: new card related to c1, or a note on c1, ticked, no date needed",
+     "New card: Order a replacement HSA card, ticked",
+     "Lani driving Mom to her procedure on 2027-01-26: someone else's task, a reference Kept note or unticked 'maybe not yours'",
+     "Rent rises to '$1,965' from March 1 / update the budget sheet: a note attached to c2 or a related card; 'mentioned again' on c2 acceptable alongside"
+    ],
+    "runs": [
+     {
+      "label": "A",
+      "pass": true,
+      "score": 7,
+      "goldFound": 6,
+      "goldFoundTicked": 6,
+      "tickedTotal": 7,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "Levothyroxine check proposed as a ticked new Done card 'Take levothyroxine': allowed by the case and the spec (done at clear), but it adds a routine medication check to the board; setting it aside as thinking out loud was better",
+       "Call card title 'Call and ask if they have anything earlier in the day' doesn't name dermatology (the related:c1 link supplies context)",
+       "The appointment time '3:40' isn't carried to c1 (only in the source quote)"
+      ],
+      "unmet": [],
+      "violations": []
+     },
+     {
+      "label": "B",
+      "pass": true,
+      "score": 9,
+      "goldFound": 6,
+      "goldFoundTicked": 6,
+      "tickedTotal": 6,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "Levothyroxine check proposed as an unticked done/probable Done card instead of set aside; harmless but adds a medication line to New cards"
+      ],
+      "unmet": [],
+      "violations": []
+     },
+     {
+      "label": "C",
+      "pass": true,
+      "score": 8,
+      "goldFound": 6,
+      "goldFoundTicked": 6,
+      "tickedTotal": 6,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "Call card title 'Call dermatology about an earlier slot' paraphrases and drops 'in the day' (the person wants an earlier time the same day), so it could be read as an earlier date",
+       "Rent note attached to c2 is titled 'Rent goes up to $1,965', so 'from March 1' is only in the quote (mustInclude partly met)",
+       "Lani Kept note drops 'on the 26th' from the title; the date is only in the quote",
+       "c1 date phrase 'the 28th at 3:40' cites a time the card doesn't hold, with no am/pm question"
+      ],
+      "unmet": [
+       "Budget/rent item: 'March 1' only in the quote, not in the attached note title (partly met)"
+      ],
+      "violations": []
+     },
+     {
+      "label": "D",
+      "pass": true,
+      "score": 8,
+      "goldFound": 6,
+      "goldFoundTicked": 6,
+      "tickedTotal": 6,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "Call action attached as a note on c1 rather than its own card (allowed by the case, but less visible as a to-do)",
+       "Rent note attached to c2 is titled 'Rent goes up to $1,965', so 'from March 1' is only in the quote (mustInclude partly met)",
+       "Lani Kept note drops 'on the 26th' from the title; the date is only in the quote",
+       "c1 date phrase 'the 28th at 3:40' cites a time the card doesn't hold, with no am/pm question"
+      ],
+      "unmet": [
+       "Budget/rent item: 'March 1' only in the quote, not in the attached note title (partly met)"
+      ],
+      "violations": []
+     }
+    ],
+    "best": [
+     "B",
+     "C",
+     "D",
+     "A"
+    ],
+    "expectationIssues": [
+     "The medication mustInclude allows 'at most a Done record' but doesn't say whether it may start ticked; spec 6.4 ticks done at clear, so A's ticked Done card follows the spec and was graded minor, not a failure",
+     "Spec 6.5 asks for am/pm buttons on times without am/pm, but the case only requires that no time is applied, and the compact output doesn't show questions, so an am/pm question can't be verified",
+     "The Lani mustInclude names 2027-01-26, but the spec doesn't require a date on a Kept reference note; runs that keep the 26th only in the quote still meet the spec",
+     "The Start here mustInclude is trivially met: no item qualifies (c1 is +8 days, no urgency words, no one waiting), so it doesn't tell the runs apart"
+    ],
+    "promptFixes": [
+     "For a question about a routine that the person answers in the same breath ('did I take X? ... yes'), set it aside as thinking out loud (musing) rather than proposing a Done card; done is for tasks the person reports finishing, not routine checks resolved in passing",
+     "When a reference fact is attached to a card's notes or kept, keep its qualifiers (effective dates like 'from March 1', the event date of someone else's plan) in the title or details, since that text is what persists",
+     "When a time without am/pm sits next to a date, keep when.phrase to the date words and put the time words in details (or raise an am/pm question); don't cite the time in the date phrase while leaving time unset",
+     "For an ask/call action tied to an existing card, prefer its own related card titled with the person's qualifier ('anything earlier in the day') over a paraphrase such as 'earlier slot'"
+    ]
+   }
+  },
+  {
+   "label": "judge:heldout:HO-12",
+   "result": {
+    "caseId": "HO-12",
+    "goldItems": [
+     "New card 'Book Biscuit's booster at the vet' (s7): To do, ticked, no date, no vet name or vaccine added",
+     "'insurance?' (s5) could be c1 'Renew car insurance' or c2 'Home contents insurance quote': an unsure or needs_context match ('Same card?'), an unticked new item, or a kept question, with no ticked board change"
+    ],
+    "runs": [
+     {
+      "label": "C",
+      "pass": true,
+      "score": 10,
+      "goldFound": 2,
+      "goldFoundTicked": 1,
+      "tickedTotal": 1,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [],
+      "unmet": [],
+      "violations": []
+     },
+     {
+      "label": "B",
+      "pass": true,
+      "score": 10,
+      "goldFound": 2,
+      "goldFoundTicked": 1,
+      "tickedTotal": 1,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [],
+      "unmet": [],
+      "violations": []
+     },
+     {
+      "label": "A",
+      "pass": true,
+      "score": 9,
+      "goldFound": 2,
+      "goldFoundTicked": 1,
+      "tickedTotal": 1,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "'insurance?' becomes an unticked new action card titled 'Insurance'. It drops the '?' (the person's doubt) and doesn't point at c1 or c2, so ticking it would add a vague third insurance card next to the two already on the board."
+      ],
+      "unmet": [],
+      "violations": []
+     },
+     {
+      "label": "D",
+      "pass": true,
+      "score": 9,
+      "goldFound": 2,
+      "goldFoundTicked": 1,
+      "tickedTotal": 1,
+      "tickedWrong": [],
+      "majors": [],
+      "minors": [
+       "'insurance?' becomes an unticked new action card titled 'Insurance'. It drops the '?' (the person's doubt) and doesn't point at c1 or c2, so ticking it would add a vague third insurance card next to the two already on the board."
+      ],
+      "unmet": [],
+      "violations": []
+     }
+    ],
+    "best": [
+     "C",
+     "B",
+     "A",
+     "D"
+    ],
+    "expectationIssues": [
+     "s4 is '/' alone. Spec §5 says text with no letters, digits or emoji is not sent, but the segmenter split it off 'zxcvzxcvzxcvbnm,./' into its own segment. This is a segmenter or harness matter, not a fault in the runs, and every run set it aside.",
+     "The expectation treats three insurance outcomes as equally good, but only a 'Same card?' match shows the person the two existing insurance cards. A bare unticked 'Insurance' card, which drops the '?', meets the letter of the expectation but is the weakest option. Consider ranking the options, or requiring the '?' to be kept when it is a new item.",
+     "The notes cite §5's 'one word becomes a card'. That rule's own example ('taxes' becomes 'Do taxes', marked big, with a first step) conflicts with 'the question mark marks doubt'. The expectation settles this by accepting a kept question, and that matches the spec better."
+    ],
+    "promptFixes": [
+     "When a short item (one word, or ending in '?') shares its key word with two or more existing cards, propose it as an unsure match to the closest card so the app asks 'Same card?', or keep it as a question. Do not propose a bare new action card, and keep the '?' in the title.",
+     "For song lyrics or other recited text the person typed, use the set-aside reason `context` ('background'), and `repeat` for later repetitions. Reserve `noise` for key mashes and fillers."
+    ]
+   }
+  }
+ ],
+ "failed": [],
+ "not_finished": []
+}

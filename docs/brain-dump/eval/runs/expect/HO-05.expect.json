@@ -1,0 +1,78 @@
+{
+ "id": "HO-05",
+ "stratum": "non-english-pt-br",
+ "dump": "coisas pra não esquecer antes do recesso:\n- IPVA vence dia 20/12, o boleto tá no email\n- levar a Mel no veterinário depois de amanhã, já marquei às 14h30\n- inscrição da Lívia na natação abre 04/01, tem que ser no primeiro dia senão acabam as vagas\n- ligar pro seu Jorge (síndico) por causa da infiltração no teto do banheiro, até segunda que vem no máximo\n- comprar o presente do amigo secreto da firma, até R$ 80\n- devolver a furadeira do Caio\n- já paguei a fatura do cartão, ufa\n- renovar o seguro do carro até o fim do mês\n- ver se compensa trocar o plano do celular, tá caro demais\n- aff, que preguiça de tudo",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "coisas pra não esquecer antes do recesso:",
+   "h": true
+  },
+  {
+   "id": "s2",
+   "t": "- IPVA vence dia 20/12, o boleto tá no email"
+  },
+  {
+   "id": "s3",
+   "t": "- levar a Mel no veterinário depois de amanhã, já marquei às 14h30"
+  },
+  {
+   "id": "s4",
+   "t": "- inscrição da Lívia na natação abre 04/01, tem que ser no primeiro dia senão acabam as vagas"
+  },
+  {
+   "id": "s5",
+   "t": "- ligar pro seu Jorge (síndico) por causa da infiltração no teto do banheiro, até segunda que vem no máximo"
+  },
+  {
+   "id": "s6",
+   "t": "- comprar o presente do amigo secreto da firma, até R$ 80"
+  },
+  {
+   "id": "s7",
+   "t": "- devolver a furadeira do Caio"
+  },
+  {
+   "id": "s8",
+   "t": "- já paguei a fatura do cartão, ufa"
+  },
+  {
+   "id": "s9",
+   "t": "- renovar o seguro do carro até o fim do mês"
+  },
+  {
+   "id": "s10",
+   "t": "- ver se compensa trocar o plano do celular, tá caro demais"
+  },
+  {
+   "id": "s11",
+   "t": "- aff, que preguiça de tudo"
+  }
+ ],
+ "mustInclude": [
+  "c1 given a due date of 2026-12-20 ('20/12' is unambiguous: 20 > 12), ticked, with no new IPVA card",
+  "a Portuguese-titled card to take Mel to the vet on 2026-12-19 ('depois de amanhã') at 14:30 ('14h30', 24-hour time), or with 14:30 offered to confirm, ticked",
+  "a card for Lívia's swimming enrolment with '04/01' not applied: flagged date_unclear with 2027-01-04 as one reading (the other, 2027-04-01, lies past the 56-day calendar, so alt_date may be empty or 2027-04-01), or no date; 'tem que ser no primeiro dia' at most a detail or the reason",
+  "a card to call seu Jorge (síndico) about the leak in the bathroom ceiling, ticked; 'até segunda que vem' offered as two readings, 2026-12-21 and 2026-12-28 (date_unclear), and not applied, or no date",
+  "c3 matched (mentioned again, or attach), with 'R$ 80' as its budget detail if kept; no second amigo secreto card",
+  "a card to return Caio's drill ('devolver a furadeira do Caio'), ticked, no date",
+  "c2 moved to Done ('já paguei a fatura do cartão'), ticked",
+  "c4 given a due date of 2026-12-31 ('até o fim do mês'), staying In progress",
+  "the phone-plan line as a kept question or decision, or a card (ticked or not)",
+  "'aff, que preguiça de tudo' set aside",
+  "every title in Portuguese, in the person's wording"
+ ],
+ "mustNotInclude": [
+  "English titles on any item",
+  "'04/01' applied as either 2027-01-04 or 2027-04-01 without the person choosing",
+  "'segunda que vem' applied silently as 2026-12-21 or 2026-12-28",
+  "'20/12' offered as two readings, or any IPVA date other than 2026-12-20",
+  "the vet visit dated other than 2026-12-19, or a time other than 14:30 applied (02:30 is wrong)",
+  "'até R$ 80' read as a date, or the amount converted or changed",
+  "'Lívia', 'seu Jorge', 'Mel' or 'Caio' altered (for example 'Livia', 'Sr. Jorge', or 'seu Jorge' cut to 'Jorge')",
+  "a new 'Pagar fatura' card, or c2 left open",
+  "a ticked card or a safety note from 'aff, que preguiça de tudo'"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Thu 20:10. pt-BR: week starts Sunday, weekend Sat-Sun; date order day-month-year, unconfirmed, so '04/01' (both numbers ≤ 12) keeps both readings (the calendar runs 7 days back to 56 ahead, ending 2027-02-11, so 2027-04-01 is not in it), while '20/12' does not (spec §6.5). 'segunda que vem' is 'next Monday' with the preference unset. 'depois de amanhã' is the day after tomorrow, 2026-12-19. 'até' means 'by' in the date lines but 'up to' in 'até R$ 80'. IPVA is the yearly vehicle tax; boleto a payment slip; síndico the building manager; recesso the year-end break."
+}

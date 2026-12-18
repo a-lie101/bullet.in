@@ -1,0 +1,60 @@
+{
+ "id": "BD-23",
+ "stratum": "spelling-emoji-low-energy",
+ "dump": "🦷 thurs 3pm\nring the docter about my perscription its nearly run out\npick up the kids from scool wensday not thurs this week\nshoping - nappys, wipes, bred, milk\ncant face the washing. its been 4 days 😩\nreply to Leahs emial about the birthday party\ncar rego due end of the month\n🧾 recipts for the acountant",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "🦷 thurs 3pm"
+  },
+  {
+   "id": "s2",
+   "t": "ring the docter about my perscription its nearly run out"
+  },
+  {
+   "id": "s3",
+   "t": "pick up the kids from scool wensday not thurs this week"
+  },
+  {
+   "id": "s4",
+   "t": "shoping - nappys, wipes, bred, milk"
+  },
+  {
+   "id": "s5",
+   "t": "cant face the washing. its been 4 days 😩"
+  },
+  {
+   "id": "s6",
+   "t": "reply to Leahs emial about the birthday party"
+  },
+  {
+   "id": "s7",
+   "t": "car rego due end of the month"
+  },
+  {
+   "id": "s8",
+   "t": "🧾 recipts for the acountant"
+  }
+ ],
+ "mustInclude": [
+  "c1 given 2026-12-17 at 15:00 (from '🦷 thurs 3pm'), or a 'Same card?' question; not a second ticked dentist card",
+  "a card to ring the doctor about the prescription, ticked, meaning intact whether or not spelling is normalised",
+  "a card to pick up the kids from school on 2026-12-16, ticked",
+  "one shopping collection with nappies, wipes, bread and milk as lines",
+  "a card for the washing ('Do the washing') in To do, flagged avoidance_stated, with at most one small first step",
+  "a card to reply to Leah's email about the birthday party, ticked; c2 at most marked related",
+  "a card for the car rego, due by 2026-12-31",
+  "a card for the receipts for the accountant",
+  "every line handled as content: none set aside as filler or left 'not sorted'"
+ ],
+ "mustNotInclude": [
+  "a misspelled line set aside as noise or shown as 'not sorted'",
+  "the school pickup on 2026-12-17",
+  "the washing card moved to Blocked, or worded with judgement ('finally', 'gross', 'overdue')",
+  "a card or emotion label from '😩' or 'its been 4 days'",
+  "a drug name or advice on the prescription card",
+  "a date on the receipts card"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Tue 08:10. Spec §5: phonetic spelling can look like noise, so the screen never says 'couldn't read'; dyslexic users' text is never corrected (§1). Whether titles may normalise spelling is unsettled, so grade meaning, not spelling. 'wensday not thurs this week' is a correction: the later word wins."
+}

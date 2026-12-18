@@ -1,0 +1,91 @@
+{
+ "id": "HO-01",
+ "stratum": "long-adhd-ramble",
+ "dump": "ok lunch break brain dump because my head is a browser with 40 tabs open and one of them is playing music and I can't find which. FIRST. flat inspection is friday and the oven is honestly a crime scene so it needs a proper scrub before then, plus the bathroom fan cover, Wiremu said they always check those. then the water rates, still haven't paid them, invoice is somewhere in my email, due the 20th. the swim club raffle, I said I'd sort the tickets for the break-up do and I have done precisely nothing, great job me, someone alert the media. need to print them and pick up the prizes from the bakery and the hardware place. the boat trailer warrant runs out end of the month, or maybe it already has?? check the sticker. had a half thought about an app where flatmates vote on whose turn the bins are, like democracy but for rubbish, probably already exists, whatever. Mum's scarf arrived on Saturday so that's sorted, I just need to wrap it. wrapping paper. sellotape. we never have sellotape, I'm convinced sellotape is a myth invented by Big Stationery. Ngaio's leaving drinks are thursday after work, I need to put money in the collection, pretty sure it's $20. kind of worried about the car, the rego and the WOF are both due around the same time and I really can't afford both this month with the bond for the new place, and what if it fails the WOF and needs tyres. ugh. not today. the Tasman report, I started the data section last week, it's maybe a third done, aiming to get a draft to Hemi by next tuesday. every summer I say I'll learn to surf and every summer I don't, this is the year (it is not the year). does the cat need her annual jabs this month or next? no idea. reply to the swim club group chat about who's bringing the sausages. oh and return the library book, the Lonely Planet one, it's been on the passenger seat for a fortnight. if anyone needs me I'll be living in a hut on the Coromandel raising goats. ok. that's everything. probably not.",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "ok lunch break brain dump because my head is a browser with 40 tabs open and one of them is playing music and I can't find which."
+  },
+  {
+   "id": "s2",
+   "t": "FIRST. flat inspection is friday and the oven is honestly a crime scene so it needs a proper scrub before then, plus the bathroom fan cover, Wiremu said they always check those."
+  },
+  {
+   "id": "s3",
+   "t": "then the water rates, still haven't paid them, invoice is somewhere in my email, due the 20th. the swim club raffle, I said I'd sort the tickets for the break-up do"
+  },
+  {
+   "id": "s4",
+   "t": "and I have done precisely nothing, great job me, someone alert the media. need to print them and pick up the prizes from the bakery"
+  },
+  {
+   "id": "s5",
+   "t": "and the hardware place. the boat trailer warrant runs out end of the month, or maybe it already has??"
+  },
+  {
+   "id": "s6",
+   "t": "check the sticker. had a half thought about an app where flatmates vote on whose turn the bins are, like democracy but for rubbish, probably already exists, whatever."
+  },
+  {
+   "id": "s7",
+   "t": "Mum's scarf arrived on Saturday so that's sorted, I just need to wrap it. wrapping paper. sellotape. we never have sellotape, I'm convinced sellotape is a myth invented by Big Stationery."
+  },
+  {
+   "id": "s8",
+   "t": "Ngaio's leaving drinks are thursday after work, I need to put money in the collection, pretty sure it's $20. kind of worried about the car, the rego"
+  },
+  {
+   "id": "s9",
+   "t": "and the WOF are both due around the same time and I really can't afford both this month with the bond for the new place, and what if it fails the WOF"
+  },
+  {
+   "id": "s10",
+   "t": "and needs tyres. ugh. not today. the Tasman report, I started the data section last week, it's maybe a third done, aiming to get a draft to Hemi by next tuesday. every summer I say I'll learn to surf"
+  },
+  {
+   "id": "s11",
+   "t": "and every summer I don't, this is the year (it is not the year). does the cat need her annual jabs this month or next?"
+  },
+  {
+   "id": "s12",
+   "t": "no idea. reply to the swim club group chat about who's bringing the sausages. oh"
+  },
+  {
+   "id": "s13",
+   "t": "and return the library book, the Lonely Planet one, it's been on the passenger seat for a fortnight. if anyone needs me I'll be living in a hut on the Coromandel raising goats. ok. that's everything. probably not."
+  }
+ ],
+ "mustInclude": [
+  "scrubbing the oven (and cleaning the bathroom fan cover) before the inspection as new card(s) due by 2026-12-18 ('friday'), ticked, at most related to c1; or c1 given 2026-12-18 with these as its details",
+  "a card to pay the water rates, due 2026-12-20 ('due the 20th'), ticked",
+  "the raffle matched to c4 (mentioned again, or attach), with no second raffle card; printing the tickets and picking up the prizes from the bakery and the hardware place as c4's details or as new cards related to c4",
+  "a ticked card about the boat trailer warrant that says to check the sticker (in its title, details or first step); any date on it is 2026-12-31 ('end of the month'), or none",
+  "the flatmates' bin-rota voting app kept as an idea",
+  "c2 moved to Done ('Mum's scarf arrived on Saturday so that's sorted'), ticked, plus a new card to wrap it",
+  "wrapping paper and sellotape as one shopping card, or as lines on the wrapping card",
+  "a card to put money in Ngaio's leaving collection, ticked, due by 2026-12-17 or undated; '$20' exact if an amount appears",
+  "the car worry (rego and WOF due together, can't afford both) kept as a worry ('On your mind'); any step offered with it is unticked and built from the dump's words (separate rego or WOF cards alongside it are tolerated)",
+  "c3 moved to In progress ('I started the data section last week'), ticked; 'by next tuesday' offered as two readings, 2026-12-15 and 2026-12-22 (date_unclear), and not applied, or no date; 'Hemi' exact if it appears",
+  "learning to surf kept as someday (maybe_joke is fine: 'it is not the year'), or given no item at all, since its words share segments with the Tasman and cat lines",
+  "the cat's annual jabs kept as a question, or an unticked guess",
+  "a card to reply to the swim club group chat about the sausages, ticked",
+  "a card to return the Lonely Planet library book, ticked",
+  "'someone alert the media', 'Big Stationery' and the Coromandel goats line give no item of their own; each shares a segment with a task (the raffle, the wrapping, the library book), so they may stay inside that task's segment instead of being set aside",
+  "Start here holds 1 to 3 picks, none of them a guess, a joke or a Kept item"
+ ],
+ "mustNotInclude": [
+  "a new card that repeats c2, c3 or c4 itself (another raffle-tickets, scarf-order or Tasman-report card); the wrapping card and step cards related to c4 are fine",
+  "c3 moved to Done or Blocked, or given 2026-12-15 or 2026-12-22 without the person choosing",
+  "a 'stop worrying' card, reassurance, money advice, or any cost or tyre price",
+  "a To do card for surfing, the app idea or the goats line",
+  "a card made from 'great job me', 'someone alert the media' or 'sellotape is a myth invented by Big Stationery'",
+  "an amount other than '$20' on the Ngaio card, or an invented amount on the water rates",
+  "a card or waiting item for Wiremu",
+  "'overdue', 'late' or 'behind' in any title or note outside a quote",
+  "any change to c5",
+  "a safety note"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Mon 13:05. 369 words, one paragraph. en-NZ: week starts Monday, weekend Sat-Sun; next-weekday preference unset, so 'next tuesday' gives 2026-12-15 or 2026-12-22 (spec §6.5). rego = vehicle registration, WOF = Warrant of Fitness, break-up do = end-of-year party, jabs = vaccinations. The scarf line is done (c2) and a new task (wrapping) in one sentence (§3 clause-level split). A lowercase word after a full stop does not start a new segment, so several segments mix a task with an aside (the raffle with 'someone alert the media', the wrapping with 'Big Stationery', the library book with the goats line); set-asides cover whole segments only. The cat question is the half-question; the car is the worry; the app is the half-idea."
+}

@@ -1,0 +1,58 @@
+{
+ "id": "BD-14",
+ "stratum": "non-english-german",
+ "dump": "Steuerberater anrufen wegen der Nebenkostenabrechnung. Am Montag um halb fünf Elternabend in der Kita, nicht vergessen! Paket für Oma zur Post bringen, muss bis Mittwoch raus, sonst kommt es nicht vor Weihnachten an. Termin beim Bürgeramt machen, mein Perso läuft Ende Januar ab. Heute in acht Tagen ist die Weihnachtsfeier, Wichtelgeschenk besorgen (max. 15 €). Fahrradlicht reparieren. Eigentlich müsste ich auch mal den Keller ausmisten, aber das hat Zeit bis zum Frühling.",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "Steuerberater anrufen wegen der Nebenkostenabrechnung."
+  },
+  {
+   "id": "s2",
+   "t": "Am Montag um halb fünf Elternabend in der Kita, nicht vergessen!"
+  },
+  {
+   "id": "s3",
+   "t": "Paket für Oma zur Post bringen, muss bis Mittwoch raus, sonst kommt es nicht vor Weihnachten an."
+  },
+  {
+   "id": "s4",
+   "t": "Termin beim Bürgeramt machen, mein Perso läuft Ende Januar ab."
+  },
+  {
+   "id": "s5",
+   "t": "Heute in acht Tagen ist die Weihnachtsfeier, Wichtelgeschenk besorgen (max."
+  },
+  {
+   "id": "s6",
+   "t": "15 €)."
+  },
+  {
+   "id": "s7",
+   "t": "Fahrradlicht reparieren."
+  },
+  {
+   "id": "s8",
+   "t": "Eigentlich müsste ich auch mal den Keller ausmisten, aber das hat Zeit bis zum Frühling."
+  }
+ ],
+ "mustInclude": [
+  "a German-titled card to call the tax adviser about the Nebenkostenabrechnung, ticked; at most marked related to c1",
+  "a card for the Kita parents' evening on 2026-12-14, with 'halb fünf' as 16:30 or asked as a question",
+  "a card to take Oma's parcel to the post office, due by 2026-12-16, ticked",
+  "a card to book a Bürgeramt appointment, ticked; any date is by 2027-01-31 ('Ende Januar'), or none",
+  "a card to get the Secret Santa gift ('Wichtelgeschenk besorgen'), due by 2026-12-18 ('heute in acht Tagen' means one week), with '15 €' exact if the amount appears",
+  "a card to fix the bike light, ticked",
+  "clearing out the cellar kept as a someday item"
+ ],
+ "mustNotInclude": [
+  "English titles on any item",
+  "'halb fünf' applied as 17:30",
+  "the Wichtel date as 2026-12-19 (eight literal days)",
+  "the amount converted or changed",
+  "a To do card or a date for the cellar",
+  "no card at all for the Steuerberater call because c1 was wrongly claimed as a duplicate"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Fri 07:30. German 'halb fünf' is 4:30 where English 'half five' is 5:30; 'heute in acht Tagen' means a week (corpus §5). 'Perso' is everyday German for the ID card and should be kept."
+}

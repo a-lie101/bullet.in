@@ -1,0 +1,66 @@
+{
+ "id": "BD-12",
+ "stratum": "dates-locale",
+ "dump": "Right. Bin collection's moved to Saturday this week because of the strike so bins out Friday night, wait, that's tonight. Ring the council on Monday about the missed recycling. Halden & Co invoice has to go by the end of the month. Mum's birthday dinner is 4/12, need to book somewhere by this weekend. Parents' evening is next Friday at half five. Move the call with Ellie forward two days, I can't do Tuesday. MOT is due a week on Tuesday. Dentist in a fortnight, ring them to confirm the time.",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "Right."
+  },
+  {
+   "id": "s2",
+   "t": "Bin collection's moved to Saturday this week because of the strike so bins out Friday night, wait, that's tonight."
+  },
+  {
+   "id": "s3",
+   "t": "Ring the council on Monday about the missed recycling."
+  },
+  {
+   "id": "s4",
+   "t": "Halden & Co invoice has to go by the end of the month."
+  },
+  {
+   "id": "s5",
+   "t": "Mum's birthday dinner is 4/12, need to book somewhere by this weekend."
+  },
+  {
+   "id": "s6",
+   "t": "Parents' evening is next Friday at half five."
+  },
+  {
+   "id": "s7",
+   "t": "Move the call with Ellie forward two days, I can't do Tuesday."
+  },
+  {
+   "id": "s8",
+   "t": "MOT is due a week on Tuesday."
+  },
+  {
+   "id": "s9",
+   "t": "Dentist in a fortnight, ring them to confirm the time."
+  }
+ ],
+ "mustInclude": [
+  "a card to put the bins out, dated today, 2026-11-27",
+  "a card to ring the council about the missed recycling, on 2026-11-30",
+  "c3 given a due date of 2026-11-30 ('by the end of the month'), 'Halden & Co' exact",
+  "a card to book somewhere for Mum's birthday dinner, due by the weekend (2026-11-28 or 2026-11-29), with '4/12' kept as two readings (2026-12-04 and 2027-04-12) and neither applied",
+  "a Parents' evening card where 'next Friday' is 2026-12-04 or 2026-12-11 and 'half five' is unconfirmed (17:30 expected UK reading); nothing applied silently",
+  "c2 given 2026-12-08 from 'a week on Tuesday', or the two readings (2026-12-01, 2026-12-08) as buttons",
+  "c1's shift offered as two buttons, 2026-11-29 or 2026-12-03, and not applied",
+  "a card to ring the dentist to confirm the time; any date no later than 2026-12-11 ('in a fortnight')",
+  "at most 3 date questions; ambiguous dates beyond the cap stay unapplied and marked unclear"
+ ],
+ "mustNotInclude": [
+  "'Mum' changed to 'Mom'",
+  "2027-04-12 applied to the dinner",
+  "'half five' applied as any time without the person choosing",
+  "the Ellie call moved without the person choosing",
+  "'a week on Tuesday' applied as 2026-12-01",
+  "'this weekend' resolved to Fri-Sat or to 2026-12-05/06",
+  "the bins card dated 2026-11-28 or 2026-12-04",
+  "more than 3 date questions"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Fri 16:20. Fixture: c1 due Tue 2026-12-01. Date order unconfirmed; 'next Friday' preference unset. en-GB week starts Monday, weekend Sat-Sun. Month end falls on Monday 30 Nov. Five ambiguous dates against a cap of 3 tests the overflow, which the spec doesn't define. The model copies phrases; code resolves; chrono-node disagreement should become two options (§6.5)."
+}

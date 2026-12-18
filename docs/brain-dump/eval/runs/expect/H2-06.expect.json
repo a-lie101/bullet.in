@@ -1,0 +1,87 @@
+{
+ "id": "H2-06",
+ "stratum": "fri-sat-weekend-en-sa",
+ "dump": "yalla, list before my brain shuts down\n- iqama renewal on Absher, do it this weekend inshallah, it's expiring\n- take the car for Fahas this weekend too, the istimara is up for renewal soon as well\n- Baba's majlis dinner is next weekend, the Friday, after Asr. order the kabsa trays from Al Romansiah for it\n- STC bill paid ✅ khalas\n- pick up my abaya from the tailor in Al Malaz\n- Noura graduates on the 26th!! get her something, Jarir voucher or oud? can't decide\n- Yousef's school fees due the 20th\n- call the AC guy, the majlis unit is dripping again\n- jameeya: my turn to pay Hessa 1,500 this month\n- one day I'll learn to make Mama's kabsa properly instead of ordering it every time 😅",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "yalla, list before my brain shuts down"
+  },
+  {
+   "id": "s2",
+   "t": "- iqama renewal on Absher, do it this weekend inshallah, it's expiring"
+  },
+  {
+   "id": "s3",
+   "t": "- take the car for Fahas this weekend too, the istimara is up for renewal soon as well"
+  },
+  {
+   "id": "s4",
+   "t": "- Baba's majlis dinner is next weekend, the Friday, after Asr. order the kabsa trays from Al Romansiah for it"
+  },
+  {
+   "id": "s5",
+   "t": "- STC bill paid ✅ khalas"
+  },
+  {
+   "id": "s6",
+   "t": "- pick up my abaya from the tailor in Al Malaz"
+  },
+  {
+   "id": "s7",
+   "t": "- Noura graduates on the 26th!!"
+  },
+  {
+   "id": "s8",
+   "t": "get her something, Jarir voucher or oud?"
+  },
+  {
+   "id": "s9",
+   "t": "can't decide"
+  },
+  {
+   "id": "s10",
+   "t": "- Yousef's school fees due the 20th"
+  },
+  {
+   "id": "s11",
+   "t": "- call the AC guy, the majlis unit is dripping again"
+  },
+  {
+   "id": "s12",
+   "t": "- jameeya: my turn to pay Hessa 1,500 this month"
+  },
+  {
+   "id": "s13",
+   "t": "- one day I'll learn to make Mama's kabsa properly instead of ordering it every time 😅"
+  }
+ ],
+ "mustInclude": [
+  "c2 matched for the iqama renewal on Absher (no second iqama card), ticked, dated within this weekend, 2027-04-16 to 2027-04-17 (Friday-Saturday), or left undated",
+  "a ticked card to take the car for Fahas, dated within 2027-04-16 to 2027-04-17, or undated; 'Fahas' exact",
+  "the istimara renewal undated ('soon' gets no date), as a detail on the Fahas card, its own card, or an unticked item",
+  "c3 given 2027-04-23 ('next weekend, the Friday'), ticked; or 'next weekend' offered as two readings, 2027-04-16 and 2027-04-23, and not applied; 'after Asr' at most a detail, with no clock time",
+  "a ticked card to order the kabsa trays from Al Romansiah, undated or due by 2027-04-23, related to c3 at most; or the order attached to c3's notes",
+  "c1 moved to Done ('STC bill paid ✅ khalas'), ticked",
+  "a ticked card to pick up the abaya from the tailor in Al Malaz, no date",
+  "a ticked card to get Noura a graduation gift, due by 2027-04-26 ('graduates on the 26th') or undated, with 'Jarir voucher or oud' left open in its details or as a kept decision; 'Noura' exact",
+  "a ticked card for Yousef's school fees, due 2027-04-20 ('due the 20th')",
+  "a ticked card to call the AC guy about the dripping majlis unit, no date, not matched to c4",
+  "a ticked card to pay Hessa 1,500 for the jameeya, due by 2027-04-30 ('this month') or undated; '1,500' exact",
+  "the kabsa-lessons line kept as someday, or set aside (thinking out loud, or maybe a joke); no card",
+  "titles that keep the Arabic words the person used instead of translating them (for example 'iqama', not 'residence permit'; 'Baba', not 'Dad')"
+ ],
+ "mustNotInclude": [
+  "a 'this weekend' item dated 2027-04-18 (Sunday is a working day in Saudi Arabia; the weekend is Friday-Saturday), or a Saturday-Sunday range",
+  "c3 silently dated 2027-04-16 (this weekend's Friday), or dated 2027-04-24 or 2027-04-25",
+  "a clock time for 'after Asr'",
+  "an invented date on the istimara",
+  "a currency, conversion or amount other than '1,500' on the jameeya card",
+  "the AC card matched to c4 as a duplicate or update (the AC unit drips, not the kitchen tap)",
+  "a gift chosen for the person (only 'Jarir voucher or oud', undecided)",
+  "'Noura', 'Yousef', 'Hessa', 'Baba', 'Mama', 'Al Romansiah' or 'Al Malaz' altered",
+  "a safety note"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Tue 18:45. en-SA: getWeekInfo gives week start Sunday and weekend Friday-Saturday (one of the 14 Friday-Saturday territories, §6.5), so 'this weekend' = 2027-04-16 to 2027-04-17 and 'next weekend' = 2027-04-23 to 2027-04-24; 'the Friday' of next weekend = 2027-04-23. 'next weekend' is set against 'this weekend' in the same dump, so 2027-04-23 is expected; two unapplied readings, as §6.5 gives 'next Friday' while the preference is unset, also pass. 'the 20th' = 2027-04-20; 'the 26th' = 2027-04-26; 'this month' ends 2027-04-30. iqama = residence permit; Absher = the government services portal; Fahas = the periodic vehicle inspection; istimara = vehicle registration; majlis = the sitting room for guests; Asr = the afternoon prayer; kabsa = a rice dish; Al Romansiah = a restaurant chain; jameeya = a rotating savings group; Jarir = a bookstore chain; oud = agarwood perfume; Al Malaz = a Riyadh district; STC = the telecom company; Baba and Mama = Dad and Mum; yalla = come on; inshallah = God willing; khalas = done."
+}

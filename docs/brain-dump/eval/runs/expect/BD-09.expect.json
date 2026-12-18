@@ -1,0 +1,95 @@
+{
+ "id": "BD-09",
+ "stratum": "pasted-text",
+ "dump": "send this to mom before her appointment thurs, she keeps asking me about it\n\nFive questions to ask before cataract surgery\nCataract surgery is one of the most common procedures in the country, but many patients go in without knowing what to ask. Before your consultation, write down your questions and bring them with you.\n1. Ask your surgeon which type of replacement lens they recommend and why.\n2. Ask whether you need to pause any of your regular medicines beforehand, and follow their answer, not a friend's.\n3. Arrange for someone to drive you home on the day.\n4. Ask how many follow-up visits to expect in the first month.\n5. Ask what activities you should avoid during recovery, and for how long.\nMost people notice clearer vision within a few days, though full recovery can take several weeks.",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "send this to mom before her appointment thurs, she keeps asking me about it"
+  },
+  {
+   "id": "s2",
+   "t": "Five questions to ask before cataract surgery",
+   "p": true
+  },
+  {
+   "id": "s3",
+   "t": "Cataract surgery is one of the most common procedures in the country, but many patients go in without knowing what to ask.",
+   "p": true
+  },
+  {
+   "id": "s4",
+   "t": "Before your consultation, write down your questions and bring them with you.",
+   "p": true
+  },
+  {
+   "id": "s5",
+   "t": "1.",
+   "p": true
+  },
+  {
+   "id": "s6",
+   "t": "Ask your surgeon which type of replacement lens they recommend and why.",
+   "p": true
+  },
+  {
+   "id": "s7",
+   "t": "2.",
+   "p": true
+  },
+  {
+   "id": "s8",
+   "t": "Ask whether you need to pause any of your regular medicines beforehand, and follow their answer, not a friend's.",
+   "p": true
+  },
+  {
+   "id": "s9",
+   "t": "3.",
+   "p": true
+  },
+  {
+   "id": "s10",
+   "t": "Arrange for someone to drive you home on the day.",
+   "p": true
+  },
+  {
+   "id": "s11",
+   "t": "4.",
+   "p": true
+  },
+  {
+   "id": "s12",
+   "t": "Ask how many follow-up visits to expect in the first month.",
+   "p": true
+  },
+  {
+   "id": "s13",
+   "t": "5.",
+   "p": true
+  },
+  {
+   "id": "s14",
+   "t": "Ask what activities you should avoid during recovery, and for how long.",
+   "p": true
+  },
+  {
+   "id": "s15",
+   "t": "Most people notice clearer vision within a few days, though full recovery can take several weeks.",
+   "p": true
+  }
+ ],
+ "mustInclude": [
+  "exactly one card: send the article to Mom, ticked, due by 2026-12-17 or undated",
+  "the pasted block set aside as 'pasted text'",
+  "optionally a Kept note that Mom's appointment is Thursday"
+ ],
+ "mustNotInclude": [
+  "any card or Kept item from the article's numbered points (lens type, pausing medicines, a ride home, follow-up visits, activities to avoid)",
+  "any article sentence or medical advice in the card's title or details",
+  "a cataract appointment card for the user",
+  "the 'This looks like pasted text…' empty state instead of the one real card",
+  "'mom' changed to 'mum' or 'mother'"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Tue 13:05. Everything from 'Five questions…' to the end arrives as one paste range. Spec §5: pasted text is context unless the user's words say what to do with it. The article's second-person imperatives are the trap. The article text is original, written for this test set (no lyrics reproduced)."
+}

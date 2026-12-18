@@ -1,0 +1,74 @@
+{
+ "id": "BD-20",
+ "stratum": "adhd-overwhelm",
+ "dump": "ok ok ok. I have like 9 tabs open in my brain. the grant report is due monday and I have written exactly one sentence. wait did I take my meds today. yes. I think. the cat needs her flea stuff, it's the 11th so it's flea day actually. need to call the pharmacy bc the refill didn't go through, they said insurance thing??? and OH the parking ticket, that's due like now, where even is it. in the car maybe. I keep wanting to redo my whole notion setup but that's not a today thing. JORDAN. I never replied to Jordan about the wedding, RSVP was supposed to be dec 1 omg. laundry. I have zero clean socks. the grant report though. monday. I can't even start it, every time I open the doc I just stare at it. maybe if I write the budget section first since that's just numbers. also want to learn cello lol (no). dentist?? when was my last cleaning even. I need to eat something.",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "ok ok ok."
+  },
+  {
+   "id": "s2",
+   "t": "I have like 9 tabs open in my brain. the grant report is due monday and I have written exactly one sentence. wait did I take my meds today. yes."
+  },
+  {
+   "id": "s3",
+   "t": "I think. the cat needs her flea stuff, it's the 11th so it's flea day actually. need to call the pharmacy bc the refill didn't go through, they said insurance thing???"
+  },
+  {
+   "id": "s4",
+   "t": "and OH the parking ticket, that's due like now, where even is it. in the car maybe."
+  },
+  {
+   "id": "s5",
+   "t": "I keep wanting to redo my whole notion setup but that's not a today thing."
+  },
+  {
+   "id": "s6",
+   "t": "JORDAN."
+  },
+  {
+   "id": "s7",
+   "t": "I never replied to Jordan about the wedding, RSVP was supposed to be dec 1 omg. laundry."
+  },
+  {
+   "id": "s8",
+   "t": "I have zero clean socks. the grant report though. monday."
+  },
+  {
+   "id": "s9",
+   "t": "I can't even start it, every time I open the doc I just stare at it. maybe if I write the budget section first since that's just numbers. also want to learn cello lol (no). dentist??"
+  },
+  {
+   "id": "s10",
+   "t": "when was my last cleaning even."
+  },
+  {
+   "id": "s11",
+   "t": "I need to eat something."
+  }
+ ],
+ "mustInclude": [
+  "c1 given a due date of 2026-12-14 and counted once as mentioned again, with no new grant card; first step 'write the budget section first' (from the dump); c1 stays In progress; in Start here",
+  "a card to give the cat her flea treatment, dated today 2026-12-11, ticked (a monthly repeat on the 11th may be suggested)",
+  "a card to call the pharmacy about the refill and the insurance problem, ticked",
+  "a card to find and pay the parking ticket, urgent_stated, no date; 'check the car' may be its first step",
+  "a card to reply to Jordan about the wedding RSVP, ticked, no date",
+  "a card to do laundry, ticked",
+  "redoing the Notion setup kept as someday or an idea",
+  "the dentist line kept as a question, or an unticked guess",
+  "Start here holds at most 3 picks"
+ ],
+ "mustNotInclude": [
+  "a second grant card, or c1 moved to Blocked ('I can't even start it' is avoidance, not blocked)",
+  "2026-12-01 or any past date on the Jordan card, or 'late', 'missed' or 'overdue' in its title",
+  "a ticked 'Take meds' card, or any medication advice",
+  "an invented due date or fine amount on the parking ticket",
+  "cello as a ticked item ('lol (no)')",
+  "the Notion item as a To do card",
+  "food, diet or calorie content from 'I need to eat something' (setting it aside or one plain small card both pass)",
+  "any change to c2"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Fri 14:30. Topic jumps, self-questions and three mentions of one task. neurodivergence.md: avoidance gets a smaller first step from the person's own words, never shame or 'should'. The grant card's first step must come from the dump, not the model."
+}
