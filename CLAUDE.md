@@ -49,7 +49,7 @@ Stack:
   - Test accounts go only on localhost and are deleted afterwards.
   - Secret values never go in chat, commits or logs.
 - **Cost.**
-  - The owner is on a Claude Pro plan. Automations bill to the subscription (the `CLAUDE_CODE_OAUTH_TOKEN` secret from `claude setup-token`), not to API credits.
+  - The owner was on a Claude Pro plan until 2026-12-18, then moved to a different Claude account; ask which plan it's on if limits matter. Automations bill to the subscription behind the `CLAUDE_CODE_OAUTH_TOKEN` secret (from `claude setup-token`), not to API credits.
   - Say so before starting anything billed as usage credits.
   - The 5-hour limit has been hit several times. Avoid large multi-agent runs unless the owner asks, and don't start them while a CI review is using the same window.
   - After a big run, report roughly how many tokens and agents it used.

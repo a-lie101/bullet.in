@@ -1,6 +1,6 @@
 # Handoff: state of bullet.in on 2026-12-18
 
-This file lets a new Claude Code chat continue the project without the old conversation. The old chat ran from 2026-11-18 to 2026-12-18 and covered Phases 1 and 2, the review team, and the Brain dump design. [`CLAUDE.md`](../CLAUDE.md) has the standing rules; this file has the state.
+This file lets a new Claude Code chat continue the project without the old conversation. The old chat ran from 2026-11-18 to 2026-12-18 and covered Phases 1 and 2, the review team, and the Brain dump design. [`CLAUDE.md`](../CLAUDE.md) has the standing rules; this file has the state. The owner is moving to a different Claude account, so §6 covers what that changes and how to start the new chat.
 
 ## 1. Where things stand
 
@@ -106,5 +106,33 @@ In order, once the owner says go:
 - **Review cost:** the reviews so far cost $0.07 to $0.57 each at nominal API prices. Check `/usage` now and then.
 - **On the owner's machine only, not in the repo:**
   - `.claude/handoff-notes.local.md` (git-ignored): the full consolidated notes from the old chat. It has dates, commit SHAs, every decision with its rationale, the CI debugging history and the research facts, plus local paths and notes on the owner's other projects, which is why it isn't committed. Read it when this file isn't enough.
-  - Claude Code's memory notes for this folder, which a new chat in the same folder loads automatically.
+  - Claude Code's memory notes for this folder. They belong to the old account's Claude Code setup on that machine, so a new account or machine may not load them. They're copied verbatim into Appendix A of `.claude/handoff-notes.local.md`.
   - The old chat's full transcript, a 24 MB JSONL file in Claude Code's project folder. It's searchable if something here turns out to be missing.
+
+## 6. Moving to a different Claude account
+
+Nothing about the code or GitHub depends on the Claude account. These things do:
+
+1. **Getting to the work.**
+   - **Same computer:** open this folder in Claude Code signed in to the new account. The checkout, `gh` login, `.env`, local database (`.data/`) and `.claude/handoff-notes.local.md` are already here.
+   - **Another computer:**
+     - Clone the repo and check out `docs/brain-dump-spec` (until PR #12 merges, it's the only branch with this file and `CLAUDE.md`).
+     - Copy `.claude/handoff-notes.local.md` across by hand, because it's git-ignored.
+     - Create `.env` from `.env.example`. A new `SESSION_SECRET` means pasting the GitHub token into the app again.
+     - Run `gh auth login`.
+2. **Review billing.**
+   - The `CLAUDE_CODE_OAUTH_TOKEN` repository secret is the old account's token, so automatic PR reviews and `@claude` replies keep using the old account's plan until it's replaced. If the old account's subscription ends, reviews fail.
+   - To move them: sign in to Claude Code as the new account, run `claude setup-token`, and paste the result into GitHub (Settings → Secrets and variables → Actions → `CLAUDE_CODE_OAUTH_TOKEN`).
+   - The owner does this. The token never goes into a chat.
+3. **Desktop app state.** Auto-fix watching of PR #12 was set in the old account's chat and doesn't move. In the new chat, ask Claude to bind PR #12 and turn Auto-fix on, and turn it off in the old chat so two chats don't act on the same events.
+4. **Plan limits.** `CLAUDE.md` assumes a Pro plan. Tell the new chat if the new account's plan is different.
+
+**First message for the new chat** (paste as is):
+
+```text
+You're taking over the bullet.in project in this folder from an earlier Claude Code chat on another account. You have none of its history. Read CLAUDE.md, docs/HANDOFF.md and, if it exists, .claude/handoff-notes.local.md (git-ignored private notes; read all of it, in parts). Then check the live state with git status, git log --oneline -8, git branch -a and gh pr list --state all --limit 15, and compare it with the notes.
+
+Report back in plain language: what's on main, what's open and which branch this checkout is on; the decisions waiting on me, each with your recommendation; the next three pieces of work in order; and anything in the notes that git or gh contradicts or that looks missing. Also bind PR #12 to this chat and ask me whether to turn on Auto-fix. Don't change code, commit, merge or delete anything until I answer.
+```
+
+If its summary matches what you know, nothing important was lost. If something's missing, the old account's chat transcript is still in Claude Code's project folder on the old machine, and the private notes say where.
