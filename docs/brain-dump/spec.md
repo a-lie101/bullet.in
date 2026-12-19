@@ -1,8 +1,8 @@
 # Brain dump: product and engineering spec
 
-Status: proposed for approval. Date: 2026-12-11, updated 2026-12-12 after the prompt stress test (§9.2). Basis: bullet.in `main` at 1bad710, ten research reports in [`research/`](research/), and three design lenses in [`design/`](design/) (`lens-experience.md`, `lens-ai.md`, `lens-platform.md`). The extraction prompt and its stress test are in [`prompt/`](prompt/) and [`eval/`](eval/).
+Status: decisions accepted on 2026-12-18 (§11); not built yet. Date: 2026-12-11, updated 2026-12-12 after the prompt stress test (§9.2). Basis: bullet.in `main` at 1bad710, ten research reports in [`research/`](research/), and three design lenses in [`design/`](design/) (`lens-experience.md`, `lens-ai.md`, `lens-platform.md`). The extraction prompt and its stress test are in [`prompt/`](prompt/) and [`eval/`](eval/).
 
-How to read this: §1 and §11 are what you approve; the rest is what gets built. Evidence labels: **strong** (meta-analysis or replicated trials), **moderate** (one solid study or a small literature), **weak** (one small study, theory or vendor claims), **folk** (untested practitioner advice). "Estimate" marks a number nobody has measured yet.
+How to read this: §1 is the summary and principles, and §11 records the owner's decisions; the rest is what gets built. Evidence labels: **strong** (meta-analysis or replicated trials), **moderate** (one solid study or a small literature), **weak** (one small study, theory or vendor claims), **folk** (untested practitioner advice). "Estimate" marks a number nobody has measured yet.
 
 ---
 
@@ -147,7 +147,7 @@ Each fragment gets one **kind** or one **set-aside reason**. One sentence can ho
 
 ### 4.2 Capture
 
-On desktop the button opens a right-hand panel beside the board (the future Phase 3 AI sidebar). Phones get it full-screen.
+On desktop the button opens a right-hand panel beside the board (the future Phase 4 AI sidebar). Phones get it full-screen.
 
 ```
 +--------------------------------------------+
@@ -179,7 +179,7 @@ On desktop the button opens a right-hand panel beside the board (the future Phas
 
 ### 4.3 Review
 
-Results land in the **Review** tab, never on the board. Phase 3's email and GitHub suggestions will share this tab, its rows and keys. Rows appear as read-only previews while Claude works. **Ticks, picks and the Add button turn on when sorting finishes**, so nothing appears ticked and then flips back when the safety result arrives.
+Results land in the **Review** tab, never on the board. Phase 4's email and GitHub suggestions will share this tab, its rows and keys. Rows appear as read-only previews while Claude works. **Ticks, picks and the Add button turn on when sorting finishes**, so nothing appears ticked and then flips back when the safety result arrives.
 
 ```
 +-----------------------------------------------------+
@@ -506,7 +506,7 @@ With `ALLOW_REGISTRATION=true`, the operator very probably becomes a GDPR contro
 
 - **`BrainDump`** (plain metadata): `userId`, `clientId` (unique per user), `status` (`saving → saved → processing → ready → reviewed`, or `failed` / `interrupted`), `error`, `model`, `effort`, `promptVersion`, `usage`, numeric `counts`, `timeZone`, `reviewedAt`.
 - **`DumpText`**: the same `_id`, `userId`, an encrypted box and `expireAt` with a TTL index, which MongoDB enforces even while the app is down. Text lives apart because TTL deletes whole documents. **Write order without transactions:** upsert `BrainDump` as `saving`, upsert `DumpText`, set `saved`, respond 201; a retry with the same client id finishes a half-done save.
-- **`Suggestion`** (shared with Phase 3): `userId`, `origin {kind: dump | email | github_mention, id}`, `seq`, `status` (`pending | accepted | dismissed | kept | let_go | superseded`), `preselect`, `cardId`, `acceptBatchId`, `undo {before}`, `expireAt`, and an encrypted box holding everything else. Kind and flags are encrypted too, because "worry" can reveal health information. "Kept" is a status, so promotion reuses the accept path.
+- **`Suggestion`** (shared with Phase 4): `userId`, `origin {kind: dump | email | github_mention, id}`, `seq`, `status` (`pending | accepted | dismissed | kept | let_go | superseded`), `preselect`, `cardId`, `acceptBatchId`, `undo {before}`, `expireAt`, and an encrypted box holding everything else. Kind and flags are encrypted too, because "worry" can reveal health information. "Kept" is a status, so promotion reuses the accept path.
 - **`Card`** gains `origin {kind, dumpId, suggestionId, batchId, quote?, at}` (a unique partial index on `origin.suggestionId` makes accept idempotent), `mentionCount`, `lastMentionedAt`, `touchedAt` (set by PATCH and `/move` for the moved card only, since renumbering touches `updatedAt` column-wide) and `focusedAt` (the Start here chip). `toPublicCard` and `web/src/types.ts` change in the same PR.
 - **`User`** gains `anthropic {apiKey (encrypted), keyHint, needsKey}`, mirroring `github`, plus the settings in §11, date preferences and consent. **`AiUsage`** holds `{userId, day, spentMicros, reservedMicros}`.
 
@@ -631,11 +631,13 @@ PR 7 runs alongside PRs 8–12, so the prompt is tuned while the UI is built. PR
 
 **Later:** in-app voice through one "OpenAI-compatible speech-to-text URL plus key" setting (cloud or self-hosted whisper.cpp), proxied by the server, with silence trimming, phantom-phrase filtering and an editable transcript; a live preview over SSE; opt-in Web Push (at most one a day); share target and email-in; private cards; low-energy mode.
 
-**Roadmap.** Brain dump should **become Phase 3**, ahead of Outlook (`README.md:71`). Its trust boundary is the simplest (your own words, no OAuth), and it builds what Outlook needs: the AI client, key settings, `Suggestion`, accept and undo, the cost cap, evals and the panel that *is* the AI sidebar. Outlook and GitHub mentions become Phase 4 as new `origin.kind` values; Slack moves to 5, packaging to 6.
+**Roadmap.** Brain dump **is Phase 3** (decided 2026-12-18), ahead of Outlook (`README.md:71`). Its trust boundary is the simplest (your own words, no OAuth), and it builds what Outlook needs: the AI client, key settings, `Suggestion`, accept and undo, the cost cap, evals and the panel that *is* the AI sidebar. Outlook and GitHub mentions are Phase 4, as new `origin.kind` values; Slack is Phase 5 and packaging Phase 6.
 
 ---
 
-## 11. Decisions for the owner
+## 11. Owner decisions
+
+Decided on 2026-12-18: the owner accepted every recommended default below.
 
 | # | Decision | Options | Recommended default |
 |---|---|---|---|

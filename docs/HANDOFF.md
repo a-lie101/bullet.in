@@ -9,7 +9,7 @@ This file lets a new Claude Code chat continue the project without the old conve
 | Phase 1: sign-in, cards API, React board | `main` (PR #2, plus the 401 fix in #8) | Merged |
 | Phase 2: GitHub issues assigned to you | `main` (PR #10, merge 3872ed8) | Merged. Tested only against a local fake GitHub, **never with the owner's real token**. |
 | Claude review team on PRs | `main` (PRs #3, #4, #6, #7, #9, #11) | Merged and working. See [`docs/code-review.md`](code-review.md). |
-| Brain dump: spec, research, prompt, stress test, raw data | Branch `docs/brain-dump-spec`, **PR #12, open** | The automatic review covered only the first commit (fae815c), and only its harness scripts and the root README: "No issues found". Later commits (raw data, this file, `CLAUDE.md`) aren't reviewed, because pushes don't start a review. Waiting on the owner's decisions (§2). |
+| Brain dump: spec, research, prompt, stress test, raw data | Branch `docs/brain-dump-spec`, **PR #12, open** | The automatic review covered only the first commit (fae815c), and only its harness scripts and the root README: "No issues found". Later commits (raw data, this file, `CLAUDE.md`) aren't reviewed, because pushes don't start a review. Its decisions were accepted on 2026-12-18; merging waits on the owner (§2). |
 | Pre-Phase-1 project and ticket CRUD routes | Branch `backup/pre-phase-1-crud-routes`, and the local `git stash` it came from | Backup only, never merge |
 
 `main` is at 1bad710. The old branches for PRs #1 to #11 are all merged and could be deleted, and the stash could be dropped now that the backup branch holds it (ask first). The remote branch `add-claude-github-actions-…` came from the Claude GitHub App's setup PR (#3).
@@ -18,28 +18,30 @@ This file lets a new Claude Code chat continue the project without the old conve
 
 ## 2. Decisions waiting on the owner
 
-1. **Brain dump as Phase 3**, ahead of the Outlook and GitHub-mention sources. Recommended: yes. It builds the AI client, key settings, review panel, accept and undo, and spend cap those need, and it has the simplest trust boundary. The README on PR #12 already shows it that way.
-2. **The other 12 Brain dump decisions** in spec §11 ([`brain-dump/spec.md`](brain-dump/spec.md)). Each has a recommended default; the owner can accept them all at once. The ones with most effect:
-   - raw dumps deleted 30 days after review;
-   - inferred items start unticked;
-   - a $1-a-day AI cap;
-   - crisis wording shipped as a draft on the owner's instance, and reviewed by someone qualified before any public release;
-   - multi-user instances off until enabled.
-3. **Merge PR #12.** It's docs only, so it can merge before or after these decisions. Merging it also puts `CLAUDE.md` on `main`.
+**Decided on 2026-12-18:** Brain dump is Phase 3, ahead of the Outlook and GitHub-mention sources, and all 13 decisions in spec §11 ([`brain-dump/spec.md`](brain-dump/spec.md)) take their recommended defaults. The ones with most effect:
+- raw dumps deleted 30 days after review;
+- inferred items start unticked;
+- a $1-a-day AI cap;
+- crisis wording shipped as a draft on the owner's instance, and reviewed by someone qualified before any public release;
+- multi-user instances off until enabled.
+
+Still open:
+
+1. **Merge PR #12.** It's docs only. Merging it also puts `CLAUDE.md` on `main`.
    - Optionally, first add the `claude-review` label for a full review, which uses Pro usage.
-   - The raw stress-test data in `docs/brain-dump/eval/runs/` (about 4 MB, local paths scrubbed) becomes public with it. It could be dropped if the owner prefers.
-4. **A license.** `package.json` says ISC, but there's no LICENSE file. That's Brain dump PR 1's job, but the owner picks the license.
-5. **Later, for Phase 4 (AI sidebar sources):**
+   - The raw stress-test data in `docs/brain-dump/eval/runs/` (about 4 MB, local paths scrubbed) is already public, because the branch is pushed to the public repo. Removing it now wouldn't take it back.
+2. **A license.** `package.json` says ISC, but there's no LICENSE file. That's Brain dump PR 1's job, but the owner picks the license.
+3. **Later, for Phase 4 (AI sidebar sources):**
    - Scan on a timer or on demand. Recommended: on demand first.
    - Which source comes first. Recommended: GitHub mentions.
    - Outlook needs a free Azure app registration with `Mail.Read` for personal accounts. Claude walks the owner through it.
    - Before Phase 5: whether the owner's Slack workspace lets members install apps. To check, create an app at api.slack.com/apps with the `search:read` user scope and try Install to Workspace.
 
    Brain dump's spec settles whose Anthropic key is used: the owner's own Console key, billed per use and separate from the Pro plan.
-6. **Owner-only account chores:**
+4. **Owner-only account chores:**
    - Confirm that usage credits are off in claude.ai settings, so reaching the plan limit pauses reviews instead of charging. This was never confirmed.
    - Renew the `CLAUDE_CODE_OAUTH_TOKEN` repository secret before it expires, around 2027-11-18, using `claude setup-token`.
-7. **The real-token test of Phase 2.** Claude must never handle the token. Steps for the owner:
+5. **The real-token test of Phase 2.** Claude must never handle the token. Steps for the owner:
    - Run `npm run db:dev` and `npm run dev`, then create the owner account.
    - Click Connect GitHub and paste their own token.
    - Close or unassign an issue, click Sync GitHub, and check the board.

@@ -2,15 +2,17 @@
 
 Write or dictate everything on your mind, in any order and any state. bullet.in saves it first; when you press **Sort it**, Claude proposes new cards, changes to cards you already have, and things to keep off the board. You tick what you want, add it in one step, and one Undo reverses the batch. Nothing reaches the board without your say.
 
-Status: designed and stress-tested, not built. It's planned as Phase 3 of the roadmap, ahead of the email and GitHub-mention sources, because it builds the AI client, review panel, accept and undo, and spend cap they need.
+Status: designed and stress-tested, not built. It's Phase 3 of the roadmap, ahead of the email and GitHub-mention sources, because it builds the AI client, review panel, accept and undo, and spend cap they need. The owner confirmed that order, and accepted every recommended default in the spec's §11, on 2026-12-18.
 
 ## Read in this order
 
-1. **[`spec.md`](spec.md)**: the product and engineering spec. §1 (summary and principles) and §11 (decisions for the owner) are the parts to approve; §2 covers what the research supports and what it doesn't; §10 is the delivery plan in 12 pull requests.
+1. **[`spec.md`](spec.md)**: the product and engineering spec. §1 (summary and principles) and §11 (the owner's decisions) are the parts to read first; §2 covers what the research supports and what it doesn't; §10 is the delivery plan in 12 pull requests.
 2. **[`prompt/`](prompt/README.md)**: the extraction prompt to ship (version 3), its output schema, the full request, and why each rule is there.
 3. **[`eval/`](eval/README.md)**: how three prompt versions were tested on 48 messy dumps, blind-graded, with results per dump and what version 3 still gets wrong.
 
 ## Background
+
+The research and design files predate the roadmap decision. Where they call the email and GitHub-mention sidebar "Phase 3", it's now Phase 4.
 
 | File | What it covers |
 |---|---|
