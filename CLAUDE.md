@@ -90,8 +90,7 @@ Details are in [`docs/code-review.md`](docs/code-review.md). The quirks that cos
 
 - **Ports.** The API ignores `PORT` outside production, because the preview launcher injects `PORT=5180`. Use `API_PORT` in development.
 - **rolldown "Cannot find native binding".** vitest or vite fails this way after incremental installs, from npm's optional-dependency bug. Fix it with `rm -rf node_modules web/node_modules package-lock.json && npm install`.
-- **`helmet()` defaults in `src/app.ts`** send `upgrade-insecure-requests`. Browsers then likely fail to load the production build's scripts over plain HTTP on a LAN address. Fix this before self-host packaging (spec §8.5 of Brain dump).
-- **No LICENSE file**, although `package.json` says ISC.
+- **Content security policy.** `src/app.ts` drops helmet's default `upgrade-insecure-requests`. On a plain-HTTP LAN address it made browsers fetch the production build's own scripts over https, which left a blank page; `test/api.test.ts` guards this. Browsers don't upgrade requests to `localhost`, so check it in a browser by LAN IP or a name like `127.0.0.1.nip.io`.
 - **Tooling choices.**
   - Use `tsx`, not ts-node, which can't load the server.
   - The dev database is `mongodb-memory-server-core` plus `tslib`; the full `mongodb-memory-server` package's install script fails.
