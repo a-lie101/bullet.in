@@ -1,4 +1,4 @@
-# Handoff: state of bullet.in on 2026-12-18
+# Handoff: state of bullet.in, updated 2026-12-19
 
 This file lets a new Claude Code chat continue the project without the old conversation. The old chat ran from 2026-11-18 to 2026-12-18 and covered Phases 1 and 2, the review team, and the Brain dump design. [`CLAUDE.md`](../CLAUDE.md) has the standing rules; this file has the state. The owner is moving to a different Claude account, so §6 covers what that changes and how to start the new chat.
 
@@ -9,12 +9,11 @@ This file lets a new Claude Code chat continue the project without the old conve
 | Phase 1: sign-in, cards API, React board | `main` (PR #2, plus the 401 fix in #8) | Merged |
 | Phase 2: GitHub issues assigned to you | `main` (PR #10, merge 3872ed8) | Merged. Tested only against a local fake GitHub, **never with the owner's real token**. |
 | Claude review team on PRs | `main` (PRs #3, #4, #6, #7, #9, #11) | Merged and working. See [`docs/code-review.md`](code-review.md). |
-| Brain dump: spec, research, prompt, stress test, raw data | Branch `docs/brain-dump-spec`, **PR #12, open** | The automatic review covered only the first commit (fae815c), and only its harness scripts and the root README: "No issues found". Later commits (raw data, this file, `CLAUDE.md`) aren't reviewed, because pushes don't start a review. Its decisions were accepted on 2026-12-18; merging waits on the owner (§2). |
+| Brain dump: spec, research, prompt, stress test, raw data | `main` (PR #12, merge 287df98) | Merged on 2026-12-19, not built. Merged without a full review on the owner's word: the automatic review covered only the first commit (fae815c). Its decisions were accepted on 2026-12-18 (§2). |
+| Brain dump PR 1: CSP fix and LICENSE | Branch `fix/csp-and-license` | In progress; see its PR |
 | Pre-Phase-1 project and ticket CRUD routes | Branch `backup/pre-phase-1-crud-routes`, and the local `git stash` it came from | Backup only, never merge |
 
-`main` is at 1bad710. The old branches for PRs #1 to #11 are all merged and could be deleted, and the stash could be dropped now that the backup branch holds it (ask first). The remote branch `add-claude-github-actions-…` came from the Claude GitHub App's setup PR (#3).
-
-**PR #12 follow-up:** Auto-fix (the desktop app's CI and review-comment watcher) was on in the old chat. A new chat should bind PR #12 and turn Auto-fix on again, if wanted.
+`main` is at 287df98. The old branches for PRs #1 to #12 are all merged and could be deleted, and the stash could be dropped now that the backup branch holds it (ask first). The remote branch `add-claude-github-actions-…` came from the Claude GitHub App's setup PR (#3).
 
 ## 2. Decisions waiting on the owner
 
@@ -25,23 +24,21 @@ This file lets a new Claude Code chat continue the project without the old conve
 - crisis wording shipped as a draft on the owner's instance, and reviewed by someone qualified before any public release;
 - multi-user instances off until enabled.
 
+**Also decided on 2026-12-19:** PR #12 merged without a full review, and the license is ISC (added in Brain dump PR 1).
+
 Still open:
 
-1. **Merge PR #12.** It's docs only. Merging it also puts `CLAUDE.md` on `main`.
-   - Optionally, first add the `claude-review` label for a full review, which uses Pro usage.
-   - The raw stress-test data in `docs/brain-dump/eval/runs/` (about 4 MB, local paths scrubbed) is already public, because the branch is pushed to the public repo. Removing it now wouldn't take it back.
-2. **A license.** `package.json` says ISC, but there's no LICENSE file. That's Brain dump PR 1's job, but the owner picks the license.
-3. **Later, for Phase 4 (AI sidebar sources):**
+1. **Later, for Phase 4 (AI sidebar sources):**
    - Scan on a timer or on demand. Recommended: on demand first.
    - Which source comes first. Recommended: GitHub mentions.
    - Outlook needs a free Azure app registration with `Mail.Read` for personal accounts. Claude walks the owner through it.
    - Before Phase 5: whether the owner's Slack workspace lets members install apps. To check, create an app at api.slack.com/apps with the `search:read` user scope and try Install to Workspace.
 
    Brain dump's spec settles whose Anthropic key is used: the owner's own Console key, billed per use and separate from the Pro plan.
-4. **Owner-only account chores:**
+2. **Owner-only account chores:**
    - Confirm that usage credits are off in claude.ai settings, so reaching the plan limit pauses reviews instead of charging. This was never confirmed.
-   - Renew the `CLAUDE_CODE_OAUTH_TOKEN` repository secret before it expires, around 2027-11-18, using `claude setup-token`.
-5. **The real-token test of Phase 2.** Claude must never handle the token. Steps for the owner:
+   - Replace the `CLAUDE_CODE_OAUTH_TOKEN` repository secret with a token from the new Claude account (§6.2). It still holds the old account's token, set on 2026-11-18, and tokens last about a year.
+3. **The real-token test of Phase 2.** Claude must never handle the token. Steps for the owner:
    - Run `npm run db:dev` and `npm run dev`, then create the owner account.
    - Click Connect GitHub and paste their own token.
    - Close or unassign an issue, click Sync GitHub, and check the board.
@@ -55,7 +52,7 @@ Still open:
 
 In order, once the owner says go:
 
-1. **Brain dump PR 1, prerequisites:**
+1. **Brain dump PR 1, prerequisites** (on `fix/csp-and-license`):
    - Fix `helmet()` in `src/app.ts`, whose default CSP sends `upgrade-insecure-requests` and likely breaks the production build over plain HTTP on a LAN. Add a header test.
    - Add the LICENSE.
    - A small Express server using `helmet()` with a script tag reproduces the CSP problem when you load it by LAN IP.
@@ -118,7 +115,7 @@ Nothing about the code or GitHub depends on the Claude account. These things do:
 1. **Getting to the work.**
    - **Same computer:** open this folder in Claude Code signed in to the new account. The checkout, `gh` login, `.env`, local database (`.data/`) and `.claude/handoff-notes.local.md` are already here.
    - **Another computer:**
-     - Clone the repo and check out `docs/brain-dump-spec` (until PR #12 merges, it's the only branch with this file and `CLAUDE.md`).
+     - Clone the repo. `main` has this file and `CLAUDE.md`.
      - Copy `.claude/handoff-notes.local.md` across by hand, because it's git-ignored.
      - Create `.env` from `.env.example`. A new `SESSION_SECRET` means pasting the GitHub token into the app again.
      - Run `gh auth login`.
@@ -126,7 +123,7 @@ Nothing about the code or GitHub depends on the Claude account. These things do:
    - The `CLAUDE_CODE_OAUTH_TOKEN` repository secret is the old account's token, so automatic PR reviews and `@claude` replies keep using the old account's plan until it's replaced. If the old account's subscription ends, reviews fail.
    - To move them: sign in to Claude Code as the new account, run `claude setup-token`, and paste the result into GitHub (Settings → Secrets and variables → Actions → `CLAUDE_CODE_OAUTH_TOKEN`).
    - The owner does this. The token never goes into a chat.
-3. **Desktop app state.** Auto-fix watching of PR #12 was set in the old account's chat and doesn't move. In the new chat, ask Claude to bind PR #12 and turn Auto-fix on, and turn it off in the old chat so two chats don't act on the same events.
+3. **Desktop app state.** Auto-fix belongs to a chat and doesn't move between accounts. In a new chat, ask Claude to bind any open PR and turn Auto-fix on if wanted, and turn it off in the old chat so two chats don't act on the same events.
 4. **Plan limits.** `CLAUDE.md` assumes a Pro plan. Tell the new chat if the new account's plan is different.
 
 **First message for the new chat** (paste as is):
@@ -134,7 +131,7 @@ Nothing about the code or GitHub depends on the Claude account. These things do:
 ```text
 You're taking over the bullet.in project in this folder from an earlier Claude Code chat on another account. You have none of its history. Read CLAUDE.md, docs/HANDOFF.md and, if it exists, .claude/handoff-notes.local.md (git-ignored private notes; read all of it, in parts). Then check the live state with git status, git log --oneline -8, git branch -a and gh pr list --state all --limit 15, and compare it with the notes.
 
-Report back in plain language: what's on main, what's open and which branch this checkout is on; the decisions waiting on me, each with your recommendation; the next three pieces of work in order; and anything in the notes that git or gh contradicts or that looks missing. Also bind PR #12 to this chat and ask me whether to turn on Auto-fix. Don't change code, commit, merge or delete anything until I answer.
+Report back in plain language: what's on main, what's open and which branch this checkout is on; the decisions waiting on me, each with your recommendation; the next three pieces of work in order; and anything in the notes that git or gh contradicts or that looks missing. Also bind any open PR to this chat and ask me whether to turn on Auto-fix. Don't change code, commit, merge or delete anything until I answer.
 ```
 
 If its summary matches what you know, nothing important was lost. If something's missing, the old account's chat transcript is still in Claude Code's project folder on the old machine, and the private notes say where.

@@ -48,7 +48,7 @@ Open http://localhost:5180. The first visit asks you to create the owner account
 | `npm run build` | Build both for production |
 | `npm start` | Run the production build: one server on `PORT` serves the app and the API |
 
-To run in production: `npm run build`, then `NODE_ENV=production npm start`. Behind a reverse proxy that handles HTTPS, also set `TRUST_PROXY=true`.
+To run in production: `npm run build`, then `NODE_ENV=production npm start`. Plain HTTP works on your own network. For HTTPS, which the planned installable app will need, put a TLS reverse proxy (such as Caddy) or Tailscale Serve in front of it, and set `TRUST_PROXY=true`.
 
 ## Layout
 
@@ -72,3 +72,7 @@ scripts/       Development helpers
 4. AI sidebar sources: action items from Outlook (personal accounts first) and GitHub mentions, reviewed in the same panel
 5. Slack DMs and mentions as an AI source; work Microsoft 365 mailboxes
 6. Self-host packaging (Docker Compose) and a setup guide
+
+## License
+
+ISC. See [LICENSE](LICENSE).

@@ -15,7 +15,10 @@ export function createApp() {
   const app = express();
   if (config.trustProxy) app.set('trust proxy', 1);
 
-  app.use(helmet());
+  // helmet's default content security policy includes upgrade-insecure-requests,
+  // which makes browsers fetch this app's own scripts over https. Over plain HTTP
+  // on a home network that fails and the page stays blank, so drop that directive.
+  app.use(helmet({ contentSecurityPolicy: { directives: { upgradeInsecureRequests: null } } }));
   app.use(express.json({ limit: '100kb' }));
 
   app.get('/api/health', (_req, res) => {

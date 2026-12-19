@@ -199,6 +199,19 @@ describe('settings', () => {
   });
 });
 
+describe('security headers', () => {
+  it('keeps the content security policy but never upgrades requests to https', async () => {
+    // Self-hosters often serve plain HTTP on a home network. There,
+    // upgrade-insecure-requests makes the browser fetch the app's own scripts
+    // over https, which fails and leaves a blank page.
+    const response = await request(app).get('/api/health').expect(200);
+    const policy = response.headers['content-security-policy'];
+    expect(policy).toContain("default-src 'self'");
+    expect(policy).toContain("script-src 'self'");
+    expect(policy).not.toContain('upgrade-insecure-requests');
+  });
+});
+
 function titlesIn(cards: Array<{ title: string; column: string; position: number }>, column: string) {
   return cards
     .filter((card) => card.column === column)
