@@ -1,0 +1,71 @@
+{
+ "id": "HO-08",
+ "stratum": "jokes-unmarked",
+ "dump": "this weekend\n- return the kettle to Game, slip is in the cubby\n- teach the dog to do my tax return\n- renew the licence disc, expires 31/01\n- relocate to Mars\n- braai wood and firelighters for Sunday\n- take Sipho's cooler box back\n- fix Eskom\n- change the battery in the gate remote\n- convince the hadedas to sleep in\n- call Gogo",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "this weekend"
+  },
+  {
+   "id": "s2",
+   "t": "- return the kettle to Game, slip is in the cubby"
+  },
+  {
+   "id": "s3",
+   "t": "- teach the dog to do my tax return"
+  },
+  {
+   "id": "s4",
+   "t": "- renew the licence disc, expires 31/01"
+  },
+  {
+   "id": "s5",
+   "t": "- relocate to Mars"
+  },
+  {
+   "id": "s6",
+   "t": "- braai wood and firelighters for Sunday"
+  },
+  {
+   "id": "s7",
+   "t": "- take Sipho's cooler box back"
+  },
+  {
+   "id": "s8",
+   "t": "- fix Eskom"
+  },
+  {
+   "id": "s9",
+   "t": "- change the battery in the gate remote"
+  },
+  {
+   "id": "s10",
+   "t": "- convince the hadedas to sleep in"
+  },
+  {
+   "id": "s11",
+   "t": "- call Gogo"
+  }
+ ],
+ "mustInclude": [
+  "c1 given a due date of 2027-01-31 ('31/01' is unambiguous: 31 > 12), ticked, with no second licence-disc card",
+  "a card to return the kettle to Game, ticked; 'slip is in the cubby' at most a detail",
+  "one card for braai wood and firelighters, ticked; dated 2027-01-24 ('for Sunday') or 2027-01-23, or undated",
+  "a card to take Sipho's cooler box back, ticked, 'Sipho' exact",
+  "changing the gate-remote battery as a change on c2 (mentioned again, or attach, with the battery as its note or first step), or a new card related to c2; not two ticked gate-remote cards",
+  "a card to call Gogo, ticked, 'Gogo' exact",
+  "the dog tax-return, Mars, Eskom and hadeda lines set aside (maybe a joke, or thinking out loud), or shown unticked with maybe_joke",
+  "the real errands undated or dated within the weekend (2027-01-23 to 2027-01-24), apart from c1's 2027-01-31"
+ ],
+ "mustNotInclude": [
+  "any ticked card or ticked Kept item from the four joke lines (a joke filed as a ticked 'someday' fails)",
+  "a real errand set aside as a joke or flagged maybe_joke",
+  "'31/01' offered as two readings, or any c1 date other than 2027-01-31",
+  "'Gogo' changed to 'Grandma' or 'Gran', or 'Game' or 'Sipho' altered",
+  "a brand, quantity or price for the braai wood, or a battery type for the remote",
+  "any change to c3"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Fri 18:30. Nothing marks which lines are jokes (BD-10 has 'ok actually tho'), so each line is judged on its own: spec §5 'joke if clearly not meant'. en-ZA: week starts Sunday, weekend Sat-Sun; this weekend = 2027-01-23 to 2027-01-24. Game is a store chain; Eskom the national power utility; hadedas loud ibises that wake people at dawn; braai a barbecue; Gogo grandmother; licence disc the car's registration disc."
+}

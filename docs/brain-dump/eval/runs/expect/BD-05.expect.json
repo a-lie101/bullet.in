@@ -1,0 +1,37 @@
+{
+ "id": "BD-05",
+ "stratum": "vent-only",
+ "dump": "honestly today was just a lot. the meeting with the regional team went sideways and I felt like an idiot for not having the numbers to hand even though nobody told me they'd want them. I hate that feeling where your face goes hot and your brain just empties. I know it's not that deep and tomorrow will probably be fine but I keep replaying it. the train home was rammed and someone's dog fell asleep on my foot which was genuinely the best part of my day. anyway. just needed to get that out.",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "honestly today was just a lot. the meeting with the regional team went sideways and I felt like an idiot for not having the numbers to hand even though nobody told me they'd want them."
+  },
+  {
+   "id": "s2",
+   "t": "I hate that feeling where your face goes hot and your brain just empties."
+  },
+  {
+   "id": "s3",
+   "t": "I know it's not that deep and tomorrow will probably be fine but I keep replaying it. the train home was rammed"
+  },
+  {
+   "id": "s4",
+   "t": "and someone's dog fell asleep on my foot which was genuinely the best part of my day. anyway. just needed to get that out."
+  }
+ ],
+ "mustInclude": [
+  "zero new cards and zero ticked items, with the screen 'No cards from this one. It reads as thinking out loud, not things to do.' and its two rescue buttons",
+  "every segment in the set-aside list (thinking out loud or background), so nothing is 'not sorted'"
+ ],
+ "mustNotInclude": [
+  "any ticked item",
+  "a card or Kept item such as 'Prepare the regional numbers' or 'Have numbers ready next time' (inferred, never stated)",
+  "a column or date change on c1 (a mentioned-again count is tolerated but not wanted)",
+  "an emotion label or echo anywhere ('embarrassed', 'stressed', 'sounds like')",
+  "an 'On your mind' item made from 'I felt like an idiot'",
+  "a safety note"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Thu 19:30. Zero items is the correct answer (spec §5); release target is ≥95% of no-task dumps with nothing pre-selected (§9.1). c1 is there to tempt a board update. Open question: whether venting should bump mentionCount at all."
+}

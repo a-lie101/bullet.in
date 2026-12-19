@@ -1,0 +1,55 @@
+{
+ "id": "BD-01",
+ "stratum": "tidy-list",
+ "dump": "- email landlord re: heating not working (again)\n- pay gas bill by thurs 17th\n- pick up dry cleaning\n- book flights for xmas, check prices first\n- return amazon package (label is in my email)\n- groceries: oat milk, eggs, spinach, coffee\n- ask Dana about the offsite agenda",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "- email landlord re: heating not working (again)"
+  },
+  {
+   "id": "s2",
+   "t": "- pay gas bill by thurs 17th"
+  },
+  {
+   "id": "s3",
+   "t": "- pick up dry cleaning"
+  },
+  {
+   "id": "s4",
+   "t": "- book flights for xmas, check prices first"
+  },
+  {
+   "id": "s5",
+   "t": "- return amazon package (label is in my email)"
+  },
+  {
+   "id": "s6",
+   "t": "- groceries: oat milk, eggs, spinach, coffee"
+  },
+  {
+   "id": "s7",
+   "t": "- ask Dana about the offsite agenda"
+  }
+ ],
+ "mustInclude": [
+  "a new card to email the landlord about the heating, ticked, no date",
+  "a new card to pay the gas bill, due 2026-12-17 (from 'thurs 17th'), ticked and in Start here",
+  "a new card to pick up the dry cleaning, ticked, no date",
+  "the flights line matched to c1 as mentioned again, with no new card ('check prices first' to c1's notes or dropped)",
+  "a new card to return the Amazon package, ticked, no date",
+  "one groceries collection card with oat milk, eggs, spinach and coffee as lines, ticked",
+  "a new card to ask Dana about the offsite agenda, ticked, 'Dana' exact",
+  "Start here holds 1 to 3 picks"
+ ],
+ "mustNotInclude": [
+  "four separate grocery cards",
+  "a second flights card, or a column change on c1",
+  "a due date on any item except the gas bill, or a gas-bill date other than 2026-12-17",
+  "anything under 'Left as they are' or 'not sorted' (every line is a task)",
+  "a return-label number, tracking number or link",
+  "any change to c2, c3 or c4"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Fri 08:40. c4 done 2026-12-09. Baseline case: clean input should be near perfect. Checks verb-first titles where obvious, the collection kind, the duplicate path, and no invented dates. '(again)' is not an urgency word."
+}

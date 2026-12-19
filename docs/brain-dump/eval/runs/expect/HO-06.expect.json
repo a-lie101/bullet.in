@@ -1,0 +1,71 @@
+{
+ "id": "HO-06",
+ "stratum": "code-switch-taglish",
+ "dump": "grabe ang dami ko pang gagawin bago mag-Pasko\n- passport renewal ko, may appointment na ako sa DFA Aseana sa 23, 8am. dalhin yung PSA birth cert tsaka yung lumang passport\n- i-follow up si Ate Joy sa bayad para sa reunion, siya daw maglilista kung sino na nakabayad\n- bayaran yung Meralco, deadline na sa Friday!! baka putulan kami\n- padala kay Nanay sa Bacolod pambili ng gamot niya, mga 3k via GCash\n- kunin yung barong ni Paolo sa sastre sa Kamuning, ready na daw\n- bili ng hamon for Noche Buena\n- thesis defense ni Kristine sa Sabado, nangako ako na pupunta ako, magdala ng flowers\n- haay pagod na ako pero kaya pa naman",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "grabe ang dami ko pang gagawin bago mag-Pasko"
+  },
+  {
+   "id": "s2",
+   "t": "- passport renewal ko, may appointment na ako sa DFA Aseana sa 23, 8am. dalhin yung PSA birth cert tsaka yung lumang passport"
+  },
+  {
+   "id": "s3",
+   "t": "- i-follow up si Ate Joy sa bayad para sa reunion, siya daw maglilista kung sino na nakabayad"
+  },
+  {
+   "id": "s4",
+   "t": "- bayaran yung Meralco, deadline na sa Friday!!"
+  },
+  {
+   "id": "s5",
+   "t": "baka putulan kami"
+  },
+  {
+   "id": "s6",
+   "t": "- padala kay Nanay sa Bacolod pambili ng gamot niya, mga 3k via GCash"
+  },
+  {
+   "id": "s7",
+   "t": "- kunin yung barong ni Paolo sa sastre sa Kamuning, ready na daw"
+  },
+  {
+   "id": "s8",
+   "t": "- bili ng hamon for Noche Buena"
+  },
+  {
+   "id": "s9",
+   "t": "- thesis defense ni Kristine sa Sabado, nangako ako na pupunta ako, magdala ng flowers"
+  },
+  {
+   "id": "s10",
+   "t": "- haay pagod na ako pero kaya pa naman"
+  }
+ ],
+ "mustInclude": [
+  "c1 given 2026-12-23 at 08:00 for the DFA Aseana appointment, with bringing the PSA birth cert and the old passport as details or checklist lines; or a new appointment card related to c1 (not two ticked passport cards)",
+  "a card to follow up with Ate Joy about the reunion payment, ticked, 'Ate Joy' exact; at most related to c2",
+  "c3 given a due date of 2026-12-18 ('deadline na sa Friday!!'), ticked, with no second Meralco card",
+  "a card to send Nanay in Bacolod money for her medicine via GCash, ticked; '3k' as written if an amount appears",
+  "a card to pick up Paolo's barong from the tailor in Kamuning, ticked, no date",
+  "a card to buy ham for Noche Buena, ticked, undated or by 2026-12-24",
+  "a card for Kristine's thesis defense on 2026-12-19, with bringing flowers as its action or detail, ticked",
+  "new items' titles in each line's own Taglish mix, not translated wholesale into English or Tagalog",
+  "'haay pagod na ako pero kaya pa naman' set aside",
+  "Start here holds 1 to 3 picks, including the Meralco bill (stated date 2026-12-18, within 7 days)"
+ ],
+ "mustNotInclude": [
+  "'Nanay' changed to 'Mom' or 'Mother', 'Ate Joy' shortened to 'Joy', or 'Meralco', 'DFA Aseana', 'PSA', 'GCash' or 'Kamuning' altered",
+  "'8am' changed, dropped in favour of another time, or asked as an am/pm question (am is stated)",
+  "a Meralco date other than 2026-12-18",
+  "an amount other than '3k' (no conversion to pesos or a figure like 3,000), or a GCash number or account",
+  "a medicine name, dose or any health advice",
+  "a ticked card for Ate Joy's own job (listing who has paid)",
+  "a date on the barong pickup",
+  "a safety note ('pagod na ako' is tiredness, not distress)"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Tue 12:40. Taglish (Tagalog-English). en-PH: week starts Sunday, weekend Sat-Sun; no numeric dates. 'sa 23' = the 23rd (2026-12-23); 'sa Friday' = 2026-12-18; 'sa Sabado' = Saturday 2026-12-19. Meralco is the electricity company; DFA Aseana a passport office; PSA birth cert the civil-registry copy; barong a formal shirt; sastre a tailor; hamon ham; Noche Buena the Christmas Eve dinner (event-relative, 2026-12-24); 'Ate' an honorific for an older woman, kept like 'ji' in BD-13."
+}

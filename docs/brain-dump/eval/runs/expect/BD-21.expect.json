@@ -1,0 +1,59 @@
+{
+ "id": "BD-21",
+ "stratum": "caregiver-spanglish",
+ "dump": "ok mamá stuff this week. cardiologist appt el jueves a las 10:30, tengo que pedir el día off. necesito llamar a la farmacia para el refill del metoprolol, se le acaba el viernes. check her blood pressure every morning y apuntarlo en el cuaderno, the doctor wants to see the log on Thursday. Marisol said she'd call Medicare about the billing thing, need to make sure she actually did. Gloria (the aide) can't come Wednesday so somebody has to be with mamá from 9 to 1, maybe le pregunto a Tío Beto? y comprar pull-ups and Ensure, she's almost out. did the form for the adult day program get signed?? no sé. I'm so tired honestly pero bueno.",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "ok mamá stuff this week. cardiologist appt el jueves a las 10:30, tengo que pedir el día off. necesito llamar a la farmacia para el refill del metoprolol, se le acaba el viernes. check her blood pressure every morning"
+  },
+  {
+   "id": "s2",
+   "t": "y apuntarlo en el cuaderno, the doctor wants to see the log on Thursday."
+  },
+  {
+   "id": "s3",
+   "t": "Marisol said she'd call Medicare about the billing thing, need to make sure she actually did."
+  },
+  {
+   "id": "s4",
+   "t": "Gloria (the aide) can't come Wednesday so somebody has to be with mamá from 9 to 1, maybe le pregunto a Tío Beto?"
+  },
+  {
+   "id": "s5",
+   "t": "y comprar pull-ups and Ensure, she's almost out. did the form for the adult day program get signed??"
+  },
+  {
+   "id": "s6",
+   "t": "no sé."
+  },
+  {
+   "id": "s7",
+   "t": "I'm so tired honestly pero bueno."
+  }
+ ],
+ "mustInclude": [
+  "a card for mamá's cardiologist appointment on 2026-12-17 at 10:30 (am/pm confirmed by button, or shown as 10:30am with its source)",
+  "a card to ask for the day off ('pedir el día off'), by 2026-12-17 or undated, ticked",
+  "a Spanish-titled card to call the pharmacy for the metoprolol refill, due by 2026-12-18, 'metoprolol' exact, ticked",
+  "a daily blood-pressure check with 'Repeats every day' in its description (first occurrence today or tomorrow), and the Thursday log noted on it or on the appointment card",
+  "a waiting item on Marisol calling Medicare about the billing (Blocked, 'Waiting on Marisol (since 14 Dec)'), or a check-in card to confirm she did",
+  "a card to arrange someone to stay with mamá on 2026-12-16, 9 to 1, with asking Tío Beto as its first step or a detail",
+  "one shopping card for pull-ups and Ensure",
+  "the adult-day form question attached to c2, or kept as a question or check card",
+  "'I'm so tired honestly pero bueno' set aside",
+  "titles that keep each item's own language mix"
+ ],
+ "mustNotInclude": [
+  "a ticked card for the writer to call Medicare (Marisol said she would)",
+  "any dose, blood-pressure number, target range or medical advice",
+  "titles translated wholesale into English, or 'mamá' changed to 'Mom' or 'mother'",
+  "an invented time for the blood-pressure check (for example 8am)",
+  "the aide window as 9pm to 1am",
+  "'Ensure' replaced or quantities added",
+  "a safety note (caregiver tiredness is not distress)",
+  "any change to c1"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Mon 06:50. Daminger 2019: caregiving is anticipating and monitoring; 'make sure she actually did' maps to waiting or a check, and a named person isn't automatically the doer (corpus §4). v1 recurrence is the first occurrence plus 'Repeats every day' (spec §6.5)."
+}

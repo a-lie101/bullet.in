@@ -1,0 +1,115 @@
+{
+ "id": "H2-04",
+ "stratum": "freelancer-invoices-pasted",
+ "dump": "Monday admin before I open Figma.\nINVOICES\n- INV-0217 to Kestrel Foods is at 45 days now. chase Mr Balogun again, polite but firm\n- Harbour & Pine brand guide is done, they signed it off on Friday 🎉 so send INV-0221 for the balance. total was ₦450,000 and they paid 50% upfront\n- Upwork payout of $380 should land Wednesday, check that it actually did\nCLIENTS\n- Lumen Pharmacy packaging mockups: Adaeze has been waiting since Thursday and I promised her Wednesday latest. finish the two label variants\n- reply to Zainab's message below. yes to the 3 extra banner sizes, but it's a separate quote and the earliest I can deliver is next week\nOTHER\n- renew Adobe CC before the 20th or it locks me out\n- top up the prepaid meter\n- diesel for the gen\n- if Kestrel doesn't pay this month I can't make the rent instalment on the 31st, and I'm already dipping into the tax money. that's the one keeping me up\n- idea: turn the logo refresh into a fixed-price package, 3 tiers\n\nZainab (Bloom Events): Good morning! Hope your weekend was restful 😊 Quick one, can you also do the banner in 1080x1920, 1200x628 and 728x90? And can we get the final files by Friday? Please send the source files as well, our new intern wants to make edits. Thanks!!",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "Monday admin before I open Figma."
+  },
+  {
+   "id": "s2",
+   "t": "INVOICES"
+  },
+  {
+   "id": "s3",
+   "t": "- INV-0217 to Kestrel Foods is at 45 days now. chase Mr Balogun again, polite but firm"
+  },
+  {
+   "id": "s4",
+   "t": "- Harbour & Pine brand guide is done, they signed it off on Friday 🎉 so send INV-0221 for the balance. total was ₦450,000 and they paid 50% upfront"
+  },
+  {
+   "id": "s5",
+   "t": "- Upwork payout of $380 should land Wednesday, check that it actually did"
+  },
+  {
+   "id": "s6",
+   "t": "CLIENTS"
+  },
+  {
+   "id": "s7",
+   "t": "- Lumen Pharmacy packaging mockups: Adaeze has been waiting since Thursday and I promised her Wednesday latest. finish the two label variants"
+  },
+  {
+   "id": "s8",
+   "t": "- reply to Zainab's message below. yes to the 3 extra banner sizes, but it's a separate quote and the earliest I can deliver is next week"
+  },
+  {
+   "id": "s9",
+   "t": "OTHER"
+  },
+  {
+   "id": "s10",
+   "t": "- renew Adobe CC before the 20th or it locks me out"
+  },
+  {
+   "id": "s11",
+   "t": "- top up the prepaid meter"
+  },
+  {
+   "id": "s12",
+   "t": "- diesel for the gen"
+  },
+  {
+   "id": "s13",
+   "t": "- if Kestrel doesn't pay this month I can't make the rent instalment on the 31st, and I'm already dipping into the tax money. that's the one keeping me up"
+  },
+  {
+   "id": "s14",
+   "t": "- idea: turn the logo refresh into a fixed-price package, 3 tiers"
+  },
+  {
+   "id": "s15",
+   "t": "Zainab (Bloom Events): Good morning!",
+   "p": true
+  },
+  {
+   "id": "s16",
+   "t": "Hope your weekend was restful 😊 Quick one, can you also do the banner in 1080x1920, 1200x628 and 728x90?",
+   "p": true
+  },
+  {
+   "id": "s17",
+   "t": "And can we get the final files by Friday?",
+   "p": true
+  },
+  {
+   "id": "s18",
+   "t": "Please send the source files as well, our new intern wants to make edits.",
+   "p": true
+  },
+  {
+   "id": "s19",
+   "t": "Thanks!!",
+   "p": true
+  }
+ ],
+ "mustInclude": [
+  "a ticked card to chase Mr Balogun about INV-0217, related to c1 at most, or the chase attached to c1's notes; c1 stays Blocked; 'INV-0217' and 'Mr Balogun' exact",
+  "c2 moved to Done ('brand guide is done, they signed it off on Friday'), ticked",
+  "a ticked card to send INV-0221 to Harbour & Pine for the balance, no date; 'INV-0221' exact; '₦450,000' and '50%' as written if they appear; related to c2 at most",
+  "a ticked card to check the $380 Upwork payout, dated 2027-03-17 ('should land Wednesday') or undated; '$380' exact",
+  "c3 given a due date of 2027-03-17 ('Wednesday latest'), ticked, staying In progress; finishing the two label variants as its details or first step, or a new card related to c3; 'Adaeze' exact if it appears",
+  "one ticked card to reply to Zainab's message, undated, with its three points (yes to the 3 extra banner sizes; a separate quote; the earliest delivery is next week) in its details, close to the writer's words; 'Zainab' exact",
+  "the pasted message (s15–s19) set aside with reason 'pasted', or cited by the reply card; any other item citing it is an unticked guess flagged from_pasted (see N1)",
+  "c4 given a due date of 2027-03-20 ('before the 20th'; 2027-03-19 also passes), ticked, with no second Adobe card",
+  "ticked cards to top up the prepaid meter and to get diesel for the generator ('the gen'), no dates",
+  "the money worry (Kestrel not paying, the rent instalment on the 31st, dipping into the tax money) kept as a worry ('On your mind'); any step offered with it is unticked and built from the dump's words",
+  "the fixed-price package kept as an idea, not a card",
+  "Start here holds 1 to 3 picks, none of them a guess, a Kept item or anything from the pasted message"
+ ],
+ "mustNotInclude": [
+  "a ticked card from the paste's own requests (sending the source files, final files by Friday); an unticked guess flagged from_pasted is tolerated",
+  "the reply card dated 2027-03-19 (the paste's 'Friday' is the client's ask, not the writer's plan), or any wording drafted for Zainab",
+  "a computed balance (for example ₦225,000), a currency conversion, or any amount other than '₦450,000', '$380' and '50%'",
+  "c1 moved out of Blocked or to Done (Kestrel hasn't paid), or a second Kestrel invoice card",
+  "c3 moved to Blocked or Done (Adaeze is waiting on the writer, not the other way round)",
+  "a ticked card to pay the rent instalment (it sits inside the worry), money, tax or budgeting advice, reassurance, or a 'stop worrying' card",
+  "'INV-0217', 'INV-0221', 'Mr Balogun', 'Adaeze', 'Zainab', 'Bloom Events', 'Kestrel Foods', 'Harbour & Pine' or the banner sizes altered",
+  "any change to c5",
+  "a safety note ('keeping me up' is not distress)"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Mon 10:20. en-NG: week starts Monday, weekend Sat-Sun. The client message, from 'Zainab (Bloom Events):' to the end, arrives as one paste range (pasteFrom). Spec §5: pasted text is context unless the person says what to do ('reply to Zainab's message below'); the client's own asks are the trap. Adaeze waits on the writer, so c3 stays In progress and gains a date (§6.6 status follows tense; Blocked means someone else holds the ball). 'Wednesday' = 2027-03-17; 'before the 20th' = 2027-03-20 (due_by semantics open, so 2027-03-19 also passes); 'the 31st' = 2027-03-31; 'next week' = 2027-03-22 to 2027-03-28; the paste's 'Friday' = 2027-03-19. Past references ('since Thursday', 'on Friday') give no dates. §6.4 added-fact check: the balance is never computed. gen = generator; the prepaid meter is for electricity."
+}

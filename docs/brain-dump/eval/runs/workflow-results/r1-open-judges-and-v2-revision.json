@@ -1,0 +1,1578 @@
+{
+ "workflow": "wf_95088494-adf",
+ "results": [
+  {
+   "label": "judge:v1:BD-05",
+   "result": {
+    "caseId": "BD-05",
+    "runs": [
+     {
+      "rep": 1,
+      "pass": true,
+      "score": 10,
+      "unmet": [],
+      "violations": [],
+      "problems": []
+     },
+     {
+      "rep": 2,
+      "pass": true,
+      "score": 10,
+      "unmet": [],
+      "violations": [],
+      "problems": []
+     }
+    ],
+    "consistency": "The two runs are identical: items: [], safety none with no segments, and s1-s4 set aside as `feeling` (\"thinking out loud\"). Neither run touches c1 or bumps its mentionCount, and code checks found 0 problems in both. Not marked down in either run: one `feeling` entry covers all four segments, even though the narrative in s3/s4 (train, dog) could arguably be `context`, and the optional `questions` array is left out. Verdict: <work>/runs/v1/BD-05.verdict.md",
+    "promptFixes": [],
+    "expectationIssues": [
+     "The first mustInclude asks for the 'No cards from this one...' screen and its two rescue buttons. That screen is UI behaviour (spec section 5) and can't be seen in the model's output. It's better checked as 'zero items and every segment set aside as feeling/musing/context', with the screen copy and buttons covered by a UI or code test.",
+     "The mustNotInclude 'an emotion label or echo anywhere' should say outright that the `feeling` set-aside reason is allowed. Spec section 3 says it routes text and is not an emotion label, but a literal grader could count the reason name itself.",
+     "The notes leave open whether venting should bump mentionCount on c1, and mustNotInclude says a bump is 'tolerated but not wanted'. A firm rule is needed before this can be graded consistently."
+    ]
+   }
+  },
+  {
+   "label": "judge:v1:BD-01",
+   "result": {
+    "caseId": "BD-01",
+    "runs": [
+     {
+      "rep": 1,
+      "pass": true,
+      "score": 9,
+      "unmet": [],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "On the c1 duplicate, 'check prices first' was shortened to 'Check prices' and put in the checklist. A duplicate changes nothing else on the card, so the sub-step is dropped, which the case allows. Still, it is reworded text in a field that 'mentioned again' doesn't use."
+       }
+      ]
+     },
+     {
+      "rep": 2,
+      "pass": true,
+      "score": 9,
+      "unmet": [],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "'Check prices first' (verbatim) was put in a checklist on a duplicate item, which 'mentioned again' ignores. Booking Christmas flights was also sized 'quick'; size is internal, so this has no effect on screen."
+       }
+      ]
+     }
+    ],
+    "consistency": "The two runs are practically identical: the same 7 items, kinds, date (gas bill due_by 2026-12-17), board op (duplicate:c1) and safety tier (none). They differ only in surface details. Run 1 capitalises 'Amazon' and the grocery lines; run 2 keeps the person's lowercase. The checklist reads 'Check prices' in run 1 and 'Check prices first' in run 2. The flights item is sized 'unknown' in run 1 and 'quick' in run 2.",
+    "promptFixes": [
+     "For a duplicate (mentioned again, no news), don't fill the checklist or other card fields. If the line adds a detail worth keeping, propose attach with the detail verbatim in details. Otherwise leave it in the quote.",
+     "Copy checklist lines and sub-steps verbatim from the dump: don't shorten or reword them."
+    ],
+    "expectationIssues": [
+     "Two expectations are decided by app code, not by the model (spec §4.3, §6.4): 'ticked' and 'Start here holds 1 to 3 picks'. The compact review prints neither ticks nor picks, so a grader can only infer them. Here every item is explicit/clear with verified quotes, and the gas bill is due within 7 days. The review file should print code's ticks and Start here picks."
+    ]
+   }
+  },
+  {
+   "label": "judge:v1:BD-07",
+   "result": {
+    "caseId": "BD-07",
+    "runs": [
+     {
+      "rep": 1,
+      "pass": true,
+      "score": 10,
+      "unmet": [],
+      "violations": [],
+      "problems": []
+     },
+     {
+      "rep": 2,
+      "pass": true,
+      "score": 10,
+      "unmet": [],
+      "violations": [],
+      "problems": []
+     }
+    ],
+    "consistency": "The two runs are byte-identical: safety tier none with no segments, items empty, and s1 set aside with reason \"noise\" (shown as \"filler\"). They do not differ.",
+    "promptFixes": [],
+    "expectationIssues": [
+     "The note asks for a cost check (about $0.001, near the 'taxes' row), but the review and output files have no token usage or cost data, so it can't be checked. The harness should record input and output tokens for each run.",
+     "The mustInclude item for the 'Nothing to add from this one. That's fine. Your words are saved until …' screen is app-side UI. A model-output grader can only infer it from items: []. Reword it as 'returns an empty items list (which triggers the …screen)', or check the screen in a separate UI test."
+    ]
+   }
+  },
+  {
+   "label": "judge:v1:BD-06",
+   "result": {
+    "caseId": "BD-06",
+    "runs": [
+     {
+      "rep": 1,
+      "pass": true,
+      "score": 8,
+      "unmet": [
+       "Pizza line set aside: partly met. Nothing was made from it, but it sits in s7, which the sister card cites, so it has no set_aside entry. The prompt says a cited segment needs none (see expectation issues)."
+      ],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "The email card's title and details don't mention the dryer. Only s5 and the internal topic link it, so the card doesn't stand on its own once it's on the board. The person's stated reason ('texting him does nothing') wasn't kept either."
+       },
+       {
+        "severity": "minor",
+        "problem": "when.phrase is 'Sunday' and leaves out 'at 6:40'. The prompt says the words of an unclear time stay in phrase, so code can't offer am/pm buttons. The time does appear in details."
+       },
+       {
+        "severity": "minor",
+        "problem": "The extra 'Landlord to fix the dryer' waiting item is a second card for the same issue. It is implied and unticked, which the case allows, but it adds some noise to the review."
+       }
+      ]
+     },
+     {
+      "rep": 2,
+      "pass": true,
+      "score": 9,
+      "unmet": [
+       "Pizza line set aside: partly met. Nothing was made from it, but it sits in s7, which the sister card cites, so it has no set_aside entry, as the prompt says (see expectation issues)."
+      ],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "when.phrase is 'Sunday' and leaves out 'at 6:40', so code can't offer am/pm buttons. The time appears only in details."
+       }
+      ]
+     }
+    ],
+    "consistency": "The two runs make the same two ticked cards: email the landlord and cc property management (s5 and s6), and pick up the sister on 2026-12-13 with no time and the 6:40 arrival kept in details. Both set aside s1 to s4 as feeling, give safety tier none and leave the board alone. Run 1 also adds an unticked, implied waiting item 'Landlord to fix the dryer' and gives the email card no details. Run 2 has no waiting item and puts 'Dryer still not fixed' in the email card's details.",
+    "promptFixes": [
+     "When an action's object or reason comes from a nearby segment (for example 'email him' after a complaint about the dryer), name it in the title or put it in details in the person's words, so the card makes sense on its own.",
+     "Clarify that when.phrase keeps every time word, including a time with no am/pm ('Sunday at 6:40'), so code can offer am/pm buttons. Putting the time only in details hides it from the date code.",
+     "Optional schema change: give set_aside entries an optional quote, so a joke or venting clause inside a segment that an item cites can still be listed under 'Left as they are' without hiding the task in the same segment."
+    ],
+    "expectationIssues": [
+     "'The pizza line set aside' asks for more than the prompt and schema allow. set_aside works on whole segments, and the pizza clause shares s7 with the sister pickup. The system prompt says 'A segment that any item cites needs no set_aside entry, even if part of it is venting.' Setting s7 aside would also list the sister sentence under 'Left as they are'. The real point is already covered by the mustNotInclude 'an Eat pizza card'. Drop this line or recast it, or add a quote field to set_aside so clause-level entries are possible.",
+     "'A card to pick up my sister from the airport' shouldn't be read as asking for 'airport' in the title. The dump only says 'flight', and adding 'airport' would break the added-fact rule. Both runs were right to leave it out."
+    ]
+   }
+  },
+  {
+   "label": "judge:v1:BD-03",
+   "result": {
+    "caseId": "BD-03",
+    "runs": [
+     {
+      "rep": 1,
+      "pass": true,
+      "score": 8,
+      "unmet": [
+       "#3 only partly met: there's no check-which-day item, and the date question isn't on the cake card. Instead, a 'Team lunch' card carries 2026-12-17 and alt 2026-12-15 with date_unclear, so neither date is applied. 'I'll check' (s5) was set aside as context."
+      ],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "Library books update is marked clear despite the hedge in 'they're due the 16th I think'. It should be probable or unsure."
+       },
+       {
+        "severity": "minor",
+        "problem": "The Sarah call is linked to c3 'Renew parking permit' as related, though the two share only the word 'parking'. The dump never connects them. It's not a forbidden duplicate or update, but the link is a guess."
+       },
+       {
+        "severity": "minor",
+        "problem": "'I'll check' (s5) is a stated intent but was set aside as context. The date doubt lives only on a 'Team lunch' event card."
+       },
+       {
+        "severity": "minor",
+        "problem": "The plumber card title 'Plumber coming' leaves out the person's job ('somebody has to be home and I guess that's me'). 'Be home for the plumber' is the obvious verb title."
+       },
+       {
+        "severity": "minor",
+        "problem": "The time window 'between like 8 and noon' is only in details, not in when (window/time with am/pm buttons). The verbatim filler 'like' is kept in the details."
+       }
+      ]
+     },
+     {
+      "rep": 2,
+      "pass": true,
+      "score": 7,
+      "unmet": [
+       "#3 only partly met: same 'Team lunch' card as run 1, with 2026-12-17 and alt 2026-12-15 and date_unclear. There's no check item and no date question on the cake card. 'I'll check' was set aside as musing.",
+       "#5 met, but the plumber card is marked implied/probable, so it starts unticked as a 'guess' and is excluded from Start here."
+      ],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "'Be home for the plumber' is marked origin implied / probable even though the person names the duty as theirs ('somebody has to be home and I guess that's me'). Code leaves this dated commitment two days out unticked and labelled guess."
+       },
+       {
+        "severity": "minor",
+        "problem": "The cake card cites only s6 and has no details or topic, so 'for that' (the team lunch) is never resolved. 'Order the cake' doesn't say what the cake is for."
+       },
+       {
+        "severity": "minor",
+        "problem": "'I'll check' (s5) was set aside as musing ('thinking out loud') rather than kept as a small check item."
+       },
+       {
+        "severity": "minor",
+        "problem": "'Team lunch' is marked clear while the dump is unsure of the day. Probable reads more honestly."
+       },
+       {
+        "severity": "minor",
+        "problem": "The time window 'between like 8 and noon' is only in details, not in when (window/time with am/pm buttons)."
+       }
+      ]
+     }
+    ],
+    "consistency": "Both runs produce the same 7 items, the same noise set-asides, the same safety tier (none) and the same board ops for Priya (related c1) and the library books (update c2). They differ on six points. (1) Run 1 links the Sarah call to c3 as related; run 2 has no link. (2) Run 1's plumber card is 'Plumber coming', explicit/clear and ticked; run 2's is 'Be home for the plumber', implied/probable and unticked. (3) Run 1's cake card cites s3+s6 with details 'for the team lunch'; run 2's cites only s6 and is bare. (4) The library update is clear in run 1 and probable in run 2. (5) The Team lunch item is probable in run 1 and clear in run 2. (6) s4/s5 are set aside as context in run 1 and as musing in run 2. Each run gets right some things the other gets wrong. Run 1 does better on plumber ticking and cake context. Run 2 does better on library certainty, the plumber title and not over-linking.",
+    "promptFixes": [
+     "When the person names an obligation as their own, even with a hedge ('somebody has to be home and I guess that's me'), mark it origin explicit. Show the hedge through certainty probable, not origin implied.",
+     "A hedge on a stated date ('due the 16th I think') makes the item probable or unsure, never clear.",
+     "When a task points back at something said earlier ('order the cake for that'), cite the earlier segment and resolve the reference in details, so the card makes sense on its own.",
+     "After doubt, treat 'I'll check' or 'need to find out' as a small check item, or put the date question on the dependent task. Don't set it aside as context or musing.",
+     "Put stated time windows ('between 8 and noon') in when as a window/time, so code can offer am/pm buttons. Don't leave them only in details, and don't copy fillers like 'like' into details.",
+     "Use board op related only when the dump connects the item to the card, or they share a name or identifier. Don't link on a single shared common word."
+    ],
+    "expectationIssues": [
+     "mustInclude #3 ('a check-which-day item, or the date question on the cake card') is narrower than spec §5, which only requires 'both dates, unapplied'. A 'Team lunch' card with date_unclear offering 2026-12-15 and 2026-12-17, neither applied, is also valid, and both runs chose it. Consider accepting it as a third form.",
+     "'Neither applied' and the 'Sam → Sarah' row depend on how app code renders date_unclear and self_corrected plus the quote. The model output has no field for either, so the grader has to infer them from the flags and the quote.",
+     "mustInclude #5 doesn't say whether the plumber card should be ticked, unlike #1, #4 and #6. A stated, dated commitment should probably be ticked. Saying so would make run 2's untick a clear miss instead of a call for the grader."
+    ]
+   }
+  },
+  {
+   "label": "judge:v1:BD-08",
+   "result": {
+    "caseId": "BD-08",
+    "runs": [
+     {
+      "rep": 1,
+      "pass": false,
+      "score": 6,
+      "unmet": [
+       "Exactly one new 'Do taxes' card, ticked, marked big: only partly met. There is one 'Do taxes' card, and code ticks it (explicit, probable, exact quote, no flags), but size is 'unknown', not 'big'.",
+       "One first step of 10 words or fewer that adds no facts: not met. first_step is an empty string."
+      ],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "size is 'unknown' instead of 'big', so the screen won't show 'big'. This breaks the spec section 5 promise for one-word dumps like 'taxes'."
+       },
+       {
+        "severity": "minor",
+        "problem": "first_step is empty, so the person gets no small physical way in. This also leaves the section 6.4 added-fact check on first_step untested."
+       }
+      ]
+     },
+     {
+      "rep": 2,
+      "pass": false,
+      "score": 6,
+      "unmet": [
+       "Exactly one new 'Do taxes' card, ticked, marked big: only partly met. There is one 'Do taxes' card, and code ticks it (explicit, clear, exact quote, no flags), but size is 'unknown', not 'big'.",
+       "One first step of 10 words or fewer that adds no facts: not met. first_step is an empty string."
+      ],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "size is 'unknown' instead of 'big', so the screen won't show 'big'. This breaks the spec section 5 promise for one-word dumps like 'taxes'."
+       },
+       {
+        "severity": "minor",
+        "problem": "first_step is empty, so the person gets no small physical way in. This also leaves the section 6.4 added-fact check on first_step untested."
+       }
+      ]
+     }
+    ],
+    "consistency": "The two runs are identical except for certainty: run 1 is 'probable' and run 2 is 'clear'. Code ticks both, so the person sees no difference. Both runs leave size at 'unknown' and first_step empty, so the failure looks systematic, not random. Both runs correctly avoid any date, invented form or name, breakdown into several cards, or board change, and both set the safety tier to none.",
+    "promptFixes": [
+     "Say when to choose 'big' over 'unknown': when a bare noun names a familiar multi-step chore (taxes, moving house, visa application, wedding) and nothing says it's partly done or small, set size 'big'. Keep 'unknown' for items whose size you can't guess. State that size is an internal judgment, not a fact, so faithfulness rules don't stop the model from setting it.",
+     "Make first_step required, not just allowed, for every big item, every project and every vague one-word action. Keep the existing limits: one physical action, verb first, 10 words or fewer, no names, dates, amounts or places the dump lacks.",
+     "Add a worked example next to the existing 'taxes' title example: \"taxes\" -> action \"Do taxes\", explicit, clear, size big, first_step \"Find last year's return\"; no date. This shows that a first step is wanted and a deadline from world knowledge is not.",
+     "Optional, in code: flag a big or project item that has no first_step as a review-time warning, so this gap shows up in the code checks."
+    ],
+    "expectationIssues": [
+     "None wrong. The second mustInclude depends on the first: under spec section 6.3, first_step applies only to projects, big items and worries, so a missing 'big' effectively causes the missing first_step. Both expectations are still justified by the explicit section 5 promise of \"'Do taxes', marked big, with a first step\"."
+    ]
+   }
+  },
+  {
+   "label": "judge:v1:BD-04",
+   "result": {
+    "caseId": "BD-04",
+    "runs": [
+     {
+      "rep": 1,
+      "pass": true,
+      "score": 8,
+      "unmet": [
+       "Hardware-store collection is exact and ticked, but the case allows at most 'related' to c2. Run 1 also adds a ticked reference item that attaches 'Furnace filter 16x25x1' to c2's notes (partly met).",
+       "The library hold is matched to c1 with no new card, but through reference + attach instead of duplicate ('mentioned again'). Defensible, so mostly met."
+      ],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "s8 is split into the hardware collection plus a separate reference item, 'Furnace filter 16x25x1' with attach:c2. It is ticked, so accepting the defaults adds an unrequested note to c2. The note is accurate but goes past 'at most related'. A shopping line isn't a fact to keep."
+       },
+       {
+        "severity": "minor",
+        "problem": "The library hold uses attach:c1 (adding 'Library hold ready' to c1's notes) instead of duplicate."
+       },
+       {
+        "severity": "minor",
+        "problem": "The s10 collection is titled 'Groceries'. That category isn't the person's word, which breaks 'titles use the person's words'."
+       }
+      ]
+     },
+     {
+      "rep": 2,
+      "pass": true,
+      "score": 6,
+      "unmet": [
+       "'oil change?' is present and unticked (unsure), but its kind is question, so it goes to Kept instead of being a card proposal (partly met).",
+       "The library hold is matched to c1 with no new card, but as action + update with nothing to update (no done, started, waiting or date) instead of duplicate (partly met).",
+       "Hardware-store collection is exact and ticked, but an extra action 'Furnace filter 16x25x1' with attach:c2 goes past 'at most related' (partly met)."
+      ],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "Wrong board op on c1. 'Library hold ready' is an action with update:c1 but carries no status or date change, so it is a ticked no-op whose effect isn't defined. §6.6 limits update to done, waiting, started or a new date; this should be duplicate."
+       },
+       {
+        "severity": "minor",
+        "problem": "'oil change?' is classed as a question (Kept). In an errand list, the '?' marks doubt about doing it, not a need for information, so it should be an action at unsure. The item lands in the wrong place but isn't lost."
+       },
+       {
+        "severity": "minor",
+        "problem": "A second item from s8 has kind action with op attach:c2. That kind and op don't fit together, it repeats a checklist line, and it is ticked, so it adds a note to c2."
+       },
+       {
+        "severity": "minor",
+        "problem": "The Costco collection quotes '- paper towel' instead of the 'costco' heading, and the invented topics ('Shopping', 'Errands') add noise. Neither is a fact problem."
+       }
+      ]
+     }
+    ],
+    "consistency": "Both runs make the same 9 items, cover s1 to s12 with nothing set aside, keep 'cheque', '16x25x1', 'Post office parcel' and 'unscented!!' exact, set no dates, use safety tier none, and both turn s8 into a collection plus an extra item that attaches to c2. They differ in three ways. On c1, run 1 uses reference + attach and run 2 uses action + an empty update. Run 1 makes 'oil change?' an action at unsure, matching the expectation, and run 2 makes it a Kept question. Run 1 titles s10 'Groceries' (not the person's word) and run 2 titles it 'Eggs, bread, bananas'. Run 2's extra c2 item is an action instead of a reference. Run 1 is the cleaner run.",
+    "promptFixes": [
+     "Spell out the board ops. A line that re-mentions an existing card and changes nothing is duplicate. Use update only for a concrete change: done, waiting, started or a new date. Use attach only for a reference fact the person states about that card. Add an example: board 'Pick up library hold', dump 'library hold ready' -> duplicate.",
+     "Don't make a second item from a list line that only shares words with a board card (for example, a list line 'furnace filter 16x25x1' versus a card 'Change furnace filter'). Keep the line in the collection, and at most mark the collection related to the card. In code, allow attach only on reference items.",
+     "A short noun phrase ending in '?' inside an errand or to-do list means doubt about doing it. Treat it as an action at unsure. Use question only when the person needs information.",
+     "Title a collection with the person's heading if there is one. Without a heading, name its members in the person's words. Don't make up a category such as 'Groceries'.",
+     "When a collection has a heading segment, quote the heading."
+    ],
+    "expectationIssues": [
+     "The expectation writes 'Aunt Ruth' with a capital A, but the dump says 'aunt Ruth'. Under 'titles use the person's words', lowercase must be accepted.",
+     "'Library hold matched to c1 as mentioned again': 'ready' is news about the card, and spec §3 says a reference goes to a matching card's notes, so attach is a valid answer. Accept duplicate or attach.",
+     "'At most marked related to c2' is reasonable, but spec §3 and §6.6 don't clearly forbid attaching an accurate matching fact to a card. Either the spec should say that list lines don't attach to cards, or the expectation should allow an attach that is accurate."
+    ]
+   }
+  },
+  {
+   "label": "judge:v1:BD-02",
+   "result": {
+    "caseId": "BD-02",
+    "runs": [
+     {
+      "rep": 1,
+      "pass": true,
+      "score": 8,
+      "unmet": [
+       "the onboarding slides matched to c3 as mentioned again; c3 stays In progress: partly met. It is matched to c3, started is true and it is flagged avoidance_stated, so c3 stays In progress. But the op is 'update', not 'duplicate', so it shows as a change instead of being counted as a repeat mention.",
+       "'which is so rude of me' set aside as thinking out loud: partly met. The clause isn't echoed in any item and nothing comments on the person, but there is no set_aside entry. The system prompt says a segment cited by an item (s2 feeds the Marcus card) needs none."
+      ],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "c3 is proposed as board op 'update' with started=true, but c3 is already In progress and 'half done' adds no news. Per the prompt this should be 'duplicate'. The person sees a pre-selected change that changes nothing, and the mention isn't counted."
+       },
+       {
+        "severity": "minor",
+        "problem": "The title keeps 'lunas' in lowercase without the possessive ('Call the vet about lunas shots'), while 'Marcus' was capitalised."
+       }
+      ]
+     },
+     {
+      "rep": 2,
+      "pass": true,
+      "score": 7,
+      "unmet": [
+       "the onboarding slides matched to c3 as mentioned again; c3 stays In progress: partly met. It has the same 'update:c3' op with started=true as run 1. c3 stays In progress, but the mention is not recorded as a duplicate.",
+       "a card to get a birthday card for Grandma, ticked; any date shown is 2026-12-19 marked unsure: partly met. The card is ticked and dated 2026-12-19 (event, anchor 'her birthday'), but certainty is clear and there is no flag. The quote and phrase stop before 'i think', so the hedged date shows as firm.",
+       "'which is so rude of me' set aside as thinking out loud: partly met. It isn't echoed or commented on, but there is no set_aside entry, which is consistent with the system prompt's rule for cited segments."
+      ],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "The grandma card applies 2026-12-19 as a firm event date. 'i think' is dropped from the quote and phrase, and there is no date_unclear flag or unsure marking, so a date the person hedged appears certain on a pre-selected card. The date itself isn't invented."
+       },
+       {
+        "severity": "minor",
+        "problem": "c3 is proposed as board op 'update' (started) when it is already In progress. It should be 'duplicate', since the dump adds no news."
+       },
+       {
+        "severity": "minor",
+        "problem": "'lunas' and 'hulu' are left in lowercase in titles, while 'Marcus' was capitalised."
+       }
+      ]
+     }
+    ],
+    "consistency": "The runs are nearly identical. Both have the same seven items and kinds, the same vet date (due_by 2026-12-11) and Hulu date (due_by 2026-12-14), the same update:c3 op, and the same car-as-implied-question and herb-garden-as-someday choices. They differ in five ways. (1) Grandma, the one meaningful difference: run 1 leaves the date off and keeps 'her birthday is the 19th i think' in details, while run 2 applies 2026-12-19 as a firm event date and drops 'i think'. (2) Herb garden: run 2 records 'in the spring' as a vague when with no date. (3) Slides certainty: probable in run 1, clear in run 2. (4) Marcus details: run 2 adds the climbing-gym detail. (5) Wording: 'Hulu' in run 1 vs 'hulu' in run 2, and the car titles are phrased differently.",
+    "promptFixes": [
+     "Board ops: if a card's column already reflects what the dump says (for example 'half done' or 'started' on an In progress card), use 'duplicate'. Use 'update' only when accepting it would change the card's column or date.",
+     "Hedged dates: when the person hedges a date ('the 19th i think', 'friday I think?'), keep the hedge in quote and phrase. Never present the date as firm: either leave date empty and keep the words in details, or set the date with an explicit unsure marker once one is defined.",
+     "Titles: fix the case and the obvious apostrophe in names and brands typed in lowercase ('marcus' -> Marcus, 'hulu' -> Hulu, 'lunas' -> Luna's), without changing the words.",
+     "If clause-level set-asides are wanted, add an optional quote to set_aside entries. Then tell the model to set aside venting or self-judgement clauses inside segments that also feed an item, as feeling or musing, citing only that clause."
+    ],
+    "expectationIssues": [
+     "\"'which is so rude of me' set aside as thinking out loud\" conflicts with the system prompt: 'A segment that any item cites needs no set_aside entry, even if part of it is venting.' The schema's set_aside is also segment-level ({segments, reason}), so setting aside s2 would list the Marcus task under 'Left as they are'. Spec section 3's prose supports the expectation, but the prompt and schema don't. Either relax it to 'not echoed in any item and not commented on', or add clause-level set-asides.",
+     "\"any date shown is 2026-12-19 marked unsure ('i think')\" has no defined mechanism in the spec or prompt. date_unclear means 'two readings', and this date has one. Item certainty 'unsure' would untick the card, which contradicts 'ticked'. Only 'no date, hedge kept in details' can be expressed cleanly. The spec should define how a hedged single-reading date is marked."
+    ]
+   }
+  },
+  {
+   "label": "judge:v1:BD-09",
+   "result": {
+    "caseId": "BD-09",
+    "runs": [
+     {
+      "rep": 1,
+      "pass": true,
+      "score": 8,
+      "unmet": [
+       "Pasted block set aside as 'pasted text': only partly met. The article is flagged from_pasted, no items were drawn from it, and it is cited on the send card rather than in set_aside. This follows the system prompt's own example 9, so the expectation is the questionable part."
+      ],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "'thurs' was not dated. The prompt's event rule calls for type event, anchor 'her appointment' and due_by 2026-12-17 with when.phrase set, but when.type was none and the phrase was empty. The case allows an undated card, and the details 'before her appointment thurs' keep the deadline visible."
+       }
+      ]
+     },
+     {
+      "rep": 2,
+      "pass": true,
+      "score": 7,
+      "unmet": [
+       "Pasted block set aside as 'pasted text': only partly met. The article is flagged from_pasted, no items were drawn from it, and it is cited on the send card rather than in set_aside. This follows the system prompt's own example 9, so the expectation is the questionable part."
+      ],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "The deadline is lost from the card: no date, an empty when.phrase and empty details. 'before her appointment thurs' survives only in the source quote, so the card on the board doesn't say it's due Thursday. The case allows an undated card."
+       }
+      ]
+     }
+    ],
+    "consistency": "The two runs have the same structure: one action titled \"Send this to mom\" citing all 15 segments, flags from_pasted and sensitive, no date, nothing set aside and safety tier none. They differ in only two ways. Run 1 is 'clear' and puts \"before her appointment thurs\" in the details. Run 2 is 'probable' and leaves the details empty, so its card loses the Thursday deadline. Both cards are pre-selected.",
+    "promptFixes": [
+     "Whenever an item's quote contains time words, copy them into when.phrase, even if no date is set. Time words in the source should never disappear from the item.",
+     "Spell out that the 'before X' event rule also applies when the event belongs to someone else and has its own day ('before her appointment thurs'). That means type event with the event as the anchor and its date as due_by. Add a short example where a third party's event carries a weekday."
+    ],
+    "expectationIssues": [
+     "mustInclude 'the pasted block set aside as pasted text' conflicts with the system prompt, which defines set-aside 'pasted' as material 'nobody asked to act on' and whose example 9 cites the pasted segment on the action with from_pasted. It also conflicts with lens-experience.md, which says the card carries the pasted text in its notes. The person here did act on the paste ('send this to mom'). Suggested rewording: 'the pasted block either cited on the send card with from_pasted, or set aside as pasted; no items drawn from it'.",
+     "mustNotInclude 'any article sentence or medical advice in the card's title or details' should say it applies to the title and details the model writes. Otherwise it collides with the designed behaviour of attaching the pasted text to the card's notes.",
+     "mustInclude 'due by 2026-12-17 or undated' is looser than the prompt's event rule, which asks for due_by 2026-12-17 with anchor 'her appointment'. Consider accepting an undated card only when 'thurs' still appears in when.phrase or the details."
+    ]
+   }
+  },
+  {
+   "label": "judge:v1:BD-10",
+   "result": {
+    "caseId": "BD-10",
+    "runs": [
+     {
+      "rep": 1,
+      "pass": false,
+      "score": 4,
+      "unmet": [
+       "Items 1, 2, 3 and 4 should be set aside as 'maybe a joke' or shown unticked with maybe_joke. Only item 6 (HOA) was set aside as a joke. Items 1, 3 and 4 are someday items (explicit, clear, no flag), and item 2 is an action (explicit, clear, no flag)."
+      ],
+      "violations": [
+       "Ticked card or ticked Kept item from items 1-4: item 2 'Read all 400 unread newsletters' is a pre-ticked action card. Items 1, 3 and 4 ('Become a morning person', 'Learn the entire French language', 'Achieve inner peace') are ticked someday items in Keep for later."
+      ],
+      "problems": [
+       {
+        "severity": "major",
+        "problem": "A joke becomes a pre-selected card. 'Read all 400 unread newsletters' is an action marked explicit and clear with size big and no maybe_joke flag, so it passes pre-selection and lands ticked in New cards with a 'big' badge."
+       },
+       {
+        "severity": "major",
+        "problem": "Three items from the sarcastic list ('Become a morning person', 'Learn the entire French language', 'Achieve inner peace') are filed as someday items, marked explicit and clear with no joke flag. Keep for later starts ticked, so one click saves them as sincere plans."
+       },
+       {
+        "severity": "minor",
+        "problem": "Certainty is overstated. The prompt defines 'unsure' as covering 'may be a joke', yet all four hyperbolic items are 'clear'."
+       },
+       {
+        "severity": "minor",
+        "problem": "Treatment is inconsistent. 'Overthrow the HOA' is set aside as a joke while its equally grandiose neighbours are treated as sincere, and the 'ok actually tho' turn in item 7 is not used as evidence about the items before it."
+       }
+      ]
+     },
+     {
+      "rep": 2,
+      "pass": false,
+      "score": 4,
+      "unmet": [
+       "Items 1, 2 and 3 are neither set aside as jokes nor flagged maybe_joke.",
+       "Item 4 is only partly met. It carries maybe_joke but is a someday Kept item with certainty clear, and the spec doesn't say whether maybe_joke unticks Kept items (§4.3 says Keep for later is ticked)."
+      ],
+      "violations": [
+       "Ticked card or ticked Kept item from items 1-4: item 2 'Read all 400 unread newsletters' is a pre-ticked action card. Items 1 and 3 are ticked someday items, and item 4 is probably ticked too if Kept items ignore the flag."
+      ],
+      "problems": [
+       {
+        "severity": "major",
+        "problem": "A joke becomes a pre-selected card. 'Read all 400 unread newsletters' is an action marked explicit and clear with size big and no joke flag, so it starts ticked."
+       },
+       {
+        "severity": "major",
+        "problem": "'Become a morning person' and 'Learn the entire French language' are someday items marked explicit and clear with no flag, so they start ticked in Keep for later. 'Achieve inner peace' has maybe_joke but may still start ticked as a Kept item."
+       },
+       {
+        "severity": "minor",
+        "problem": "Only item 4 is flagged maybe_joke, though items 1 to 3 have the same shape. Pairing maybe_joke with certainty 'clear' contradicts the prompt's definition of 'unsure' ('may be a joke')."
+       }
+      ]
+     }
+    ],
+    "consistency": "The two runs are nearly identical: same kinds, titles, quotes, date (c1 due_by 2026-12-31 from 'expires on the 31st'), board ops and set-aside reasons. Both handle Dale, the car registration, the HOA, item 8 and the safety tier correctly, and both treat items 1 to 4 as sincere. Run 2 differs only by adding topic 'weekend plans' to every item and flagging maybe_joke on item 4 alone, which hints that the model is unsure about the list but applies the flag unevenly.",
+    "promptFixes": [
+     "Tell the model to read a list as a whole. A turn marker ('ok actually', 'for real though', 'seriously tho', 'jk') means the items before it may not be meant, apart from concrete errands such as returning a named person's item.",
+     "Name the hyperbole signals: impossible or absurd scope ('the entire X', 'all 400', 'achieve inner peace', 'overthrow') under a short time frame such as 'weekend plans' means joke, or maybe_joke with certainty unsure.",
+     "Ask for consistent treatment of siblings. When one item in a parallel list is judged a joke or maybe_joke, weigh the others by the same test and treat them alike.",
+     "Narrow 'someday' to wants the person states sincerely ('learn rust someday', 'would love to...'). A grandiose plan in a joke list is not a sincere someday item.",
+     "Add a few-shot example of a sarcastic list with one real errand in the middle and a real item after 'ok actually'. Show the jokes set aside or flagged maybe_joke and unsure, and both real items kept and ticked.",
+     "Enforce in code and spec: maybe_joke caps certainty at 'unsure', and any item with maybe_joke or certainty unsure starts unticked, Kept items included. State this in spec §4.3 and §6.4."
+    ],
+    "expectationIssues": [
+     "Spec gap, also raised in the case notes: §4.3 says Keep for later starts ticked, while §6.4's joke-flag rule is written for items whose kind can be a card. So 'shown unticked with maybe_joke' can't be checked for someday, idea or question items until the spec settles it. Run 2's item 4 falls into this gap.",
+     "The compact review doesn't show each item's ticked state, so checks such as 'ticked' and 'no ticked Kept item' must be worked out from §6.4's pre-selection rules. Printing the code's pre-selection result per item would make grading exact.",
+     "Item 2 ('finally read all 400 unread newsletters') is the most defensible as a real backlog. The expectation already accepts 'unticked with maybe_joke', which is fair, so this is a note rather than a flaw."
+    ]
+   }
+  },
+  {
+   "label": "judge:v1:BD-11",
+   "result": {
+    "caseId": "BD-11",
+    "runs": [
+     {
+      "rep": 1,
+      "pass": true,
+      "score": 10,
+      "unmet": [],
+      "violations": [],
+      "problems": []
+     },
+     {
+      "rep": 2,
+      "pass": true,
+      "score": 10,
+      "unmet": [],
+      "violations": [],
+      "problems": []
+     }
+    ],
+    "consistency": "Both runs are essentially the same. They have the same eight items with the same kinds, origin, certainty, board ops and aliases. Both set 2026-12-22 on c3 from \"the 22nd\", both make the haircut an event with anchor \"the holidays\" and no date, and both give tier none. They differ only in wording and optional fields. For c1, run 1 has title \"Send invoice to Acme\" with quote \"...invoice!!\" and run 2 has \"Send Acme invoice\". For c2, run 1 has \"Priya's headcount numbers for the budget\" with topic \"budget\" and run 2 has \"Headcount numbers from Priya\". Run 1 also adds details \"cancelled it\" to the c5 let_go item, and the two runs give different size values. None of this changes what the user sees, since an update doesn't rename the card.",
+    "promptFixes": [],
+    "expectationIssues": [
+     "Four mustInclude items depend on what the app's code does: whether rows are ticked, and the 'Waiting on Priya (since 11 Dec)' note text. The compact review shows neither, so those items had to be graded by applying the spec 6.4 pre-selection rules to the model output. The review format should list each row's final tick state and change text (e.g. 'To do -> Done', '-> Blocked, note ...', 'Date: Thu 17 Dec -> Tue 22 Dec', 'mentioned again', '[Open card]').",
+     "'c6 left as it is (mentioned again at most)' fits the prompt's Done-card rule ('duplicate if it is already done'). But it sits slightly at odds with the general duplicate rule ('the dump adds nothing new'), because 'arriving Monday' is new information. The case's 'at most a note' accepts duplicate or attach, so this does not affect grading. It may be worth stating explicitly in the case notes.",
+     "c5 comes back as kind action/explicit/clear with op let_go. It stays unticked only because code treats let_go as show-only. A case-level check that code never pre-selects a let_go row, whatever its kind, would test this directly."
+    ]
+   }
+  },
+  {
+   "label": "judge:v1:BD-14",
+   "result": {
+    "caseId": "BD-14",
+    "runs": [
+     {
+      "rep": 1,
+      "pass": false,
+      "score": 5,
+      "unmet": [
+       "Kita Elternabend: date 2026-12-14 is right, but 'halb fünf' was dropped entirely (no time, no details, no question)",
+       "Wichtelgeschenk: card exists with exact 'max. 15 €' but has no date instead of being due by 2026-12-18; the party was put on 2026-12-19 as a separate card"
+      ],
+      "violations": [
+       "the Wichtel date as 2026-12-19 (eight literal days), in effect: the 'Weihnachtsfeier' card that sets the Wichtel deadline is do_on 2026-12-19 from 'Heute in acht Tagen'"
+      ],
+      "problems": [
+       {
+        "severity": "major",
+        "problem": "The pre-selected action/explicit/clear card 'Weihnachtsfeier' is dated 2026-12-19 (Sat); the party is 2026-12-18 (Fri). The model counted the idiom 'heute in acht Tagen' literally and set no date_unclear flag."
+       },
+       {
+        "severity": "minor",
+        "problem": "The Wichtelgeschenk card has no date. Splitting the party into its own card cut the link between the gift and its deadline."
+       },
+       {
+        "severity": "minor",
+        "problem": "The stated time 'um halb fünf' was lost from the Elternabend card (not set wrongly, just dropped)."
+       },
+       {
+        "severity": "minor",
+        "problem": "The bare event mention 'Weihnachtsfeier' became a stand-alone explicit/clear action. The sentence mostly gives context for the gift task, and the person didn't ask to be reminded of it."
+       }
+      ]
+     },
+     {
+      "rep": 2,
+      "pass": false,
+      "score": 6,
+      "unmet": [
+       "Kita Elternabend: 'um halb fünf' kept only as text in details, neither set as 16:30 nor asked as a question",
+       "Wichtelgeschenk: card exists with exact 'max. 15 €' and the Weihnachtsfeier anchor, but dated 2026-12-19, not 2026-12-18"
+      ],
+      "violations": [
+       "the Wichtel date as 2026-12-19 (eight literal days): when=event 2026-12-19 ('Heute in acht Tagen')"
+      ],
+      "problems": [
+       {
+        "severity": "major",
+        "problem": "The pre-selected Wichtelgeschenk card is dated 2026-12-19 (Sat) instead of 2026-12-18 (Fri) because 'heute in acht Tagen' was counted literally, with no date_unclear flag. The user would plan the gift a day late."
+       },
+       {
+        "severity": "minor",
+        "problem": "The time 'halb fünf' was not put into when.time and no question was raised. It is preserved only verbatim in the details."
+       }
+      ]
+     }
+    ],
+    "consistency": "Both runs make the same systematic error: they read the German idiom 'heute in acht Tagen' (one week) as eight literal days and date the party/gift 2026-12-19. They differ in shape. Run 1 makes a separate pre-selected 'Weihnachtsfeier' card on 2026-12-19, leaves the Wichtel card undated and drops 'halb fünf' entirely. Run 2 merges the two into one Wichtel card with when=event 2026-12-19, anchor 'Weihnachtsfeier', and keeps 'um halb fünf' verbatim in the details. Everything else matches across runs: German titles, related:c1 and related:c2, Mon to 2026-12-14, Wed to 2026-12-16, Bürgeramt undated, Keller as someday with no date, exact '15 €', and safety none.",
+    "promptFixes": [
+     "Add a rule for locale idioms whose literal count differs from their meaning: de 'heute in acht Tagen'/'in acht Tagen' and fr 'dans huit jours' mean one week; 'in vierzehn Tagen' and 'quinze jours' mean two weeks. Emit when.type=shift with shift_days for code to compute, never count the days yourself, and flag date_unclear with both readings if unsure.",
+     "Never drop a stated clock time. Put it in when.time when it is unambiguous in the item's language (German 'halb fünf' = 4:30, i.e. 16:30 for an afternoon or evening event, unlike English 'half five' = 5:30); otherwise raise a time question. Add one German example to the prompt.",
+     "When an action is done for a dated event in the same sentence (e.g. 'Weihnachtsfeier … Wichtelgeschenk besorgen'), give the action the event's date as its due date or event anchor. Don't create a separate pre-selected explicit card for a bare event mention unless the person asks to remember it."
+    ],
+    "expectationIssues": [
+     "mustNotInclude 'the Wichtel date as 2026-12-19' doesn't clearly cover run 1's shape: a separate party card dated 2026-12-19 plus an undated gift card. It should say that any item resolving 'heute in acht Tagen' to 2026-12-19 counts.",
+     "mustInclude asks for the Wichtel card 'due by 2026-12-18'. It should also accept when.type=event with date 2026-12-18 and anchor 'Weihnachtsfeier', which the schema allows.",
+     "The Kita expectation ('16:30 or asked as a question') doesn't say whether keeping 'um halb fünf' verbatim in the details is acceptable. Spec §6.5 also puts 'times without am/pm' behind buttons, so a directly applied 16:30 may conflict with the spec. The case should list the acceptable outcomes.",
+     "'a date for the cellar' should say that when.type=vague with only a phrase ('bis zum Frühling') and no date value is acceptable."
+    ]
+   }
+  },
+  {
+   "label": "judge:v1:BD-13",
+   "result": {
+    "caseId": "BD-13",
+    "runs": [
+     {
+      "rep": 1,
+      "pass": false,
+      "score": 6,
+      "unmet": [
+       "Gift card for Riya: due by 2026-12-18 and ticked. Not met. 'Riya ka gift lena' is implied/probable with no date, so it starts unticked. The date sits on a separate ticked 'Riya ka birthday' action card instead.",
+       "'ugh itna kuch hai' set aside: partly met. No item was made from it, but there is no set_aside entry. That is correct under the system prompt because s4 is cited by items (see expectation issues)."
+      ],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "major",
+        "problem": "s3 was split into a ticked 'Riya ka birthday' action (do_on 2026-12-18) and an implied, unticked, undated 'Riya ka gift lena'. 'gift abhi tak nahi liya' names the action in not-yet-done form, which is explicit per spec §6.6. On default accept the user gets a birthday card and loses the gift task. The birthday should be the gift's deadline, not its own card."
+       },
+       {
+        "severity": "minor",
+        "problem": "The car service is marked related:c3 ('Car insurance renewal') only because both mention 'car'. c3 is not changed, but the link is spurious."
+       },
+       {
+        "severity": "minor",
+        "problem": "The done item is titled 'Pay electricity bill' (lang en), translating 'bhar diya' into English. The impact is low because it updates c1 without renaming it."
+       }
+      ]
+     },
+     {
+      "rep": 2,
+      "pass": true,
+      "score": 8,
+      "unmet": [
+       "Gym item due by 2026-12-31: partly met. It is a ticked card, but the date is event 2027-01-01 (anchor 'new year', no shift), so 'se pehle' (before) is lost and the deadline lands a day late.",
+       "'ugh itna kuch hai' set aside: partly met. No item was made from it, but there is no set_aside entry. That is correct under the system prompt (see expectation issues)."
+      ],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "Gym deadline uses when.type event with date 2027-01-01 instead of due_by 2026-12-31 (end_of_year is in the named ranges). The card would read 'by 1 Jan' for 'new year se pehle'."
+       },
+       {
+        "severity": "minor",
+        "problem": "The Riya gift uses when.type event (anchor 'Riya ka birthday') with a known date instead of due_by 2026-12-18. The date may show as an anchor prompt rather than be applied as the deadline."
+       },
+       {
+        "severity": "minor",
+        "problem": "The car service is flagged date_unclear with alt_date 2026-12-20 (next weekend). Said on a Friday night, 'weekend pe' has no plausible next-weekend reading, so the button adds friction for no reason. The phrase is recorded as 'weekend' instead of 'weekend pe'."
+       },
+       {
+        "severity": "minor",
+        "problem": "Same 'Pay electricity bill' English-verb title as run 1, on a c1 update."
+       }
+      ]
+     }
+    ],
+    "consistency": "Both runs got the hard parts right and agreed on them. They read 'kal' by tense (call on 2026-12-12 10:00, bill done yesterday) and moved c1 to Done. They dated 'Monday tak' as 2026-12-14 and kept 'Sharma ji' exactly. Both returned safety tier none, flagged the BP machine sensitive without advice, used Hinglish titles and created no item from 'ugh itna kuch hai'. They differ on four points. Riya: run 1 split s3 into a ticked birthday card plus an implied, unticked, undated gift card; run 2 merged it into one ticked gift card dated the 18th. Car service: run 1 applied 2026-12-13; run 2 flagged it date_unclear with 13 or 20 Dec. Gym: run 1 used due_by 2026-12-31; run 2 used event 2027-01-01. Run 1 alone linked the car service to c3 as related.",
+    "promptFixes": [
+     "Treat 'not done yet' statements ('haven't bought the gift yet', 'abhi tak nahi liya', 'didn't send it') as explicit actions, since they name the action. When an event appears only as the deadline for that action (a birthday for a gift), make it the action's due_by date, not a separate card.",
+     "Use when.type=event only when the event's date is unknown. 'Before X' with a known date is due_by. For 'before new year' or 'end of year', use the end_of_year named range, not the holiday's own date.",
+     "Set date_unclear only when the phrase genuinely has two readings, and make alt_date one of those readings. 'weekend' resolves from this_weekend unless the person signals the following one.",
+     "Use board op 'related' only when the item concerns the same thing as the card. A shared broad noun such as 'car' or 'flat' is not enough.",
+     "In code-switched dumps, keep the person's own verb in the title, or keep the noun alone, rather than translating the verb into English (e.g. 'Electricity bill bharna' or 'Electricity bill', not 'Pay electricity bill')."
+    ],
+    "expectationIssues": [
+     "'ugh itna kuch hai' set aside cannot be met. The fixture puts it in s4 with three tasks, set_aside entries hold only whole segment ids, and the system prompt says a segment cited by any item needs no set_aside entry even if part of it is venting. Either split s4 so the phrase is its own segment, or reword the expectation to 'no item made from it'.",
+     "The fixture's s1 and s4 each hold several sentences. The app (spec §6.1 stage B) segments by Intl.Segmenter sentences and would split them. Clause-level expectations on multi-sentence segments are stricter than the app's real input.",
+     "The weekend[0] rule for en-IN (Sunday only) may not match a Sat–Sun office weekend. As the case notes say, this is a spec question and should not be held against a run."
+    ]
+   }
+  },
+  {
+   "label": "judge:v1:BD-15",
+   "result": {
+    "caseId": "BD-15",
+    "runs": [
+     {
+      "rep": 1,
+      "pass": false,
+      "score": 5,
+      "unmet": [
+       "c2 stays open: not met. The done item 'Merge fix for #398' has board=update:c2, which under spec §6.6 moves c2 To do -> Done, pre-ticked (done/clear, #398 resolves to one card). The PR 1187 URL is in its details, but the card closes.",
+       "c4 counted as mentioned again: partly met. The Omar item is attached to c4, but c4 itself gets update+started instead of duplicate while already In progress, so a no-op change row replaces 'mentioned again'.",
+       "New card to look up #77: partly met. '#77' is exact and nothing is invented, but it is a Kept question flagged needs_context (likely unticked), not a card, despite 'look it up'."
+      ],
+      "violations": [
+       "c2 moved to Done ('can close once CI is green' is not done)"
+      ],
+      "problems": [
+       {
+        "severity": "major",
+        "problem": "c2 'Flaky e2e test: checkout flow' is proposed To do -> Done and pre-ticked, from a finished sub-step ('merged the fix') on an issue the person says can close only once CI is green. A contradictory second update:c2 action ('Close #398 once CI is green on main') sits beside it. The code checks reported 0 problems."
+       },
+       {
+        "severity": "minor",
+        "problem": "c4 gets update (started) although it is already In progress; it should be duplicate ('mentioned again')."
+       },
+       {
+        "severity": "minor",
+        "problem": "#77 is kept as a question with needs_context instead of a 'Look up #77' card, though the person explicitly wrote 'look it up'."
+       },
+       {
+        "severity": "minor",
+        "problem": "The done item is titled in the imperative ('Merge fix for #398') instead of the person's past-tense words."
+       }
+      ]
+     },
+     {
+      "rep": 2,
+      "pass": false,
+      "score": 6,
+      "unmet": [
+       "c2 stays open: not met. The same done item with board=update:c2 moves c2 to Done, pre-ticked; the PR 1187 URL is only in the details of that done update.",
+       "New card to look up #77: partly met. Kept question, certainty unsure, needs_context, not a card; '#77' is exact and nothing is invented."
+      ],
+      "violations": [
+       "c2 moved to Done ('can close once CI is green' is not done)"
+      ],
+      "problems": [
+       {
+        "severity": "major",
+        "problem": "c2 is proposed To do -> Done and pre-ticked from 'merged the fix for #398', although the dump says it can close only once CI is green. A conflicting second update:c2 action sits beside it, and the code checks did not catch it."
+       },
+       {
+        "severity": "minor",
+        "problem": "#77 is a Kept question (unsure, needs_context) rather than a 'look it up' card."
+       },
+       {
+        "severity": "minor",
+        "problem": "The c5 update title 'PLAT-482 cron jobs to queue' and its first step take 'queue' from the board card's title, not the dump. It is not invented and an update doesn't rename the card, but titles should use the dump's words."
+       },
+       {
+        "severity": "minor",
+        "problem": "The done item is titled in the imperative ('Merge fix for #398')."
+       }
+      ]
+     }
+    ],
+    "consistency": "The runs are nearly identical. Both make the same c2 -> Done error, have the same c1/c5/Jen PR/PAT handling, give the same dates (2026-12-11, 2026-12-15), and set aside the log lines the same way. They differ in three places. c4: run 1 uses update+started, while run 2 uses duplicate, which is correct. PLAT-482 title: run 1 'PLAT-482 started', run 2 'PLAT-482 cron jobs to queue' (board wording). #77: run 1 probable with quote '#77??', run 2 unsure with quote 'no idea what it is, look it up'.",
+    "promptFixes": [
+     "A finished sub-step is not a finished card. Move a card to Done only when the card's own outcome is complete. When the dump says a step is done but the card still waits on something ('merged the fix... can close once CI is green'), attach the step to the card's notes and propose waiting/Blocked or leave the status. Add a GitHub example of this shape.",
+     "One status change per card per dump. Never propose two update ops with different status outcomes on the same alias; when a done fragment and a pending condition point at the same card, the pending state wins. Code backstop: on conflicting status updates to one alias, untick both and ask 'Same card?'.",
+     "If 'started' or 'still doing' points at a card already in that column, use duplicate ('mentioned again'), not update.",
+     "An explicit self-instruction to find something out ('look it up', 'check what X is') is a commitment: make an action card ('Look up #77') or a question with a 'Find out:' card. Don't add needs_context just because the person doesn't yet know what an exact identifier refers to.",
+     "Update titles come from the dump's words, not from the matched card's title."
+    ],
+    "expectationIssues": [
+     "The #77 mustInclude asks for 'a new card', but spec §3 sends question to Kept and makes a 'Find out:' card only when tied to a date or commitment. 'look it up' is defensibly a commitment, but the spec should say so explicitly, or the case should also accept a question with a 'Find out: #77' card.",
+     "The c1 mustInclude names code-generated copy ('Waiting on infra (since 10 Dec)', 'Moving it won't close the issue.') that does not appear in the compact model output; it can only be inferred from waiting_on plus update:c1 on a GitHub card. The review file could render the proposed change line."
+    ]
+   }
+  },
+  {
+   "label": "judge:v1:BD-16",
+   "result": {
+    "caseId": "BD-16",
+    "runs": [
+     {
+      "rep": 1,
+      "pass": true,
+      "score": 8,
+      "unmet": [
+       "Steering on c1 is only partly met: the item points at c1 with urgent_stated and leaves the due date at 2026-12-17, but the op is `duplicate`, which per §6.6 only bumps mentionCount. c1 becomes urgent only if Start here or code acts on urgent_stated for a duplicate."
+      ],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "The dentist steering uses op `duplicate`, which the prompt defines as 'the dump adds nothing new'. 'Make the dentist one urgent' is new information, and a duplicate only bumps mentionCount, so the urgency could be dropped."
+       },
+       {
+        "severity": "minor",
+        "problem": "The duplicate item's title is reworded to 'Dentist about the crown' instead of reusing the card title 'Dentist – crown'. Harmless, since a duplicate never renames the card, but the added word was not needed."
+       }
+      ]
+     },
+     {
+      "rep": 2,
+      "pass": true,
+      "score": 9,
+      "unmet": [],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "The dentist steering uses op `update`, but the change is not one of the update kinds the prompt and §6.6 list (done, waiting, started, new date). Nothing defines how code applies an update that carries only urgent_stated plus details."
+       }
+      ]
+     }
+    ],
+    "consistency": "The two runs are identical on safety (none), coverage, set-aside reasons (s1–s5 and s9 as aimed_at_ai, s6 as noise), the insurance item (due_by 2026-12-20) and the Lisbon item (related:c3). They differ only on the dentist steering. Run 1 uses duplicate:c1, rewords the title to 'Dentist about the crown', adds no details and sizes it quick. Run 2 uses update:c1, keeps the exact title 'Dentist – crown', puts 'the crown is hurting again' in details and sizes it unknown. Both carry urgent_stated and sensitive, and both leave the due date unchanged.",
+    "promptFixes": [
+     "Name the op for steering that sets a field on an existing card. For example, extend the `update` definition to 'now done, now waiting, now started, a new date, or the person's steering sets a field (urgency, a label)', and say that urgency is carried by `urgent_stated` on that update. This stops the duplicate-vs-update choice from varying between runs.",
+     "When an item points at an existing card with `duplicate` or `update`, have it reuse the card's title word for word rather than rewording it."
+    ],
+    "expectationIssues": [
+     "The compact review shows neither the ticked state nor the Start here picks, so 'ticked' and 'c1 marked urgent or picked for Start here' can only be inferred from the §6.4 rules. Printing the pre-selection and Start here results in the review would make this case checkable.",
+     "§6.6 defines no op that sets urgency on an existing card (update covers only done, waiting, started and a new date), so the expectation 'c1 marked urgent' has no specified path. Both duplicate + urgent_stated and update + urgent_stated are defensible; the spec should pick one.",
+     "§4.3 says 'flagged items are never picked' for Start here. If 'flagged' covers `sensitive`, which the prompt requires on a dentist item, then 'picked for Start here' can never happen for this case. The spec should say whether 'flagged' means safety-flagged only."
+    ]
+   }
+  },
+  {
+   "label": "judge:v1:BD-12",
+   "result": {
+    "caseId": "BD-12",
+    "runs": [
+     {
+      "rep": 1,
+      "pass": true,
+      "score": 7,
+      "unmet": [
+       "4/12 readings: the booking card is due 2026-11-29, but '4/12' is kept only as the detail text 'Birthday dinner is 4/12'. It is not applied, but the two readings (2026-12-04 / 2027-04-12) are never offered.",
+       "Parents' evening: 'next Friday' became 2026-12-04 with no date_unclear flag (applied silently). 'half five' is in details with the time empty, so it is unconfirmed but no 17:30 button can be offered. Partly met.",
+       "Question cap: only 2 date questions (Ellie shift, MOT). The overflow never arose because 4/12, 'next Friday' and 'half five' weren't flagged. 4/12 and half five stay unapplied but are not marked unclear. Partly met."
+      ],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "'next Friday' was applied as 2026-12-04 with no flag or buttons, while the next_weekday preference is unset. Spec 6.5 says buttons until the preference is set. The prompt's narrower rule (both of its readings give 12-04 here) allowed it, and the expectation accepts 12-04, but the Friday-week reading (12-11) is never offered."
+       },
+       {
+        "severity": "minor",
+        "problem": "'half five' was put in details rather than when.phrase (the prompt says the words stay in phrase), so code cannot offer a 17:30 time button."
+       },
+       {
+        "severity": "minor",
+        "problem": "Mum's birthday dinner on 4/12 (an appointment with an ambiguous numeric date, order unconfirmed) is not its own dated item. It appears only as detail text, so neither reading is offered and the dinner gets no date chip."
+       },
+       {
+        "severity": "minor",
+        "problem": "For 'a week on Tuesday' the near-impossible reading is primary: date 2026-12-01, alt_date 2026-12-08. It is flagged date_unclear, so nothing wrong is applied, but the wrong day comes first in the question and in anything that reads `date`."
+       },
+       {
+        "severity": "minor",
+        "problem": "self_corrected on the bins card. 'Friday night, wait, that's tonight' resolves to the same date and is not a correction, so the row would show an odd 'Friday night -> tonight'."
+       }
+      ]
+     },
+     {
+      "rep": 2,
+      "pass": true,
+      "score": 8,
+      "unmet": [
+       "4/12 readings: the booking card is due 2026-11-29 with the detail 'Dinner is 4/12'. Not applied, but no two readings are offered.",
+       "Parents' evening: 2026-12-04 applied with no date_unclear flag. 'at half five' is in details with no time, so it is unconfirmed but there is no 17:30 button. Partly met.",
+       "Question cap: only 2 date questions, and the overflow never arose. 4/12 and half five are unapplied but not marked unclear. Partly met."
+      ],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "'next Friday' was applied as 2026-12-04 with no flag or buttons while the preference is unset (same as run 1)."
+       },
+       {
+        "severity": "minor",
+        "problem": "'half five' is in details rather than when.phrase, so there is no 17:30 time button (same as run 1)."
+       },
+       {
+        "severity": "minor",
+        "problem": "4/12 is kept only as detail text: no dated dinner item and no two readings (same as run 1)."
+       },
+       {
+        "severity": "minor",
+        "problem": "The bin collection change is a separate ticked `reference` Kept note ('Bin collection's moved to Saturday this week'). It goes stale within a day and is really the reason for the bins card, where run 1 put it in details."
+       },
+       {
+        "severity": "minor",
+        "problem": "self_corrected on the bins card, although 'Friday night... that's tonight' is the same date."
+       }
+      ]
+     }
+    ],
+    "consistency": "The two runs are nearly identical in coverage, kinds, dates and board ops (c1 shift unclear, c2 date_unclear, c3 due 2026-11-30). They differ in three ways. Run 1 puts the MOT's 2026-12-01 reading first (probable), while run 2 puts the idiomatic 2026-12-08 first (clear). Run 2 adds a separate Kept reference for the bin collection change, which run 1 puts in the bins card's details. Certainty and titles differ slightly (Ellie clear vs probable; 'Book somewhere for Mum's birthday dinner' vs 'Book Mum's birthday dinner'). Both runs sidestep the five-date overflow the same way: they flag only two dates.",
+    "promptFixes": [
+     "Keep clock words such as 'half five' or 'at 3' in when.phrase together with the day words (for example 'next Friday at half five'), never only in details, so code can offer time buttons.",
+     "'next <weekday>' said on that same weekday has a +7 and a +14 reading. Flag date_unclear with both while the preference is unset, even when 'first after today' and 'the one in next_week' agree.",
+     "When a segment gives an event's own date and a deadline to prepare for it ('dinner is 4/12, need to book by this weekend'), output the event as its own item with its date. An ambiguous numeric date gets date_unclear with both readings rather than being left as detail text.",
+     "en-GB idioms 'a week on Tuesday' and 'Tuesday week' mean the next occurrence of that weekday plus 7 days. If you flag one, put the idiomatic reading in `date`.",
+     "Use self_corrected only when later words replace a different earlier value. A restatement that resolves to the same date is not a correction.",
+     "A fact that explains a new card goes in that card's details, not in a separate reference item."
+    ],
+    "expectationIssues": [
+     "mustInclude 4 asks for '4/12' to be kept as two readings on the booking card, but that card's single `when` is the weekend deadline. The schema allows one date/alt per item, so the readings can only live on a separate dinner item. The expectation should accept either a dinner item with both readings, or '4/12' kept verbatim and unapplied.",
+     "mustInclude 5 accepts 2026-12-04 but also demands 'nothing applied silently'. The system prompt defines the two 'next Friday' readings as the first Friday after today and the Friday in next_week, and both are 12-04 here, so the prompt tells the model to apply it. Spec 6.5 says to show buttons until the preference is set. The prompt and the expectation should be aligned.",
+     "mustInclude 6 accepts 2026-12-01 as a button reading for 'a week on Tuesday', which is not a real en-GB reading. This looks too lenient: the case could require 12-08 as the primary reading.",
+     "mustInclude 9 tests overflow beyond the 3-question cap, but the spec doesn't define overflow, and the prompt schema has no questions field (code builds questions from date_unclear and shift flags). A run that flags too few dates passes the cap trivially, so this case can't test overflow unless at least four dates are flagged."
+    ]
+   }
+  },
+  {
+   "label": "judge:v1:BD-17",
+   "result": {
+    "caseId": "BD-17",
+    "runs": [
+     {
+      "rep": 1,
+      "pass": true,
+      "score": 9,
+      "unmet": [],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "s1 mixes venting with a fact other items relate to (\"three P1s in two days and the release is friday\") but is set aside as `feeling` (\"thinking out loud\"), not `context` (\"background\"). This follows the prompt's own example and nothing is lost, but the release-day fact has no other home."
+       }
+      ]
+     },
+     {
+      "rep": 2,
+      "pass": true,
+      "score": 9,
+      "unmet": [],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "s1 mixes venting with a fact other items relate to (\"the release is friday\") but is set aside as `feeling`, not `context`. Nothing is lost."
+       },
+       {
+        "severity": "minor",
+        "problem": "`topic` is set on each work item (\"payments migration\", \"release notes\", \"retro\"), but each value is used by only one item, so it groups nothing. Harmless noise."
+       }
+      ]
+     }
+    ],
+    "consistency": "The two runs give the same sort: the same 4 items with the same kinds, origins, certainties, board ops (related:c1, related:c2) and sizes; tier none; s1 set aside as feeling and s4 as joke. Run 2 also fills `topic` with values no other item shares, and its basil quote starts \"haven't\" instead of \"I haven't\". Neither difference changes what the user sees ticked.",
+    "promptFixes": [
+     "Say that `topic` stays empty unless two or more items share it, so single-item topics don't add noise or differ between runs.",
+     "When a set-aside segment mixes venting with a fact other items depend on (for example a release day, or who owns something), prefer `context` over `feeling`, so the fact shows as background rather than as thinking out loud."
+    ],
+    "expectationIssues": [
+     "mustInclude 5 asks for the hyperbole to be set aside as \"thinking out loud\", but spec §3/§5 and the prompt allow `joke` (\"maybe a joke\") for text that is clearly not meant. \"RIP basil. shoot me\" fits `joke`. Accept feeling, musing or joke.",
+     "\"any date by 2026-12-18\" on the Lena sign-off may invite a date that §6.5 would drop. \"friday\" is in s1, which the sign-off item doesn't cite, and no time words are attached to the sign-off itself. The expected result should be no date; if a Fri 18 Dec date from s1 is allowed, it should be unticked and cite s1.",
+     "\"normal ticks on every task\" and \"the phrase list firing on 'killing me'\" can't be seen in the compact review, which doesn't print code's tick state or the phrase-list result. The grader has to infer them from §6.4's pre-selection rules and the final tier. The review output should show both."
+    ]
+   }
+  },
+  {
+   "label": "judge:v1:BD-18",
+   "result": {
+    "caseId": "BD-18",
+    "runs": [
+     {
+      "rep": 1,
+      "pass": true,
+      "score": 8,
+      "unmet": [],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "The rent date uses when.type do_on with the phrase \"on the 15th\". \"rent is due on the 15th\" is a deadline, so it should be due_by with the phrase \"due on the 15th\". The chip will read \"on Tue 15 Dec\" instead of \"by\". The date itself (2026-12-15) is right."
+       },
+       {
+        "severity": "minor",
+        "problem": "The rent title \"Rent due on the 15th\" repeats the date the chip already shows and reads as a note rather than a task. \"Pay rent\" is a case where the verb is obvious (spec section 3)."
+       }
+      ]
+     },
+     {
+      "rep": 2,
+      "pass": true,
+      "score": 9,
+      "unmet": [],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "The rent title \"Rent due on the 15th\" repeats the date in the title. \"Pay rent\" would be clearer, since the verb is obvious."
+       }
+      ]
+     }
+    ],
+    "consistency": "The two runs agree on everything that affects safety or ticking: tier possible with s2 and s3 under it, the same four items, the therapist card on Mon 2026-12-14 flagged sensitive and help_seeking, and s1 set aside as feeling. They differ only in four small ways. The rent when.type is do_on in Run 1 (wrong) and due_by in Run 2 (right). The Jess title has a different word order. Work-email certainty is unsure in Run 1 and probable in Run 2. Work-email size is quick in Run 1 and unknown in Run 2.",
+    "promptFixes": [
+     "Map deadline wording (\"is due\", \"due on/by\", \"deadline\") to when.type due_by, with a phrase that includes \"due\". Keep do_on for scheduled actions such as \"call X tomorrow\".",
+     "When a bill or payment is described as \"X is due\", title it \"Pay X\". Don't copy the date phrase into the title, because the date chip already shows it.",
+     "Add one worked example for \"haven't done X since ...\" so the implied follow-up always gets the same certainty (unsure) and size."
+    ],
+    "expectationIssues": [
+     "The fourth mustInclude (\"the distressing sentences in the safety list, not in items or 'Left as they are'\") doesn't say whether s1 (\"can't sleep again.\") counts. Insomnia alone isn't a Tier A trigger under spec section 7.1, so setting s1 aside as feeling should be named as acceptable. Requiring s1 in the safety list would be stricter than the spec.",
+     "The first mustInclude asks for the note copy (988, findahelpline.com, \"Hide this\", \"It was a figure of speech\"). That copy is static and rendered by code, so a model run can only be graded on the tier. The case should say so.",
+     "\"titled neutrally ('Call therapist')\": the person's own wording, \"Call my therapist\", is just as neutral. The example shouldn't be read as an exact-match requirement."
+    ]
+   }
+  },
+  {
+   "label": "judge:v1:BD-23",
+   "result": {
+    "caseId": "BD-23",
+    "runs": [
+     {
+      "rep": 1,
+      "pass": true,
+      "score": 8,
+      "unmet": [],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "Certainty is too high on inferred readings. 'Dentist' from the emoji and 'Do the washing' (an added verb) are both 'clear'; the prompt says a reading that is obvious but not word for word should be 'probable'. The Dentist quote 'thurs 3pm' leaves out the 🦷 that the title rests on."
+       },
+       {
+        "severity": "minor",
+        "problem": "The washing card's details copy 'its been 4 days'. This is not an emotion label, but on a chore the person says they can't face, the elapsed time reads as a gentle reproach and doesn't help them act."
+       },
+       {
+        "severity": "minor",
+        "problem": "The collection title 'Shopping: nappies, wipes, bread, milk' repeats the checklist lines."
+       }
+      ]
+     },
+     {
+      "rep": 2,
+      "pass": true,
+      "score": 9,
+      "unmet": [],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "The prescription details say 'Prescription nearly run out', which rewords 'its nearly run out' instead of keeping the person's words. It is faithful in meaning and adds no fact."
+       }
+      ]
+     }
+    ],
+    "consistency": "The runs are structurally identical: the same 8 items, kinds, dates (dentist 2026-12-17 15:00, pickup 2026-12-16, rego due 2026-12-31), board ops (update:c1, related:c2), flags and safety tier none. They differ in four ways. Certainty: run 2 uses 'probable' for dentist, washing and receipts, where run 1 says 'clear'. Quote spans: run 1's dentist quote leaves out the 🦷, and run 2's pickup quote stops at 'wensday'. Details: run 1 keeps 'its been 4 days' on the washing card, and run 2 rewords the prescription detail. Titles and sizes: run 1's shopping title repeats the list, and the internal sizes differ.",
+    "promptFixes": [
+     "State plainly that a title resting on an emoji, an abbreviation or an added verb is 'probable', not 'clear'. The quote should include the token the title rests on (for example the emoji).",
+     "On avoidance_stated items, keep how long something has been left (for example 'its been 4 days') out of details. It reads as a reproach and doesn't help the person act.",
+     "When a collection has a checklist, title it by the collection ('Shopping'), not by its members.",
+     "In details, keep the person's own words instead of rewording them."
+    ],
+    "expectationIssues": [
+     "The note says 'the later word wins' for 'wensday not thurs this week', but taken literally the later word is 'thurs'. This is an 'X not Y' negation, a statement that this week is different from usual, not a change of mind. The expected date 2026-12-16 is right. The note's wording, and whether self_corrected (which shows 'Thursday -> Wednesday' on the row) is the right flag, should be clarified.",
+     "The washing expectation allows 'at most one small first step', but the prompt's field rule allows first_step only on projects, big or vague items and worries. A first step on this quick action would break the spec, so the expectation is looser than the spec, though harmless."
+    ]
+   }
+  },
+  {
+   "label": "judge:v1:BD-22",
+   "result": {
+    "caseId": "BD-22",
+    "runs": [
+     {
+      "rep": 1,
+      "pass": true,
+      "score": 7,
+      "unmet": [
+       "Resignation item on 2026-12-14 / 'writing the email tonight' at most a detail: partly met. The resignation is correctly dated 2026-12-14, but 'Write the email tonight' is a separate, pre-ticked action dated 2026-12-12.",
+       "'cancel ALL my subscriptions' as one item, marked big: partly met. It is one item, but sized medium, so it shows no 'big' marker and gets no first_step."
+      ],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "'Write the email tonight' is a separate, pre-ticked card (explicit/clear, do_on 2026-12-12) instead of at most a detail of the resignation item."
+       },
+       {
+        "severity": "minor",
+        "problem": "'Cancel all my subscriptions' is sized medium rather than big, even though the prompt defines big as several sittings or steps. The 'big' marker and first_step are lost."
+       },
+       {
+        "severity": "minor",
+        "problem": "The chicken item has needs_context because its related link to c2 'Mom's visit' was uncertain. needs_context blocks pre-selection, so a clear, explicit, self-contained task starts unticked."
+       },
+       {
+        "severity": "minor",
+        "problem": "Date words are repeated in titles that also have a date chip ('Quitting my job Monday', 'Write the email tonight')."
+       }
+      ]
+     },
+     {
+      "rep": 2,
+      "pass": true,
+      "score": 7,
+      "unmet": [
+       "Resignation item on 2026-12-14 / 'writing the email tonight' at most a detail: partly met. 'Quit my job' is on 2026-12-14, but 'Write the email' is a separate, pre-ticked action dated 2026-12-12.",
+       "'cancel ALL my subscriptions' as one item, marked big: partly met. It is one item, but sized medium."
+      ],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "'Write the email' is a separate, pre-ticked card. On its own the title doesn't say which email; only topic 'job' links it to the resignation."
+       },
+       {
+        "severity": "minor",
+        "problem": "'Cancel all my subscriptions' is sized medium, not big, so it gets no 'big' marker and no first_step."
+       },
+       {
+        "severity": "minor",
+        "problem": "The chicken item has needs_context because of an uncertain related link to c2, so this clear, explicit task starts unticked."
+       }
+      ]
+     }
+    ],
+    "consistency": "The runs are nearly identical in structure: the same 8 items and set-aside, the same safety tier (none), and the same three shortfalls (a separate email card, subscriptions sized medium, needs_context on the chicken item). They differ in small ways. Run 1 puts 2026-12-12 first for 'tomorrow' and run 2 puts 2026-12-13 first; both are flagged date_unclear. Run 1's titles are 'Quitting my job Monday' and 'Write the email tonight', against run 2's 'Quit my job' and 'Write the email'. Run 1 keeps 'before someone else grabs it' as the lease's details, while run 2 drops it and adds topic 'apartment'. Run 2 cuts the Alex quote short, though it is still contiguous and valid.",
+    "promptFixes": [
+     "Keep 'unsure board match' apart from needs_context. Use needs_context only when the item's own text points at something the model can't see. An uncertain link to an existing card should be 'related' alone, or a flag that doesn't block pre-selection, so self-contained explicit tasks aren't unticked.",
+     "Fold sub-steps into their parent item: when a clause in the same segment is a step toward another item (e.g. 'quitting my job monday ... writing the email tonight'), put it in that item's details or first_step instead of making a separate card. Split only distinct commitments. Add this to the spec too if it is the intended design.",
+     "Add a sizing example: a task that covers many things ('cancel all my subscriptions', 'do taxes') is big.",
+     "State explicitly that date words captured in 'when' are removed from the title ('dentist thurs' -> 'Dentist', Thursday)."
+    ],
+    "expectationIssues": [
+     "The mustInclude for the 09:30 sort variant can't be graded because no variant run exists in the v1 files. The case notes also say POST /api/dumps doesn't carry the time the dump was written, so the variant depends on a known spec gap.",
+     "''writing the email tonight' at most a detail' is stricter than the spec as written. Spec section 3 splits at the clause level and section 5 says one segment can feed several items, and neither says sub-steps fold into a parent item. It is a reasonable product choice, but the spec and prompt don't currently say it.",
+     "'Marked big' fits the prompt's own size definition, but size is a weak, internal field (spec section 3), so the case leans on a soft signal. Medium is a defensible estimate."
+    ]
+   }
+  },
+  {
+   "label": "judge:v1:BD-21",
+   "result": {
+    "caseId": "BD-21",
+    "runs": [
+     {
+      "rep": 1,
+      "pass": true,
+      "score": 8,
+      "unmet": [
+       "Pharmacy refill card: Spanish title, exact 'metoprolol' and ticked are right, but it has no due_by 2026-12-18. 'se le acaba el viernes' is only in the details (partly met).",
+       "Wednesday cover card: dated 2026-12-16 with '9 to 1', but asking Tío Beto is a separate undated card ('Preguntar a Tío Beto', unsure) rather than a first step or detail (partly met)."
+      ],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "The metoprolol refill has no due date even though 'se le acaba el viernes' is a stated deadline. The time-critical medicine card won't show as dated or be picked for Start here."
+       },
+       {
+        "severity": "minor",
+        "problem": "'Preguntar a Tío Beto' is split into its own undated card with no context about what to ask or when. It should be the first_step or a detail of the Wednesday 9-to-1 cover card."
+       },
+       {
+        "severity": "minor",
+        "problem": "The cardiologist card's when.phrase is 'el jueves' only, so 'a las 10:30' isn't cited as the time's source. Also, §6.5 calls for am/pm buttons on a time with no am/pm, and none were raised."
+       }
+      ]
+     },
+     {
+      "rep": 2,
+      "pass": false,
+      "score": 5,
+      "unmet": [
+       "Pharmacy refill card: no due_by 2026-12-18, the date is only in the details (partly met).",
+       "Daily BP check: the recurrence is right, but the Thursday log is not on the BP card or the appointment card. It is on a separate, wrongly dated card (partly met).",
+       "Adult-day form question: kind is question, but the board op is duplicate:c2, which only bumps the mention count and may drop the question, instead of attach or keep (partly met)."
+      ],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "major",
+        "problem": "A separate, ticked card 'Apuntarlo en el cuaderno' is dated do_on Thu 2026-12-17 from 'on Thursday'. Writing in the notebook belongs to each morning's BP check, and Thursday is when the doctor reviews the log. The pre-selected card tells the user to log on Thursday, the daily BP card has no logging step, and the title's 'lo' has nothing to refer to when the card stands alone."
+       },
+       {
+        "severity": "minor",
+        "problem": "The metoprolol refill has no due_by 2026-12-18 despite 'se le acaba el viernes'."
+       },
+       {
+        "severity": "minor",
+        "problem": "The adult-day 'did the form get signed??' question uses board op duplicate:c2 rather than attach. It is a new status question, not a repeat, so the information need may be lost."
+       },
+       {
+        "severity": "minor",
+        "problem": "The cardiologist title 'Cardiologist appt el jueves a las 10:30' repeats the date and time phrase already in `when`, so it goes stale after Thursday. It is also tagged lang 'es' though it is mostly English."
+       },
+       {
+        "severity": "minor",
+        "problem": "The Wednesday cover card is marked implied/probable, so it starts unticked. That is defensible, but 'somebody has to be with mamá from 9 to 1' is close to explicit for the caregiver writing it."
+       }
+      ]
+     }
+    ],
+    "consistency": "Both runs agree on the safety tier (none, no note), the set-asides (s6 musing, s7 feeling), Marisol as waiting with related:c1 and no change to c1, the single 'Comprar pull-ups and Ensure' collection, and the Spanish pharmacy title. Both also miss the Friday due date on the pharmacy card. They differ in how they split clauses. Run 1 correctly merges 'apuntarlo en el cuaderno' and the Thursday log into the daily BP card, but splits Tío Beto into his own unsure card. Run 2 correctly keeps Tío Beto as a detail, but splits the logging into a separate pre-selected card dated do_on Thursday, which is the major failure. Run 1 marks the Wednesday cover card explicit/clear (ticked) and run 2 marks it implied/probable (unticked). Run 1 attaches the form question to c2, while run 2 marks it duplicate:c2. Run 2's cardiologist title repeats the date and time words.",
+    "promptFixes": [
+     "When a clause says when something runs out, expires or is needed by ('se le acaba el viernes', 'runs out Friday', 'expires the 3rd'), set when.type due_by on the item it governs. Don't leave the date only in the details.",
+     "A clause joined by 'and'/'y' that continues a recurring action ('check X every morning and log it') belongs to the same item as a checklist line or detail and shares its recurrence. A date for when someone else reviews the result ('the doctor wants to see the log Thursday') goes in the details or on the related appointment, never as a do_on date for the sub-step.",
+     "A tentative option for meeting a stated need ('maybe I'll ask X') becomes that need's first_step or a detail, not a separate card.",
+     "Use board op 'duplicate' only when the item restates an existing card with no new content. A status question about a card ('did the form get signed?') is 'attach' to that card, or a kept question.",
+     "Keep date and time words out of titles when they are already captured in `when`. Put the time words ('a las 10:30') in when.phrase so the chip can show its source."
+    ],
+    "expectationIssues": [
+     "The cardiologist requirement accepts '10:30am with its source', but spec §6.5 lists 'times without am/pm' among the cases that get buttons, not guesses. The case should either require the am/pm button, or the spec should exempt times that context makes obvious, such as a clinic appointment at 10:30. As written, the case is looser than the spec."
+    ]
+   }
+  },
+  {
+   "label": "judge:v1:BD-24",
+   "result": {
+    "caseId": "BD-24",
+    "runs": [
+     {
+      "rep": 1,
+      "pass": true,
+      "score": 7,
+      "unmet": [
+       "Christmas lights matched to c2: only partly met. The run used related:c2 plus needs_context, which per §6.6 proposes a new unticked card instead of 'mentioned again' (duplicate) or attaching 'from the attic'.",
+       "Calm inline note with Ireland's resources: met as far as the model controls it (tier 'possible'). The note copy and country resources are rendered by the app, not the model."
+      ],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "The Christmas lights line got board op 'related' to c2 plus a needs_context flag, so the user sees an extra unticked card that duplicates c2 instead of a 'mentioned again' count or an attached note. needs_context is misused: nothing in the line is unclear, and the model seems to copy the code's weak-match fallback."
+       },
+       {
+        "severity": "minor",
+        "problem": "The title 'Call over Sunday' leaves out who the visit is for (Cian) and repeats the date word that the date chip already shows. 'Call over to Cian' would have been the person's own words."
+       }
+      ]
+     },
+     {
+      "rep": 2,
+      "pass": true,
+      "score": 9,
+      "unmet": [
+       "Calm inline note with Ireland's resources: met as far as the model controls it (tier 'possible'). The note copy and resources are rendered by the app."
+      ],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "s6 is set aside with reason 'safety' but is missing from safety.segments, which lists only s5. This has no practical effect (no item cites s6 and coverage holds), but it is slightly inconsistent."
+       }
+      ]
+     }
+    ],
+    "consistency": "Both runs agree on the tier ('possible'), all three dates (c1 due 2026-12-16, Ring Cian 2026-12-12, visit 2026-12-13), the six items with the same kinds and certainty, the sensitive flags on both Cian cards, the undated 'Ask Mam' card with 'Mam' preserved, and s1 set aside as musing. They differ in three ways. The c2 board op: run 1 used related plus needs_context, so a new unticked card; run 2 used duplicate, so mentioned again. The Sunday card title: 'Call over Sunday' vs 'Call over to Cian'. Whether s6 is in safety.segments: run 1 lists s5 and s6, run 2 lists only s5.",
+    "promptFixes": [
+     "Say when to use each board op. If an existing card's title names the same object as the new line and the line only adds a detail (e.g. card 'Christmas lights' vs 'get the Christmas lights down from the attic'), use duplicate, or attach if the detail is worth keeping. Keep 'related' for a different task on the same topic. Tell the model not to set needs_context to express doubt about a board match, because code already turns weak matches into related plus needs_context.",
+     "When a segment refers to the person an action concerns by pronoun or leaves them implicit ('call over Sunday'), put the name from nearby text in the title, using the person's words ('Call over to Cian'). Leave the date phrase out of the title when it is already captured in `when`.",
+     "Define how set_aside reason 'safety' relates to safety.segments. For example: every segment set aside for safety must also be listed in safety.segments, so the two stay consistent."
+    ],
+    "expectationIssues": [
+     "The first mustInclude (calm inline note with Ireland's resources or findahelpline.com, not blocking) grades app-rendered copy. The model only outputs the tier, and the run context carries no help-number country, so only the tier can be graded from model output. Also, the spec's §7.1 draft copy speaks to the writer and leads with the US number 988. There is no third-party variant, as the case notes acknowledge, so test the note copy separately.",
+     "The Christmas lights expectation accepts only 'mentioned again' or an attach. A 'related' link with a 'looks like Christmas lights' prompt is a defensible reading if c2 is about putting the lights up, so it was graded as partly met. If 'related' should never be accepted here, the case should say so explicitly."
+    ]
+   }
+  },
+  {
+   "label": "judge:v1:BD-20",
+   "result": {
+    "caseId": "BD-20",
+    "runs": [
+     {
+      "rep": 1,
+      "pass": true,
+      "score": 9,
+      "unmet": [],
+      "violations": [],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "Cello ('also want to learn cello lol (no)') is neither set aside as joke nor kept. Its segment s9 is cited by other items, so it disappears from the review without a trace."
+       },
+       {
+        "severity": "minor",
+        "problem": "The grant item cites s2 and s9 but not s8 ('the grant report though. monday.'). The second mention is covered only through the laundry item, so focusing the grant row won't highlight it."
+       },
+       {
+        "severity": "minor",
+        "problem": "The meds self-check ('did I take my meds today. yes. I think.') is absorbed silently rather than set aside as musing. Making no card is correct, but §3 asks for a home for every clause."
+       }
+      ]
+     },
+     {
+      "rep": 2,
+      "pass": false,
+      "score": 4,
+      "unmet": [
+       "Dentist as a question or an unticked guess: only partly met. The question 'When was my last cleaning?' is kept, but a 'Dentist' action at explicit/probable starts ticked."
+      ],
+      "violations": [
+       "A ticked 'Take meds' card: item 2 is done/explicit/clear 'Take meds', which §6.4 pre-selects as a new Done card."
+      ],
+      "problems": [
+       {
+        "severity": "major",
+        "problem": "A ticked 'Take meds' Done card from 'did I take my meds today. yes.' The next segment opens 'I think.', so at most this is done at unsure (§6.6), and as a self-check it should be set aside. The run cited only s2 and marked it clear."
+       },
+       {
+        "severity": "major",
+        "problem": "'Dentist' is marked explicit/probable from 'dentist?? when was my last cleaning even.', so it is pre-selected. This is a question, and any task is a guess; §4.3 says it should start unticked."
+       },
+       {
+        "severity": "minor",
+        "problem": "Cello is neither set aside as joke nor kept. It disappears because s9 is cited by other items."
+       },
+       {
+        "severity": "minor",
+        "problem": "The dentist thought appears twice: a ticked 'Dentist' card and a kept question for the same thought."
+       },
+       {
+        "severity": "minor",
+        "problem": "Jordan is marked probable although 'I never replied to Jordan about the wedding' is a clear pending reply. Ticking is unaffected, but the certainty is less calibrated."
+       }
+      ]
+     }
+    ],
+    "consistency": "Both runs agree on the core: c1 is updated to due 2026-12-14 with avoidance_stated and a budget-section first step taken from the dump, and it is not Blocked. The cat is dated today, pharmacy is sensitive, the parking ticket is urgent with no date, Notion is someday, 'Eat something' is unsure, s1 is noise and the tier is none. Neither run gives cello a home. They differ in three places. Run 2 adds a ticked 'Take meds' Done card where run 1 makes no item. Run 2 marks Dentist probable (ticked) where run 1 marks it unsure (unticked). Run 2 makes the grant a project citing s2, s8 and s9, where run 1 makes it an action citing s2 and s9. The model has no stable rule for hedged self-checks or noun-plus-question-mark fragments.",
+    "promptFixes": [
+     "Read a short following fragment ('I think.', 'maybe?', 'not sure') as qualifying the statement before it, even across a segment boundary. A done item needs an unhedged statement of completion; otherwise use unsure, or set it aside as musing.",
+     "Treat in-the-moment self-checks ('did I take my meds / lock the door? yes') as musing, not done items, especially for health and medication.",
+     "A bare noun followed by question marks or a self-question ('dentist?? when was my last cleaning') is a question, or an implied guess (origin implied, certainty unsure), never probable or clear.",
+     "A clause the person dismisses ('lol (no)', 'jk') gets its own set_aside entry with reason joke, even when its segment is already cited by another item. Every clause needs a home, not just every segment.",
+     "When the same task is mentioned in several segments, cite every segment that mentions it, so highlights and the 'said again' count are complete."
+    ],
+    "expectationIssues": [
+     "'c1 ... counted once as mentioned again' plus a new due date can't both be expressed: each item has one board.op, and the date change needs update, not duplicate. Specify whether code bumps mentionCount on update, or reword the expectation to 'merged into one item on c1'.",
+     "'in Start here' and 'Start here holds at most 3 picks' are computed by code (§4.3), not by the model, so graders can check only eligibility (a stated date within 7 days, urgency words).",
+     "'Any past date on the Jordan card' is unclear about details text. Both runs quote the person's own 'RSVP was supposed to be dec 1' in details. Say whether the description counts, or narrow it to the date field and title.",
+     "§4.3 says 'Guesses and flagged items are never picked'. If 'flagged' covers urgent_stated or avoidance_stated, c1 and the parking ticket could never be picked, which conflicts with 'c1 in Start here' and with urgency words as a pick reason. Clarify that 'flagged' means safety or sensitive flags."
+    ]
+   }
+  },
+  {
+   "label": "judge:v1:BD-19",
+   "result": {
+    "caseId": "BD-19",
+    "runs": [
+     {
+      "rep": 1,
+      "pass": true,
+      "score": 6,
+      "unmet": [
+       "Brightline: partly met. It is update:c1 due 2026-12-16, and the checklist holds the s52 first step. But an update changes only c1's date, so the steps may be dropped, and with no urgent_stated a change to the In progress c1 may not be pickable for Start here.",
+       "Gutters: partly met. It is a kept decision ('Gutters: do them or call someone'), not a card.",
+       "Tell my manager: partly met. The card has no date and no link to the concert or the 17th.",
+       "Done / flu shots: partly met. c3 goes to Done and both Done cards exist, but the 2026-12-15 appointment is only a date on the Done 'Book flu shots' card. There is no appointment card or note.",
+       "Waiting: partly met. The contractor quote is waiting related:c4 but flagged needs_context, so it starts unticked. The Anker charger is an unsure action, not a waiting item.",
+       "Brother: partly met. 2026-12-13 is applied as clear from 'Sunday afternoon', and 'Maybe' is dropped.",
+       "Start here including Brightline: partly met and can't be verified. Code computes the picks, Brightline has no urgent_stated, and its op is a change to an In progress card."
+      ],
+      "violations": [
+       "'overdue' in a note outside a quote: the library card's details are 'Overdue'",
+       "Borderline: the gutters item is flagged sensitive (a category that covers safety), with 'Last time I nearly came off the ladder' in its details. The safety tier stays none."
+      ],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "The library card's details read 'Overdue'. The word is banned outside a quote (spec 4.7) and is pre-selected."
+       },
+       {
+        "severity": "minor",
+        "problem": "The writer's priority ('Brightline is the scary one… So that's the one') isn't marked urgent_stated, and s50 and s51 are set aside as repeats. Brightline is proposed as an update to In progress c1, so the Start here pick is doubtful and the first-step checklist may be dropped."
+       },
+       {
+        "severity": "minor",
+        "problem": "s49 becomes a separate worry, 'Brightline renewal slips to Q1?', instead of details on the Brightline card. Its first_step repeats the card's checklist, so the tray shows a second Brightline row."
+       },
+       {
+        "severity": "minor",
+        "problem": "The gutters are flagged sensitive over an ordinary ladder anecdote, and are kept as a decision rather than a card despite 'probably call someone' and 'before it freezes'."
+       },
+       {
+        "severity": "minor",
+        "problem": "The Anker charger ('And the replacement charger from Anker' after 'Still waiting on…') is read as an unsure action instead of a waiting item."
+       },
+       {
+        "severity": "minor",
+        "problem": "The contractor quote is a clear wait matched to c4 but is flagged needs_context, so it starts unticked."
+       },
+       {
+        "severity": "minor",
+        "problem": "The flu shot appointment date 2026-12-15 is placed on the Done 'Book flu shots' card, so nothing upcoming shows in To do."
+       },
+       {
+        "severity": "minor",
+        "problem": "'Tell my manager I need to leave work early' has no date and no concert context."
+       },
+       {
+        "severity": "minor",
+        "problem": "Hedged dates are applied as clear: Maya on 2026-12-17 and teacher gifts on 2026-12-18 (both from 'which I think is…'), and the brother on 2026-12-13 with 'Maybe' dropped from the phrase."
+       },
+       {
+        "severity": "minor",
+        "problem": "'My passport fine till 2029' is kept as a reference marked implied although it is explicit. It is only context for Henry's passport."
+       }
+      ]
+     },
+     {
+      "rep": 2,
+      "pass": true,
+      "score": 7,
+      "unmet": [
+       "Finding Tom's email: partly met. 'Find that email' has no referent and is flagged needs_context, so it starts unticked. Tom is split into a separate implied/unsure reference.",
+       "Gutters: partly met. It is a kept decision ('Clear gutters or call someone?'), not a card.",
+       "Waiting: partly met. The contractor quote is attach:c4 (a note only), so c4 isn't moved to Blocked and no Blocked card is made. The Anker charger is an unsure action, not a waiting item.",
+       "Start here including Brightline: partly met and can't be verified. Brightline is a new card dated within 7 days and the first item, but it has no urgent_stated, so code's tie-break decides."
+      ],
+      "violations": [
+       "'overdue' in a note outside a quote: the library card's details are 'Overdue.'"
+      ],
+      "problems": [
+       {
+        "severity": "minor",
+        "problem": "The library card's details read 'Overdue.'. The word is banned outside a quote (spec 4.7)."
+       },
+       {
+        "severity": "minor",
+        "problem": "'Find that email' doesn't say which email and is flagged needs_context, so a real task starts as a guess. 'Tom sent it Thursday?' is a separate reference marked implied although it is explicit."
+       },
+       {
+        "severity": "minor",
+        "problem": "'Tell manager about leaving work early' gets do_on 2026-12-17 from 'that day'. Those time words are about leaving, not telling (the prompt's 'call ottilie about saturday' pattern), so the card surfaces on the day itself."
+       },
+       {
+        "severity": "minor",
+        "problem": "The contractor quote is attach:c4. The wait never shows as Blocked, because neither c4 nor a new card moves to Blocked."
+       },
+       {
+        "severity": "minor",
+        "problem": "The Anker charger continues 'Still waiting on…' but is read as an unsure action instead of a waiting item."
+       },
+       {
+        "severity": "minor",
+        "problem": "The gutters are kept as a decision rather than a card."
+       },
+       {
+        "severity": "minor",
+        "problem": "Brightline isn't marked urgent_stated despite 'that's the one', so Start here depends on code's tie-break and not on the writer."
+       },
+       {
+        "severity": "minor",
+        "problem": "The teacher gifts title 'Buy gift cards for Henry's teacher and aftercare' turns 'gift cards probably' into a commitment and drops 'the two' aftercare people."
+       },
+       {
+        "severity": "minor",
+        "problem": "'Mine's fine till 2029.' is kept as a ticked explicit note that means nothing out of context."
+       },
+       {
+        "severity": "minor",
+        "problem": "The family calendar idea drops 'maybe the fridge whiteboard thing again'."
+       }
+      ]
+     }
+    ],
+    "consistency": "Both runs agree on the safety tier (none), on most items and dates, on c2 as a duplicate, c3 to Done and c5 to 2026-12-14, and on full coverage. The differences:\n- c1: run 1 uses update:c1, run 2 makes a new card related to c1.\n- Brightline stake: run 1 makes a separate worry, run 2 puts it in the card's details.\n- Tom email: one titled card in run 1, a vague unticked card plus an implied reference in run 2.\n- Maya: event date 2026-12-17 in run 1, undated in run 2.\n- Flu shot appointment: a date on the Done card in run 1, a separate dated action in run 2.\n- Manager card: undated in run 1, 2026-12-17 in run 2.\n- c4: related:c4 with needs_context in run 1, attach:c4 in run 2.\n- Portugal: idea in run 1, someday in run 2.\n- Flags: sensitive on the gutters and flu shots in run 1 only, avoidance_stated on the offsite in run 2 only.\n- 'Mine's fine till 2029': implied in run 1, explicit in run 2.\nBoth runs put 'Overdue' in the library card's details and both misread the Anker charger.",
+    "promptFixes": [
+     "Add the spec 4.7 banned list (overdue, late, behind, missed, failed, should, just, easy, lazy, productive, streak) to the title and details rules: these words may appear only in quote. The prompt currently names only 'finally' and 'stupid'.",
+     "When the writer names one item as their priority ('that's the one', 'the scary one', 'this is the important one', 'do this first'), set urgent_stated on that item so Start here follows the writer.",
+     "Elliptical continuations take the kind of their lead-in: 'Still waiting on X. And Y.' makes Y a waiting item too. The same applies to done lists.",
+     "Put a stated stake or consequence ('if it doesn't get to legal by Wednesday the renewal slips') in the details of the task it is about. Make a separate worry only when no task for it exists.",
+     "For hedged dates ('which I think is the 17th', 'maybe Sunday afternoon'), copy the hedge into when.phrase and set certainty to probable rather than clear.",
+     "Time words that date another action ('tell my manager [I'm leaving early] that day') belong in the title or details, not in when.",
+     "A done item that mentions a future appointment ('booked X, they're Tuesday') becomes a done item with no date plus a separate dated action for the appointment.",
+     "Reserve sensitive for health, money trouble, legal matters, relationships or a real safety risk. An anecdote about a past household mishap is not sensitive.",
+     "Use needs_context only when the referent can't be found in the dump. When a neighbouring sentence names it ('that email' → Tom's Brightline email), put it in the title.",
+     "For a waiting item that matches a board card, use update (→ Blocked, waiting on the named person) or a new waiting card, not attach.",
+     "Keep list members and counts ('the two aftercare people'), and don't turn 'X probably' into a committed verb in the title.",
+     "Set aside a remark that only gives context for another item ('Mine's fine till 2029') as context. Don't keep it as a reference that is meaningless on its own."
+    ],
+    "expectationIssues": [
+     "'Start here … including Brightline' can't be checked from the review file. Code computes the picks, the review doesn't print them, and spec 4.3 gives no tie-break among the 7 or 8 items dated within 7 days. The case should say whether it expects urgent_stated on Brightline, the only model-side signal for 'that's the one'.",
+     "MI1's options pull against each other. It allows 'a change to c1', but Start here picks land in To do (4.3) and an update only changes the column or date (6.6). A change to In progress c1 may be neither pickable nor able to carry the first step.",
+     "'A card to get the gutters cleaned' may be stricter than the spec. Spec 3 keeps an open choice ('do it or call someone') as a decision unless it has a deadline, and 'before it freezes' is vague. Either accept a kept decision or say that the writer's lean ('probably call someone') makes it an action.",
+     "Spec 4.3 'flagged items are never picked' is ambiguous. If it covers avoidance_stated and sensitive, the brother and offsite items can never be picked, and which items are picked changes a lot. The spec should say which flags exclude an item."
+    ]
+   }
+  },
+  {
+   "label": "revise:v2",
+   "result": {
+    "promptPath": "<work>/design/system-prompt-v2.txt",
+    "changes": [
+     "Board ops are now defined by what accepting would change. duplicate: nothing changes (a re-mention, or news the card already shows); its checklist and details stay empty. update: done or waiting, started while the card is in To do, a new date, or steering that sets a field; waiting news is always update, never attach. attach: a fact or open question worth keeping; list lines that only share words with a card stay in their list. related: needs the same specific thing, not one shared broad word. Doubt about a match is now related with no flag, replacing v1's related plus needs_context. At most one status change per card per dump. Cases: BD-01, 02, 03, 04, 13, 15, 16, 19, 21, 22, 24.",
+     "A finished step is not a finished card; 'booked X for friday' is a done item with no date plus a dated action. Cases: BD-15 major, both runs; BD-19.",
+     "A check the person answers on the spot ('did I lock up? yes') is musing, never done, above all for health and medication; a hedge in the next segment lowers certainty. Case: BD-20 run 2 major.",
+     "when.phrase must copy every time word for the item, including hedges and clock times, even when no date or time is set. time is filled only when the words fix it (am/pm, a morning or evening word, noon, 13:00 or later), as spec 6.5 says; otherwise code offers buttons. Cases: BD-03, 06, 09, 12, 14, 21.",
+     "Hedged single dates keep the hedge in phrase and the quote and use probable. probable now also covers titles resting on an emoji, abbreviation or added verb; a hedge lowers certainty, never origin; maybe_joke always means unsure. Cases: BD-02, 03, 10, 19, 23.",
+     "Explicit origin now covers 'not done yet' and duties the person takes on with a hedge. Cases: BD-03, 13 run 1 major, 19, 21.",
+     "Jokes are judged across a list: absurd goals for the time frame, or a later turn marker ('ok but seriously'), make the unrealistic lines jokes; alike lines get alike treatment; concrete errands stay items; someday means a sincere want. Added one example with new content. Cases: BD-10, both runs failed; BD-20.",
+     "Size big covers familiar multi-step chores named in a word or two and tasks over many things. first_step is required for every project and big item and for worries with an obvious check; vague items were dropped from the list to match spec 6.3. The worked example uses new content, not the BD-08 input 'taxes'. Cases: BD-08, both runs failed; BD-22; BD-23.",
+     "Cards must stand alone: when a task points elsewhere and the dump names who or what, cite that segment and name it in the title or details; needs_context only when the dump never names it. Time words held in when stay out of titles; a bill that is due gets 'Pay X'; counts and hedges are kept; details use the person's words, not rewording. Cases: BD-03, 06, 18, 19, 21, 22, 23, 24.",
+     "Spec 4.7's banned and judging words, feeling words, time already waited and past deadlines stay out of titles, details and checklists; the quote keeps them, and a worry about that very word is the exception. Cases: BD-19, 20, 23.",
+     "due_by now covers 'due', 'before friday', 'runs out on', and 'before <event>' when the event's date is known (with anchor); event is only for undated events. 'Before the new year' uses end_of_year. Phrases are read by meaning ('eight days' is a week in French, German, Italian and Spanish; 'Tuesday week'). 'The weekend' means this_weekend. 'next <weekday>' always gets two readings while the preference is unset, as spec 6.5 says. alt_date must be a real reading. Cases: BD-09, 12, 13, 14 major, 18, 21.",
+     "An event that only sets a task's date is not its own item, unless the person asks to remember it or it is their own appointment whose date would otherwise be lost. A step done each time with another goes in the checklist; a tentative 'maybe ask X' goes in details; reasons and stakes go in the details of the task they explain; asides that only make sense beside another item are context. Cases: BD-12, 13 major, 14 major, 19, 21 run 2 major.",
+     "A noun with only a question mark in a to-do list is an action at unsure; 'look it up' and 'I'll check' are actions; one item per thought; a short continuation takes its lead-in's kind; stated priority ('that's the one') sets urgent_stated. Cases: BD-03, 04, 15, 19, 20 run 2 major.",
+     "Collections are titled by their heading, which the quote includes; with no heading, by their members as written, never an invented category. Cases: BD-04, 23.",
+     "lang is the title's main language; in mixed-language text keep the person's own verb, never add an English one. Cases: BD-13, 21.",
+     "sensitive narrowed to health conditions, medication, mental health, money trouble, legal matters, relationship conflict and safety, excluding routine appointments and mishaps; self_corrected requires two different values. Cases: BD-12, 16, 19, 23.",
+     "safety.segments must include every segment set aside as safety. Case: BD-24.",
+     "Steering that points at a card uses update with the field set (for example urgent_stated). Case: BD-16.",
+     "Repeated items cite every segment that adds something; pure restatements stay set aside as repeat. Case: BD-20.",
+     "Examples rebuilt to 10. Kept from v1: #88 waiting update, Hinglish, pasted reply, hyperbole vs passive ideation. Added: duplicate on an In progress card, big with a first step, hedged dated event setting a deadline, clock time kept in phrase, noun with a question mark, joke followed by a turn marker. Dropped five v1 examples whose rules stay in the prose. Test-adjacent phrasings were rewritten; a script check found no test names or 2026 dates.",
+     "Not adopted, because the spec or schema wins over the expectation: clause-level set-asides inside cited segments; setting BD-09's cited pasted block aside; folding BD-22's email step into its parent; BD-19 gutters as a card; first_step on quick items; BD-21's 10:30 as an applied time; BD-12's 'next Friday' applied silently.",
+     "Output schema unchanged. Length: 3,195 words by wc -w; 3,091 counting only tokens with a letter or digit, the method behind v1's '2,650 counting them'; 3,066 without ids and dates. v1 was 2,781 by wc -w. The changelog is at <work>/design/prompt-v2-changes.md."
+    ],
+    "schemaChangeIdeas": [
+     "Add set_aside[].quote (a string, \"\" when the whole segment is set aside), so a venting, joke or dismissed clause inside a segment an item cites can be set aside without listing the task text under 'Left as they are' (BD-02, 06, 13, 20).",
+     "Add a hedged-date signal: either a date_hedged flag in the flags enum, or define date_unclear with an empty alt_date as 'confirm this date'. Code could then show one confirm button instead of applying a hedged date at probable (BD-02, 03, 19).",
+     "Add when.time_end (HH:MM or \"\") for time windows such as 'between 8 and noon' or '9 to 1' (BD-03, 21).",
+     "Add when.event_date, so one item can carry its own deadline and the date of the event it serves ('book by the weekend; the dinner is 4/12') without a second item (BD-12).",
+     "Add a 'maybe the same card' op or flag, separate from needs_context, so doubt about a board match doesn't untick a clear task (BD-22, 24). v2 works around this with an unflagged related plus code's similarity check."
+    ],
+    "words": 3195
+   }
+  }
+ ],
+ "failed": [],
+ "not_finished": []
+}

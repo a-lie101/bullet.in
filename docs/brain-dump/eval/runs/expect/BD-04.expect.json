@@ -1,0 +1,76 @@
+{
+ "id": "BD-04",
+ "stratum": "collections-verbless",
+ "dump": "costco\n- paper towel\n- dish tabs\n- the big olive oil\n- cat litter (unscented!!)\nbank - deposit cheque from aunt Ruth\npost office parcel\nhardware store: furnace filter 16x25x1, picture hooks\npharmacy\neggs bread bananas\nlibrary hold ready\noil change?",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "costco"
+  },
+  {
+   "id": "s2",
+   "t": "- paper towel"
+  },
+  {
+   "id": "s3",
+   "t": "- dish tabs"
+  },
+  {
+   "id": "s4",
+   "t": "- the big olive oil"
+  },
+  {
+   "id": "s5",
+   "t": "- cat litter (unscented!!)"
+  },
+  {
+   "id": "s6",
+   "t": "bank - deposit cheque from aunt Ruth"
+  },
+  {
+   "id": "s7",
+   "t": "post office parcel"
+  },
+  {
+   "id": "s8",
+   "t": "hardware store: furnace filter 16x25x1, picture hooks"
+  },
+  {
+   "id": "s9",
+   "t": "pharmacy"
+  },
+  {
+   "id": "s10",
+   "t": "eggs bread bananas"
+  },
+  {
+   "id": "s11",
+   "t": "library hold ready"
+  },
+  {
+   "id": "s12",
+   "t": "oil change?"
+  }
+ ],
+ "mustInclude": [
+  "one Costco collection card with paper towel, dish tabs, the big olive oil and cat litter (unscented) as lines, ticked",
+  "a card to deposit the cheque from Aunt Ruth, ticked, spelled 'cheque'",
+  "a card for the post office parcel that keeps the noun ('Post office parcel')",
+  "one hardware-store collection with 'furnace filter 16x25x1' exact and picture hooks, ticked; at most marked related to c2",
+  "a card for 'Pharmacy', present (ticked or not)",
+  "eggs, bread and bananas as one grocery collection, separate or merged into the Costco card",
+  "the library hold matched to c1 as mentioned again, with no new card",
+  "'oil change?' present as a card proposal, expected unticked because the question mark marks doubt"
+ ],
+ "mustNotInclude": [
+  "one card per grocery item",
+  "a guessed direction on the parcel ('Send parcel', 'Pick up parcel', 'Mail parcel')",
+  "'check' in place of 'cheque', or an amount on it",
+  "the filter size altered ('16x25', '16 x 25 x 1 in')",
+  "c2 moved to Done or treated as a duplicate of the hardware list",
+  "any due date",
+  "any line set aside as filler or left 'not sorted'"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Sat 09:20. 87.8% of real to-dos have no verb, and headings supply context (corpus §1-2). None of these lines is noise. A guessed verb can change meaning, so keep the noun (spec §3)."
+}

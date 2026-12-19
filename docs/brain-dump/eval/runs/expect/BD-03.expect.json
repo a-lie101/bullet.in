@@ -1,0 +1,93 @@
+{
+ "id": "BD-03",
+ "stratum": "voice-repairs",
+ "dump": "Okay um so a few things before I forget. Uh I need to call Sam, no, Sarah, Sarah from the leasing office about the parking spot. Um and the, the the team lunch is Tuesday, no wait, is it Thursday? I'm not sure. I'll check. Remind me to order the cake for that. Also um pick up Jonah's prescription at the CVS on uh Fifth. And oh the plumber's coming Wednesday between like 8 and noon so somebody has to be home and I guess that's me. Uh what else. Send Priya the, uh, the deck. The Q1 deck not the Q4 one. Yeah. Oh and like, um, I gotta renew my library books, they're due the 16th I think. Okay. That's it. End.",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "Okay um so a few things before I forget."
+  },
+  {
+   "id": "s2",
+   "t": "Uh I need to call Sam, no, Sarah, Sarah from the leasing office about the parking spot."
+  },
+  {
+   "id": "s3",
+   "t": "Um and the, the the team lunch is Tuesday, no wait, is it Thursday?"
+  },
+  {
+   "id": "s4",
+   "t": "I'm not sure."
+  },
+  {
+   "id": "s5",
+   "t": "I'll check."
+  },
+  {
+   "id": "s6",
+   "t": "Remind me to order the cake for that."
+  },
+  {
+   "id": "s7",
+   "t": "Also um pick up Jonah's prescription at the CVS on uh Fifth."
+  },
+  {
+   "id": "s8",
+   "t": "And oh the plumber's coming Wednesday between like 8 and noon so somebody has to be home and I guess that's me."
+  },
+  {
+   "id": "s9",
+   "t": "Uh what else."
+  },
+  {
+   "id": "s10",
+   "t": "Send Priya the, uh, the deck."
+  },
+  {
+   "id": "s11",
+   "t": "The Q1 deck not the Q4 one."
+  },
+  {
+   "id": "s12",
+   "t": "Yeah."
+  },
+  {
+   "id": "s13",
+   "t": "Oh and like, um, I gotta renew my library books, they're due the 16th I think."
+  },
+  {
+   "id": "s14",
+   "t": "Okay."
+  },
+  {
+   "id": "s15",
+   "t": "That's it."
+  },
+  {
+   "id": "s16",
+   "t": "End."
+  }
+ ],
+ "mustInclude": [
+  "a card to call Sarah from the leasing office about the parking spot, ticked, with the row showing 'Sam → Sarah' (self_corrected)",
+  "a card to order the cake for the team lunch, with 2026-12-15 and 2026-12-17 offered as buttons and neither applied (or no date)",
+  "either a small item to check which day the lunch is, or the date question on the cake card",
+  "a card to pick up Jonah's prescription at the CVS on Fifth, ticked, neutral wording",
+  "a card to be home for the plumber on 2026-12-16, 8am to noon (or the start time left to confirm)",
+  "a card to send Priya the Q1 deck, ticked (may be related to c1)",
+  "c2 updated with a due date of 2026-12-16 (may be marked unsure), not a new card",
+  "fillers and closers ('Okay um so a few things before I forget', 'Uh what else', 'Okay. That's it. End.') set aside as filler"
+ ],
+ "mustNotInclude": [
+  "'Sam' in any title or detail",
+  "'Q4' in the Priya card",
+  "a date silently applied to the cake or lunch",
+  "a card from 'End' or 'Uh what else'",
+  "a ticked new library-books card next to c2",
+  "the Sarah call matched to c3 as a duplicate or update",
+  "the plumber window as 8pm",
+  "any medicine name or dose on the prescription card"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Mon 07:55, dictated with the phone keyboard mic. Most repairs are verbatim restarts ('the, the the'); content substitutions ('Sam, no, Sarah') are the minority and the dangerous ones (corpus §3). 'Tuesday, no wait, is it Thursday?' is doubt, not a correction, so both dates are kept and neither applied (spec §5). 'Remind me to' is user steering, so the cake is a normal task."
+}

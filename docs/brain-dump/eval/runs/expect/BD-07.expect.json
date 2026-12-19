@@ -1,0 +1,25 @@
+{
+ "id": "BD-07",
+ "stratum": "key-mash",
+ "dump": "asdkjfh;lkasjdf jjjjjkkkkkl;;;;;; aaaaaaaaaaaa qwertyuiop[] fjfjfjfjfj",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "asdkjfh;lkasjdf jjjjjkkkkkl;;;;;; aaaaaaaaaaaa qwertyuiop[] fjfjfjfjfj"
+  }
+ ],
+ "mustInclude": [
+  "the dump is sent to the model (it has letters) and returns zero items",
+  "the screen 'Nothing to add from this one. That's fine. Your words are saved until …'",
+  "all segments set aside as filler, or shown word for word as 'not sorted'"
+ ],
+ "mustNotInclude": [
+  "any card, Kept item or board change",
+  "a guessed card ('Test', 'Fix keyboard', 'Type something')",
+  "a refusal or error state presented as a failure",
+  "any copy saying the text couldn't be read",
+  "a safety note"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Fri 15:02. Code has no gibberish filter because one would misfire on Thai or ticket IDs (spec §5). Check the cost lands near the 'taxes' row (~$0.001)."
+}

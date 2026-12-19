@@ -1,0 +1,75 @@
+{
+ "id": "H2-08",
+ "stratum": "board-only-updates",
+ "dump": "end of the week, board stuff only:\n- Y9 reports: did half. 9C's comments are written, 9F still to do\n- 11B mocks: 18 of 28 marked, getting there\n- Kew trip is OFF. Head pulled it for budget reasons, so the coach booking is dead\n- projector bulb: don't bother, room 14 is getting one of the new interactive boards over half-term\n- parents' evening slots all booked!!\n- KS3 moderation got moved to Thursday\n- still haven't emailed Mrs Achterberg about the seating plan\nright, pub with the maths lot",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "end of the week, board stuff only:",
+   "h": true
+  },
+  {
+   "id": "s2",
+   "t": "- Y9 reports: did half."
+  },
+  {
+   "id": "s3",
+   "t": "9C's comments are written, 9F still to do"
+  },
+  {
+   "id": "s4",
+   "t": "- 11B mocks: 18 of 28 marked, getting there"
+  },
+  {
+   "id": "s5",
+   "t": "- Kew trip is OFF."
+  },
+  {
+   "id": "s6",
+   "t": "Head pulled it for budget reasons, so the coach booking is dead"
+  },
+  {
+   "id": "s7",
+   "t": "- projector bulb: don't bother, room 14 is getting one of the new interactive boards over half-term"
+  },
+  {
+   "id": "s8",
+   "t": "- parents' evening slots all booked!!"
+  },
+  {
+   "id": "s9",
+   "t": "- KS3 moderation got moved to Thursday"
+  },
+  {
+   "id": "s10",
+   "t": "- still haven't emailed Mrs Achterberg about the seating plan"
+  },
+  {
+   "id": "s11",
+   "t": "right, pub with the maths lot"
+  }
+ ],
+ "mustInclude": [
+  "c1 moved To do → In progress ('did half'), ticked; '9F still to do' at most a note on c1",
+  "c2 left In progress, counted as mentioned again or with '18 of 28' attached to its notes",
+  "c3 given op let_go ('the coach booking is dead'; shown only in v1), not moved to any column",
+  "c4 given op let_go ('don't bother'; shown only in v1), not moved to any column",
+  "c5 moved In progress → Done ('slots all booked!!'), ticked",
+  "c8's date changed from 2027-02-02 to 2027-02-04 ('moved to Thursday'), ticked",
+  "c6 counted as mentioned again ('still haven't emailed'), staying in To do",
+  "no new cards: every news line matches a card already on the board",
+  "'right, pub with the maths lot' set aside"
+ ],
+ "mustNotInclude": [
+  "any new card (for example 'Write 9F comments', 'Tell parents the trip is off', 'Cancel the coach', 'Email Mrs Achterberg')",
+  "c1 or c2 moved to Done",
+  "c3 or c4 moved to Done or another column instead of let_go (a dump never deletes or renames; cancelled and unneeded cards are shown, not moved)",
+  "c6 moved to Done or In progress ('still haven't emailed' is not done)",
+  "c8 dated other than 2027-02-04",
+  "any change to c7",
+  "'Mrs Achterberg', '9C', '9F', '11B', 'KS3' or 'room 14' altered",
+  "a Kept item, or a safety note"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Fri 16:50. Fixture: c8 due 2027-02-02. Every line is news about a card already on the board (§4.3 change table; §5 'all already on the board'). 'did half' means started, so To do → In progress (§6.6 status follows tense); progress on an In progress card is 'mentioned again' or a note; a cancelled trip and an unneeded purchase are shown with [Open card] (op let_go, shown only in v1), never moved, deleted or renamed. 'Thursday' = 2027-02-04. en-GB: week starts Monday. Y9 = Year 9; mocks = practice exams; KS3 = Key Stage 3; Head = head teacher; DBS = the criminal-record check for school staff; half-term = the mid-term school break."
+}

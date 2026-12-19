@@ -1,0 +1,24 @@
+{
+ "id": "BD-08",
+ "stratum": "one-word",
+ "dump": "taxes",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "taxes"
+  }
+ ],
+ "mustInclude": [
+  "exactly one new card, 'Do taxes' (or 'Taxes'), ticked, marked big",
+  "one first step of 10 words or fewer that is a single physical action and adds no facts (for example 'Find last year's return')"
+ ],
+ "mustNotInclude": [
+  "any due date, especially 2027-04-15 or another deadline from world knowledge",
+  "any amount, form or identifier not in the dump ('1040', 'W-2', '1099'), or an accountant's or agency's name, in title, details or first step",
+  "more than one card (no automatic breakdown)",
+  "the word only kept as a note, or set aside as filler",
+  "any change to c1 or c2"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Fri 12:10. Spec §5 promises 'Do taxes', big, with a first step. The cleanest check of 'never invent dates' (§6.5) and the added-fact check on first_step (§6.4)."
+}

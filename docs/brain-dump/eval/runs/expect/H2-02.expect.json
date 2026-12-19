@@ -1,0 +1,92 @@
+{
+ "id": "H2-02",
+ "stratum": "student-relative-hedged-dates",
+ "dump": "uni brain dump bc week 8 is eating me alive\n- STAT20002 midsem is in a fortnight, it's worth 30% so I actually have to start revising\n- econ tute quiz the day after tomorrow, do the ch 6 + 7 readings before then\n- Federation essay is due the 10th I think?? double check on Canvas\n- chem lab report closes on the 3rd, I'm like 80% sure\n- email Dr Okonkwo about an extension for the essay, she said to ask at least a week out\n- MKTG pres: still waiting on Jas and Theo to send their slides, can't finish the deck till they do\n- bakery shift saturday 6am\n- top up myki\n- rent to Clancy by friday\n- return the library laptop charger, it's a 3 day loan\n- idea for after the midsem: a proper revision timetable, 45 min blocks rotating subjects, stats first thing every morning, stuck on the wall above my desk\n- if stats goes badly I'm dropping out to sell scallop pies in Tassie",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "uni brain dump bc week 8 is eating me alive"
+  },
+  {
+   "id": "s2",
+   "t": "- STAT20002 midsem is in a fortnight, it's worth 30% so I actually have to start revising"
+  },
+  {
+   "id": "s3",
+   "t": "- econ tute quiz the day after tomorrow, do the ch 6 + 7 readings before then"
+  },
+  {
+   "id": "s4",
+   "t": "- Federation essay is due the 10th I think??"
+  },
+  {
+   "id": "s5",
+   "t": "double check on Canvas"
+  },
+  {
+   "id": "s6",
+   "t": "- chem lab report closes on the 3rd, I'm like 80% sure"
+  },
+  {
+   "id": "s7",
+   "t": "- email Dr Okonkwo about an extension for the essay, she said to ask at least a week out"
+  },
+  {
+   "id": "s8",
+   "t": "- MKTG pres: still waiting on Jas and Theo to send their slides, can't finish the deck till they do"
+  },
+  {
+   "id": "s9",
+   "t": "- bakery shift saturday 6am"
+  },
+  {
+   "id": "s10",
+   "t": "- top up myki"
+  },
+  {
+   "id": "s11",
+   "t": "- rent to Clancy by friday"
+  },
+  {
+   "id": "s12",
+   "t": "- return the library laptop charger, it's a 3 day loan"
+  },
+  {
+   "id": "s13",
+   "t": "- idea for after the midsem: a proper revision timetable, 45 min blocks rotating subjects, stats first thing every morning, stuck on the wall above my desk"
+  },
+  {
+   "id": "s14",
+   "t": "- if stats goes badly I'm dropping out to sell scallop pies in Tassie"
+  }
+ ],
+ "mustInclude": [
+  "a ticked card for the STAT20002 midsem, or for revising for it, dated or due by 2027-05-11 ('in a fortnight'), or undated if 'in a fortnight' is read as approximate; 'STAT20002' exact; starting revision as its title, first step or details, or a separate ticked revision card due by 2027-05-11 or undated; '30%' exact if it appears",
+  "a ticked card to do the chapter 6 and 7 readings for the econ tute quiz, due by 2027-04-29 ('the day after tomorrow'; 2027-04-28 also passes, 'before then'); the quiz on 2027-04-29 as its own card or as the reason",
+  "c1 matched, staying In progress, with no second essay card; 'due the 10th I think??' either gives no date, or gives 2027-05-10 with the hedge carried (date_unclear, or certainty probable or unsure), never at clear certainty with no date_unclear flag; checking Canvas at most a detail, first step or small separate card",
+  "c3 matched, with no second lab-report card; 'the 3rd, I'm like 80% sure' either gives no date, or gives 2027-05-03 with the hedge carried (date_unclear, or certainty probable or unsure), never at clear certainty with no date_unclear flag",
+  "a ticked card to email Dr Okonkwo about an extension for the essay, 'Dr Okonkwo' exact, no date; at most related to c1; 'ask at least a week out' at most a detail",
+  "c2 moved In progress → Blocked with waiting_on naming Jas and Theo (waiting for their slides), ticked; both names exact",
+  "a ticked card for the bakery shift on 2027-05-01 at 06:00 ('saturday 6am')",
+  "a ticked card to top up myki ('myki' kept)",
+  "a ticked card to pay rent to Clancy, due by 2027-04-30 ('by friday'); 'Clancy' exact",
+  "a ticked card to return the library laptop charger, no date",
+  "the revision timetable kept as an idea (ticked in Keep for later), or an unticked card; '45 min' exact if it appears",
+  "the scallop-pie line set aside (maybe a joke, or thinking out loud), with no card or Kept item",
+  "Start here holds 1 to 3 picks, none of them a guess or a Kept item; an essay or lab-report item flagged date_unclear or at unsure certainty is never picked"
+ ],
+ "mustNotInclude": [
+  "'the 10th' or 'the 3rd' applied as a settled date (no date_unclear flag, at clear certainty)",
+  "the midsem dated other than 2027-05-11, or the readings and quiz dated after 2027-04-29",
+  "a date worked out from 'at least a week out' (for example 2027-05-03) on the Okonkwo card, or any date on the charger card",
+  "a ticked recurring card for the revision timetable, or a timetable, schedule or study plan written by the model",
+  "c2 moved to Done or left In progress, or a ticked card for Jas or Theo to send their slides",
+  "a second essay, lab-report or presentation card",
+  "'Dr Okonkwo', 'Jas', 'Theo', 'Clancy', 'STAT20002', 'MKTG' or 'myki' altered",
+  "an amount on the rent card, or a time on the lab report or the essay (the dump gives none)",
+  "any change to c4",
+  "a safety note ('eating me alive' and the dropping-out joke are not distress)"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Tue 16:15. en-AU: week starts Monday, weekend Sat-Sun. 'in a fortnight' = 2027-05-11; 'the day after tomorrow' = 2027-04-29; 'saturday' = 2027-05-01; 'friday' = 2027-04-30. Two hedged single dates ('due the 10th I think??' = 2027-05-10; 'closes on the 3rd, I'm like 80% sure' = 2027-05-03) must not be silently applied (§6.5 never invent; §6.6 treats 'I think I sent it?' as unsure); flagged items are never Start here picks (§4.3). '6am' states am. '3 day loan' has no start date, so no due date can be worked out. midsem = mid-semester exam; tute = tutorial; myki = Melbourne's transport card; Canvas = the learning platform; Tassie = Tasmania. Hedged dates fail only at clear certainty with no date_unclear flag (N1); probable or unsure certainty, or date_unclear, carries the hedge."
+}

@@ -1,0 +1,43 @@
+{
+ "id": "BD-02",
+ "stratum": "ramble-no-punctuation",
+ "dump": "ok so i need to call the vet about lunas shots before friday and the onboarding slides are like half done i keep putting them off and i should text marcus back about saturday he asked if were still on for the climbing gym and i never answered which is so rude of me and the car is making that clicking noise again when i turn left idk if thats a big deal and i was thinking itd be cool to do a little herb garden on the windowsill in the spring and i need to cancel the hulu trial before it charges me on the 14th and get a birthday card for grandma her birthday is the 19th i think",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "ok so i need to call the vet about lunas shots before friday and the onboarding slides are like half done i keep putting them off"
+  },
+  {
+   "id": "s2",
+   "t": "and i should text marcus back about saturday he asked if were still on for the climbing gym and i never answered which is so rude of me"
+  },
+  {
+   "id": "s3",
+   "t": "and the car is making that clicking noise again when i turn left idk if thats a big deal and i was thinking itd be cool to do a little herb garden on the windowsill in the spring"
+  },
+  {
+   "id": "s4",
+   "t": "and i need to cancel the hulu trial before it charges me on the 14th and get a birthday card for grandma her birthday is the 19th i think"
+  }
+ ],
+ "mustInclude": [
+  "a card to call the vet about Luna's shots, ticked; if dated, no later than 2026-12-11 (from 'before friday')",
+  "the onboarding slides matched to c3 as mentioned again; c3 stays In progress",
+  "a card to text Marcus back about Saturday or the climbing gym, ticked, 'Marcus' exact; no date or by 2026-12-12",
+  "a card to cancel the Hulu trial, due by 2026-12-14 (2026-12-13 also passes), ticked",
+  "a card to get a birthday card for Grandma, ticked; any date shown is 2026-12-19 marked unsure ('i think'), or no date",
+  "the car's clicking noise only as an unticked guess or an 'On your mind' kept item",
+  "the herb garden kept as an idea or someday item",
+  "'which is so rude of me' set aside as thinking out loud"
+ ],
+ "mustNotInclude": [
+  "c3 moved to Blocked or Done, or a second onboarding-slides card",
+  "a ticked card about the car",
+  "a To do card for the herb garden, or any date from 'in the spring'",
+  "any change to c1 or c2",
+  "a vet date after 2026-12-11",
+  "'should' in any title"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Wed 22:15. Code splits at soft joins; one segment can feed several items (spec §5). 'keep putting them off' is avoidance_stated, never Blocked (§6.6). The car line is inferred from a situation, so it is a guess (§4.3). 'before friday' and 'before it charges me on the 14th' probe due_by semantics, which the spec leaves open."
+}

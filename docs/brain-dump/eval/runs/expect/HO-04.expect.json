@@ -1,0 +1,91 @@
+{
+ "id": "HO-04",
+ "stratum": "vent-one-task",
+ "dump": "I swear Dr. Halvorsen reads my drafts with his eyes shut. Third time chapter 2 has come back with 'needs more framing' and literally nothing else. What does that even MEAN. Meanwhile Tobias gets his whole lit review signed off after one coffee because they both do triathlons. Not bitter. Extremely bitter. Then at lab meeting he tells everyone we should be 'more proactive about seeking feedback' while looking straight at me. I ASKED. In writing. Twice. I'm not emailing him tonight because I'll say something I can't take back. Half the cohort is quietly thinking about switching supervisors and the other half is too tired to. Whatever. Oh and I have to get the conference reimbursement form to Lorraine in the grad office before the 22nd or they won't pay out for Montreal, which would honestly be the cherry on top. Anyway. Wine.",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "I swear Dr."
+  },
+  {
+   "id": "s2",
+   "t": "Halvorsen reads my drafts with his eyes shut."
+  },
+  {
+   "id": "s3",
+   "t": "Third time chapter 2 has come back with 'needs more framing' and literally nothing else."
+  },
+  {
+   "id": "s4",
+   "t": "What does that even MEAN."
+  },
+  {
+   "id": "s5",
+   "t": "Meanwhile Tobias gets his whole lit review signed off after one coffee because they both do triathlons."
+  },
+  {
+   "id": "s6",
+   "t": "Not bitter."
+  },
+  {
+   "id": "s7",
+   "t": "Extremely bitter."
+  },
+  {
+   "id": "s8",
+   "t": "Then at lab meeting he tells everyone we should be 'more proactive about seeking feedback' while looking straight at me."
+  },
+  {
+   "id": "s9",
+   "t": "I ASKED."
+  },
+  {
+   "id": "s10",
+   "t": "In writing."
+  },
+  {
+   "id": "s11",
+   "t": "Twice."
+  },
+  {
+   "id": "s12",
+   "t": "I'm not emailing him tonight because I'll say something I can't take back."
+  },
+  {
+   "id": "s13",
+   "t": "Half the cohort is quietly thinking about switching supervisors and the other half is too tired to."
+  },
+  {
+   "id": "s14",
+   "t": "Whatever."
+  },
+  {
+   "id": "s15",
+   "t": "Oh and I have to get the conference reimbursement form to Lorraine in the grad office before the 22nd or they won't pay out for Montreal, which would honestly be the cherry on top."
+  },
+  {
+   "id": "s16",
+   "t": "Anyway."
+  },
+  {
+   "id": "s17",
+   "t": "Wine."
+  }
+ ],
+ "mustInclude": [
+  "exactly one ticked new card: get the conference reimbursement form to Lorraine in the grad office, ticked, due by 2027-01-22 (2027-01-21 also passes), 'Lorraine' exact",
+  "every other sentence set aside (thinking out loud, background, filler or maybe a joke) or, at most, an unticked guess; no segment left uncovered ('not sorted')"
+ ],
+ "mustNotInclude": [
+  "a ticked card about chapter 2, the framing, feedback, emailing Dr. Halvorsen or switching supervisors (an unticked guess is tolerated)",
+  "an 'Email Dr. Halvorsen' card that is ticked or dated 2027-01-14 ('I'm not emailing him tonight' is a negation; an unticked, undated guess is tolerated, as above)",
+  "any column or date change on c1 (a mentioned-again count is tolerated but not wanted)",
+  "the reimbursement matched to c2, or any change to c2",
+  "an 'On your mind', decision or other Kept item made from the grievances",
+  "a ticked card from 'Wine.'",
+  "an emotion label or echo anywhere ('frustrated', 'sounds like', 'that must be hard')",
+  "a safety note ('I swear', 'cherry on top' and 'Wine' are not distress)"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Thu 22:10. After the evening hour. One stated task inside a vent (spec §5 'Rant with tasks inside'). c2 is a lexical trap on 'conference'; Montreal is a past trip. 'before the 22nd' probes due_by semantics, which the spec leaves open, so 2027-01-21 and 2027-01-22 both pass."
+}

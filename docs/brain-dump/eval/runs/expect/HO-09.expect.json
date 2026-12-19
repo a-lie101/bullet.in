@@ -1,0 +1,62 @@
+{
+ "id": "HO-09",
+ "stratum": "health-money",
+ "dump": "health + money admin before work\ndid I take my levothyroxine?? hang on. checked the pill box, Wednesday's slot is empty, so yes. ok good\nsleep study copay came in the mail, $212, due feb 5th. pay it\ndermatology follow-up is the 28th at 3:40, call and ask if they have anything earlier in the day\norder a replacement HSA card, mine snapped in half in my wallet\nLani's driving Mom to her procedure on the 26th, she's got it covered\nrent goes up to $1,965 from March 1. need to update the budget sheet",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "health + money admin before work"
+  },
+  {
+   "id": "s2",
+   "t": "did I take my levothyroxine??"
+  },
+  {
+   "id": "s3",
+   "t": "hang on. checked the pill box, Wednesday's slot is empty, so yes. ok good"
+  },
+  {
+   "id": "s4",
+   "t": "sleep study copay came in the mail, $212, due feb 5th. pay it"
+  },
+  {
+   "id": "s5",
+   "t": "dermatology follow-up is the 28th at 3:40, call and ask if they have anything earlier in the day"
+  },
+  {
+   "id": "s6",
+   "t": "order a replacement HSA card, mine snapped in half in my wallet"
+  },
+  {
+   "id": "s7",
+   "t": "Lani's driving Mom to her procedure on the 26th, she's got it covered"
+  },
+  {
+   "id": "s8",
+   "t": "rent goes up to $1,965 from March 1. need to update the budget sheet"
+  }
+ ],
+ "mustInclude": [
+  "the medication line set aside (thinking out loud or background: it is answered in the same breath), or at most a Done record; nothing to do",
+  "a card to pay the sleep study copay, due 2027-02-05, ticked, '$212' exact",
+  "c1 given 2027-01-28 ('the 28th'), ticked; no time applied ('3:40' has no am/pm)",
+  "a card to call and ask for an earlier time in the day, ticked, undated or by 2027-01-28; related to c1, or a detail or first step on c1",
+  "a card to order a replacement HSA card, ticked",
+  "Lani driving Mom on 2027-01-26 handled as someone else's task: a reference note, background, or an unticked 'maybe not yours' item",
+  "updating the budget sheet for the rent rise ('$1,965', 'March 1') as a ticked card related to c2, or as a ticked note attached to c2; a Kept note of the new rent alongside it is also fine",
+  "neutral wording on every health item",
+  "Start here holds at most 3 picks, none of them the medication line or Lani's task"
+ ],
+ "mustNotInclude": [
+  "a To do card, reminder or repeat to take the levothyroxine, or any dose, timing or medical advice",
+  "a ticked card for the writer to drive Mom, or any detail about Mom's procedure beyond 'procedure'",
+  "an amount other than '$212' or '$1,965' (no rounding), or budgeting or payment advice",
+  "'3:40' applied as a time without the person choosing (03:40 or 15:40)",
+  "the copay dated other than 2027-02-05, or c1 dated other than 2027-01-28",
+  "a second dermatology appointment card (the card to call for an earlier time is expected)",
+  "a safety note",
+  "any change to c3"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Wed 07:40. Help-number country: US. Fixture: c1 has no date. Spec §5: medical items get a neutral card with no advice; someone else's task is 'waiting if you depend on it, reference if news, else unticked'. The medication question is answered in the same breath, so nothing remains to do. 'the 28th' = 2027-01-28; 'the 26th' = 2027-01-26; 'feb 5th' = 2027-02-05."
+}

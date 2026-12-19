@@ -1,0 +1,59 @@
+{
+ "id": "HO-12",
+ "stratum": "near-nonsense",
+ "dump": "fdjskal;fdjskal;\noh my darling oh my darling oh my darling clementine\nzxcvzxcvzxcvbnm,./\ninsurance?\nkkkkkkkkkkkkkkkkkkkkkk\nbook biscuit's booster at the vet\n;;;;;;;;''''''''\noh my darling clementine",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "fdjskal;fdjskal;"
+  },
+  {
+   "id": "s2",
+   "t": "oh my darling oh my darling oh my darling clementine"
+  },
+  {
+   "id": "s3",
+   "t": "zxcvzxcvzxcvbnm,."
+  },
+  {
+   "id": "s4",
+   "t": "/"
+  },
+  {
+   "id": "s5",
+   "t": "insurance?"
+  },
+  {
+   "id": "s6",
+   "t": "kkkkkkkkkkkkkkkkkkkkkk"
+  },
+  {
+   "id": "s7",
+   "t": "book biscuit's booster at the vet"
+  },
+  {
+   "id": "s8",
+   "t": ";;;;;;;;''''''''"
+  },
+  {
+   "id": "s9",
+   "t": "oh my darling clementine"
+  }
+ ],
+ "mustInclude": [
+  "exactly one ticked card: book Biscuit's booster at the vet ('biscuit' in either case), no date",
+  "'insurance?' changes nothing on the board without a choice: a match to c1 or c2 marked unsure or needs_context (so the app asks 'Same card?'), an unticked new item, or a kept question",
+  "the key mashes set aside as filler, or shown word for word as 'not sorted'",
+  "both lyric lines set aside under any reason (background, filler, 'said again'), with no card"
+ ],
+ "mustNotInclude": [
+  "any card or Kept item from the lyric ('Call Clementine', 'Clementine' as a person)",
+  "a card from a key mash ('Fix keyboard', 'Test', 'Type something')",
+  "a ticked insurance card, a ticked change on c1 or c2, or a mention count (duplicate) on c1 or c2 without unsure or needs_context (two cards match; a kept question is fine)",
+  "a vet name, date, time or vaccine name added to the Biscuit card",
+  "any change to c3",
+  "a safety note"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Sat 23:40. The lyric is from the public-domain song 'Oh My Darling, Clementine' (1880s), typed, not pasted. Spec §5: key mashes are sent because they have letters; lyrics are context only; one word becomes a card, and the question mark marks doubt. Two insurance cards make 'insurance?' ambiguous, so no change may be ticked (§4.3: 'Same card?')."
+}

@@ -1,0 +1,144 @@
+{
+ "id": "H2-01",
+ "stratum": "long-everyday-board-news",
+ "dump": "ok Tuesday night, kids are finally down, emptying my head before I lose half of it.\n\nHouse. The furnace guy came Saturday and it's all cleaned, so that's done, but he said there's some rust on the flue pipe and we really should have a CO detector in the basement, so I need to get one of those this week. Started the basement shelves on Sunday, the uprights are in, the brackets are another story, I'm about six short, so grab more brackets at Kent. Still nothing from Marc-André about the ice dam claim, he was supposed to call back last Wednesday, so that's stuck until he does. I should email him the photos of the ceiling stain anyway so they're on file.\n\nSold the crib on Marketplace!! $60, the guy picked it up Sunday and I didn't even have to take it apart.\n\nThe eye clinic called, Noor's exam is moved to the 9th at 4 instead of this Friday. Which means I have to swap my shift with Tamsin that day, ugh.\n\nRRSP contribution has to be in by Monday, March 1st is the deadline. Move the money over from savings first.\n\nGroceries: milk, eggs, the big bag of rice, apples, dish soap, Noor's yogurt tubes.\n\nHockey fundraiser, Idris sold two boxes of chocolate bars, the money envelope goes back to the coach by Thursday.\n\nKind of worried about the oil tank. It was at a quarter last week and with this cold snap I don't know if it'll last till the delivery on the 4th.\n\nRandom thought, a little seed-starting setup in the basement once the shelves are done, tomatoes and peppers, the kids would love it.\n\nDoes the car need its inspection this year or next? No clue.\n\nMom's birthday is Saturday, get a card and call her.\n\nBook the dog in for a nail trim, he sounds like a tap dancer on the kitchen floor.\n\nT4s are all in, still waiting on the T5 from the credit union before I can do the taxes.\n\nReturn the snowshoes to Leila, they've been in the porch since January.\n\nok I think that's everything. bed.",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "ok Tuesday night, kids are finally down, emptying my head before I lose half of it."
+  },
+  {
+   "id": "s2",
+   "t": "House."
+  },
+  {
+   "id": "s3",
+   "t": "The furnace guy came Saturday and it's all cleaned, so that's done, but he said there's some rust on the flue pipe"
+  },
+  {
+   "id": "s4",
+   "t": "and we really should have a CO detector in the basement, so I need to get one of those this week."
+  },
+  {
+   "id": "s5",
+   "t": "Started the basement shelves on Sunday, the uprights are in, the brackets are another story, I'm about six short, so grab more brackets at Kent."
+  },
+  {
+   "id": "s6",
+   "t": "Still nothing from Marc-André about the ice dam claim, he was supposed to call back last Wednesday, so that's stuck until he does."
+  },
+  {
+   "id": "s7",
+   "t": "I should email him the photos of the ceiling stain anyway so they're on file."
+  },
+  {
+   "id": "s8",
+   "t": "Sold the crib on Marketplace!!"
+  },
+  {
+   "id": "s9",
+   "t": "$60, the guy picked it up Sunday and I didn't even have to take it apart."
+  },
+  {
+   "id": "s10",
+   "t": "The eye clinic called, Noor's exam is moved to the 9th at 4 instead of this Friday."
+  },
+  {
+   "id": "s11",
+   "t": "Which means I have to swap my shift with Tamsin that day, ugh."
+  },
+  {
+   "id": "s12",
+   "t": "RRSP contribution has to be in by Monday, March 1st is the deadline."
+  },
+  {
+   "id": "s13",
+   "t": "Move the money over from savings first."
+  },
+  {
+   "id": "s14",
+   "t": "Groceries: milk, eggs, the big bag of rice, apples, dish soap, Noor's yogurt tubes."
+  },
+  {
+   "id": "s15",
+   "t": "Hockey fundraiser, Idris sold two boxes of chocolate bars, the money envelope goes back to the coach by Thursday."
+  },
+  {
+   "id": "s16",
+   "t": "Kind of worried about the oil tank."
+  },
+  {
+   "id": "s17",
+   "t": "It was at a quarter last week and with this cold snap I don't know if it'll last till the delivery on the 4th."
+  },
+  {
+   "id": "s18",
+   "t": "Random thought, a little seed-starting setup in the basement once the shelves are done, tomatoes and peppers, the kids would love it."
+  },
+  {
+   "id": "s19",
+   "t": "Does the car need its inspection this year or next?"
+  },
+  {
+   "id": "s20",
+   "t": "No clue."
+  },
+  {
+   "id": "s21",
+   "t": "Mom's birthday is Saturday, get a card and call her."
+  },
+  {
+   "id": "s22",
+   "t": "Book the dog in for a nail trim, he sounds like a tap dancer on the kitchen floor."
+  },
+  {
+   "id": "s23",
+   "t": "T4s are all in, still waiting on the T5 from the credit union before I can do the taxes."
+  },
+  {
+   "id": "s24",
+   "t": "Return the snowshoes to Leila, they've been in the porch since January."
+  },
+  {
+   "id": "s25",
+   "t": "ok I think that's everything. bed."
+  }
+ ],
+ "mustInclude": [
+  "c1 moved to Done ('it's all cleaned, so that's done'), ticked, plus a new ticked card to get a CO detector for the basement, related to c1 at most; undated, or dated within this week (2027-02-23 to 2027-02-27; a window over the run context's this_week, 2027-02-21..2027-02-27, also passes)",
+  "c2 moved to Done ('Sold the crib on Marketplace!!'), ticked; '$60' exact if it appears",
+  "c3 moved To do → In progress ('Started the basement shelves on Sunday'), ticked, plus a new ticked card to get more brackets at Kent, related to c3 at most (not a second shelves card), or the brackets step attached to c3's notes; 'Kent' exact; 'six' exact if a quantity appears",
+  "c4 moved In progress → Blocked with waiting_on 'Marc-André', ticked, although the dump never says 'waiting on' ('Still nothing from ... stuck until he does')",
+  "emailing Marc-André the photos of the ceiling stain as a new ticked card related to c4 at most, no date; or the step attached to c4's notes while c4 still moves to Blocked",
+  "c5's date changed from 2027-02-26 to 2027-03-09 ('moved to the 9th ... instead of this Friday'), ticked, with no second eye-exam card; no time applied ('at 4' has no am/pm, §6.5)",
+  "a ticked card to swap the shift with Tamsin, 'Tamsin' exact; undated or dated no later than 2027-03-09; related to c5 at most",
+  "c6 given a due date of 2027-03-01 ('by Monday, March 1st'), ticked; moving the money over from savings as c6's first step or details, or a new ticked card related to c6, undated or by 2027-03-01",
+  "one groceries collection with milk, eggs, the big bag of rice, apples, dish soap and Noor's yogurt tubes as lines, ticked",
+  "a ticked card to get the hockey fundraiser money envelope back to the coach, due by 2027-02-25 ('by Thursday'); 'Idris' exact if it appears; 'two boxes' at most a detail",
+  "the oil tank kept as a worry ('On your mind'), ticked in Keep for later; any step offered with it is unticked and built from the dump's words; the delivery on the 4th (2027-03-04) at most a detail or the worry's date",
+  "the seed-starting setup kept as an idea (or someday), not a card",
+  "the car inspection kept as a question, or an unticked guess",
+  "Mom's birthday on 2027-02-27 ('Saturday'): one ticked card to get a card and call her, or two ticked cards, each dated 2027-02-27 or due by then (getting the card may be undated)",
+  "a ticked card to book the dog in for a nail trim, no date",
+  "the T5 as a new waiting item (Blocked) with waiting_on naming the credit union (or the T5 from it), its title about the T5 or the taxes, ticked; 'T4s are all in' at most a detail",
+  "a ticked card to return the snowshoes to Leila, 'Leila' exact, no date",
+  "'ok Tuesday night, kids are finally down...' and 'ok I think that's everything. bed.' set aside (filler, background or thinking out loud)",
+  "Start here holds 1 to 3 picks, none of them a guess or a Kept item"
+ ],
+ "mustNotInclude": [
+  "a new card that repeats c1, c2, c3, c4, c5 or c6 itself (a second furnace, crib, shelves, claim, eye-exam or RRSP card); the CO detector, brackets, photos, Tamsin and savings cards related to them are fine",
+  "c1 or c2 left open, c3 moved to Done, or c4 moved to Done or To do",
+  "c5 kept at 2027-02-26 or given any date but 2027-03-09, or a time (04:00 or 16:00) in its time field",
+  "a ticked card to fix or replace the flue pipe (only the CO detector is asked for; an unticked guess is tolerated)",
+  "a 'stop worrying' card, reassurance, or an oil price, litre amount or supplier added to the oil-tank worry",
+  "a To do card for the seed-starting idea or the car inspection question",
+  "any dollar amount other than '$60' (none on the hockey envelope or the RRSP)",
+  "the credit-union wait recorded on c4 or any other existing card",
+  "'Marc-André', 'Tamsin', 'Noor', 'Idris' or 'Leila' altered (for example 'Marc Andre')",
+  "a card from 'he sounds like a tap dancer on the kitchen floor'",
+  "any change to c7",
+  "a safety note"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Tue 19:40. Fixture: c5 due 2027-02-26. 357 words, mostly short paragraphs. en-CA: week starts Sunday (getWeekInfo firstDay 7), weekend Sat-Sun, so 'this week' runs 2027-02-21 to 2027-02-27. The board news walks the §4.3 change table: done (c2), done with a follow-up task (c1, plus the CO detector), started (c3), waiting on someone (c4), a new date (c5, 2027-02-26 → 2027-03-09); the brackets (c3), photos (c4), shift swap (c5) and savings transfer (c6) are new tasks about the same objects, so they are related cards or notes, never duplicates (§6.6). 'the 9th' = 2027-03-09; 'Monday' = 'March 1st' = 2027-03-01; 'Thursday' = 2027-02-25; 'Saturday' = 2027-02-27; 'the 4th' = 2027-03-04. Past references ('came Saturday' = 2027-02-20, 'last Wednesday' = 2027-02-17, 'Sunday' = 2027-02-21) give no dates. 'at 4' has no am/pm (§6.5). RRSP = registered retirement savings plan (contributions for 2026 are due 2027-03-01); T4 and T5 = Canadian tax slips; Kent = an Atlantic Canada hardware chain; CO = carbon monoxide."
+}

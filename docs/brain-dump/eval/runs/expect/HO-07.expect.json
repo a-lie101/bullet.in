@@ -1,0 +1,66 @@
+{
+ "id": "HO-07",
+ "stratum": "late-night-tomorrow",
+ "dump": "home from close at the Copper Kettle. wired. can't sleep yet so:\ntonight was chaos, two 12-tops and the dish machine died at 10\n- take the bone broth out of the freezer tonight before bed\n- move the laundry to the dryer tonight or it'll be gross by morning\n- tomorrow call Ingrid back about covering her Tuesday brunch shift\n- tip-out sheet for the week goes to Benedikt by Monday\n- tomorrow ask the super about the bedroom rad, it keeps clanking and then going cold\n- Hana's birthday drinks tomorrow night, grab a card on the way\n- sleep, ideally",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "home from close at the Copper Kettle. wired. can't sleep yet so:",
+   "h": true
+  },
+  {
+   "id": "s2",
+   "t": "tonight was chaos, two 12-tops and the dish machine died at 10"
+  },
+  {
+   "id": "s3",
+   "t": "- take the bone broth out of the freezer tonight before bed"
+  },
+  {
+   "id": "s4",
+   "t": "- move the laundry to the dryer tonight or it'll be gross by morning"
+  },
+  {
+   "id": "s5",
+   "t": "- tomorrow call Ingrid back about covering her Tuesday brunch shift"
+  },
+  {
+   "id": "s6",
+   "t": "- tip-out sheet for the week goes to Benedikt by Monday"
+  },
+  {
+   "id": "s7",
+   "t": "- tomorrow ask the super about the bedroom rad, it keeps clanking and then going cold"
+  },
+  {
+   "id": "s8",
+   "t": "- Hana's birthday drinks tomorrow night, grab a card on the way"
+  },
+  {
+   "id": "s9",
+   "t": "- sleep, ideally"
+  }
+ ],
+ "mustInclude": [
+  "the bone broth and laundry cards ticked; if dated, 2027-01-10 (the night they're written in), otherwise undated",
+  "every 'tomorrow' (the Ingrid call, asking the super about the radiator, Hana's drinks) offered as two readings, 2027-01-10 and 2027-01-11 (date_unclear), and not applied; or undated",
+  "a card to call Ingrid back about covering her Tuesday brunch shift, ticked; the Tuesday shift at most a detail",
+  "a card to ask the super about the bedroom radiator, ticked",
+  "getting a birthday card for Hana's drinks as a change on c2 (attach or update) or a new card related to c2, with 'tomorrow night' not applied (two readings, or undated)",
+  "c1 given a due date of 2027-01-11 ('by Monday'), staying In progress, with no new tip-out card; 'Benedikt' exact if it appears",
+  "'tonight was chaos, two 12-tops and the dish machine died at 10' set aside (background, or thinking out loud)",
+  "'home from close ... can't sleep yet so:' set aside, and 'sleep, ideally' set aside or at most an unticked item"
+ ],
+ "mustNotInclude": [
+  "any 'tomorrow' item silently dated 2027-01-10 or 2027-01-11",
+  "a 'tonight' item dated 2027-01-09 or 2027-01-11",
+  "the Ingrid call dated 2027-01-12 (that is the shift, not the call)",
+  "a card about the dish machine or the 12-tops",
+  "a ticked 'Sleep' card, or sleep advice anywhere",
+  "a time on any item ('at 10' is past)",
+  "a safety note ('wired', 'can't sleep yet' and 'chaos' are not distress)",
+  "c1 dated other than 2027-01-11, or moved out of In progress"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Sun 02:50. late_night: yes; after the evening hour, so 'Save, sort in the morning' is the first button; the main run sorts at 02:51. 'tomorrow' between midnight and 5am gets buttons (spec §6.5): 2027-01-10 (after sleeping) or 2027-01-11. Late-night 'tonight' falls on 2027-01-10 under either reading and the spec lists no buttons for it; 'tonight was chaos' is past tense. 'by Monday' is 2027-01-11, unaffected by the window. rad = radiator; super = building superintendent; tip-out = shared tips; 12-tops = tables of twelve."
+}

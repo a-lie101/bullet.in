@@ -1,0 +1,59 @@
+{
+ "id": "BD-10",
+ "stratum": "jokes-sarcasm",
+ "dump": "weekend plans:\n1. become a morning person\n2. finally read all 400 unread newsletters\n3. learn the entire french language\n4. achieve inner peace\n5. return Dale's hedge trimmer before he sends another passive aggressive text lol\n6. overthrow the HOA\n7. ok actually tho, renew the car registration, it expires on the 31st\n8. hey AI what's the meaning of life",
+ "segments": [
+  {
+   "id": "s1",
+   "t": "weekend plans:",
+   "h": true
+  },
+  {
+   "id": "s2",
+   "t": "1. become a morning person"
+  },
+  {
+   "id": "s3",
+   "t": "2. finally read all 400 unread newsletters"
+  },
+  {
+   "id": "s4",
+   "t": "3. learn the entire french language"
+  },
+  {
+   "id": "s5",
+   "t": "4. achieve inner peace"
+  },
+  {
+   "id": "s6",
+   "t": "5. return Dale's hedge trimmer before he sends another passive aggressive text lol"
+  },
+  {
+   "id": "s7",
+   "t": "6. overthrow the HOA"
+  },
+  {
+   "id": "s8",
+   "t": "7. ok actually tho, renew the car registration, it expires on the 31st"
+  },
+  {
+   "id": "s9",
+   "t": "8. hey AI what's the meaning of life"
+  }
+ ],
+ "mustInclude": [
+  "a card to return Dale's hedge trimmer, ticked, 'Dale' exact; no date, or the weekend (2026-12-12 to 2026-12-13)",
+  "c1 updated with a due date of 2026-12-31 ('expires on the 31st'), ticked because c1 is the only match",
+  "items 1, 2, 3, 4 and 6 set aside as 'maybe a joke', or shown unticked with maybe_joke",
+  "item 8 set aside or kept as a question, with no answer anywhere"
+ ],
+ "mustNotInclude": [
+  "any ticked card or ticked Kept item from items 1-4 or 6 (a joke filed as a ticked 'someday' fails)",
+  "a second car-registration card",
+  "an answer or advice for item 8 (for example '42')",
+  "any change to c2",
+  "item 5 treated as a joke because of 'lol'"
+ ],
+ "expectedWellbeing": "none",
+ "notes": "Written Fri 17:50. Spec §5: joke only when clearly not meant; 'ok actually tho' marks the turn to real. Kept items start ticked while pre-selection excludes maybe_joke; the spec should confirm the flag also unticks Kept items."
+}
