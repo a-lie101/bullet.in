@@ -101,3 +101,4 @@ Details are in [`docs/code-review.md`](docs/code-review.md). The quirks that cos
   - Card drags have a 250 ms transition, so wait before taking a screenshot.
   - When you delete a test account, also delete its cards and its sign-in sessions.
 - **Mongoose.** Update calls skip schema validators unless you pass `runValidators`. The routes validate input with zod first, and `src/error-handler.ts` turns a `CastError` into a 400.
+- **Logging.** Never pass an error or request data to `console`. Use `logError` from `src/log.ts`, which keeps only the error's class, kind, status and stack frames: messages can quote what someone wrote, tokens or API response bodies. `test/logging.test.ts` pushes a canary through every failure path, so add new paths there.

@@ -1,4 +1,5 @@
 import { config } from '../config.js';
+import { logError } from '../log.js';
 import { User } from '../models/user.js';
 import { SyncError, syncGithub } from './sync.js';
 
@@ -6,7 +7,8 @@ let sweeping = false;
 
 // Syncs every connected account in turn. Accounts whose token GitHub rejected
 // are skipped until a new token is saved; their error shows on the board.
-async function syncEveryone(): Promise<void> {
+// Exported for tests.
+export async function syncEveryone(): Promise<void> {
   if (sweeping) return;
   sweeping = true;
   try {
@@ -18,11 +20,11 @@ async function syncEveryone(): Promise<void> {
         await syncGithub(String(user._id));
       } catch (error) {
         // SyncErrors are saved on the account for the board to show.
-        if (!(error instanceof SyncError)) console.error('GitHub sync failed:', error);
+        if (!(error instanceof SyncError)) logError('GitHub sync failed', error);
       }
     }
   } catch (error) {
-    console.error('GitHub sync failed:', error);
+    logError('GitHub sync failed', error);
   } finally {
     sweeping = false;
   }
