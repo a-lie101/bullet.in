@@ -1,10 +1,10 @@
 import { Router } from 'express';
-import { rateLimit } from 'express-rate-limit';
 import { z } from 'zod';
 import { config } from '../config.js';
 import { HttpError } from '../http-error.js';
 import { encryptSecret } from '../auth/secret-box.js';
 import { currentUserId, requireAuth } from '../auth/session.js';
+import { perAccountLimit } from '../http/rate-limit.js';
 import { GitHubError, getViewer } from '../github/client.js';
 import { SyncError, syncGithub, type SyncSummary } from '../github/sync.js';
 import { User } from '../models/user.js';
@@ -24,16 +24,7 @@ const tokenSchema = z
   .strict();
 
 // Each of these calls GitHub, so keep one account from hammering it.
-function perAccountLimit(limit: number) {
-  return rateLimit({
-    windowMs: 60 * 1000,
-    limit,
-    keyGenerator: (req) => req.session.userId ?? 'signed-out',
-    standardHeaders: 'draft-8',
-    legacyHeaders: false,
-    message: { error: 'Too many GitHub requests. Try again in a minute.' },
-  });
-}
+const TOO_MANY = 'Too many GitHub requests. Try again in a minute.';
 
 // Never a 401 here: the board reads that as "signed out of bullet.in".
 function syncFailure(error: SyncError): HttpError {
@@ -60,7 +51,7 @@ githubRouter.get('/', async (req, res) => {
 });
 
 // Save a token (connect, or replace the token), then import right away.
-githubRouter.put('/token', perAccountLimit(10), async (req, res) => {
+githubRouter.put('/token', perAccountLimit(10, TOO_MANY), async (req, res) => {
   const { token } = tokenSchema.parse(req.body);
   const userId = currentUserId(req);
 
@@ -94,7 +85,7 @@ githubRouter.put('/token', perAccountLimit(10), async (req, res) => {
   res.json({ github: await githubStatus(userId), summary, syncError });
 });
 
-githubRouter.post('/sync', perAccountLimit(6), async (req, res) => {
+githubRouter.post('/sync', perAccountLimit(6, TOO_MANY), async (req, res) => {
   const userId = currentUserId(req);
   try {
     const summary = await syncGithub(userId);
