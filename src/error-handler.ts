@@ -2,6 +2,7 @@ import type { ErrorRequestHandler } from 'express';
 import mongoose from 'mongoose';
 import { ZodError } from 'zod';
 import { HttpError } from './http-error.js';
+import { logError } from './log.js';
 
 export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
   if (error instanceof HttpError) {
@@ -37,6 +38,7 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
     return;
   }
 
-  console.error(error);
+  // Only a redacted summary: the error itself can quote what someone wrote.
+  logError('Request failed', error);
   res.status(500).json({ error: 'Something went wrong' });
 };

@@ -17,6 +17,7 @@ import {
 import { arrayMove, sortableKeyboardCoordinates } from '@dnd-kit/sortable'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ApiError, api, describeSync, errorMessage } from '../api'
+import { usePrefersReducedMotion } from '../motion'
 import { COLUMNS, isColumnId, type Card, type CardChanges, type ColumnId, type GithubStatus, type User } from '../types'
 import { BoardColumn } from './BoardColumn'
 import { CardDialog } from './CardDialog'
@@ -66,6 +67,7 @@ export function Board({ user, onSignedOut }: { user: User; onSignedOut: () => vo
   const [github, setGithub] = useState<GithubStatus | null>(null)
   const [showGithub, setShowGithub] = useState(false)
   const [syncing, setSyncing] = useState(false)
+  const reducedMotion = usePrefersReducedMotion()
   const [openCardId, setOpenCardId] = useState<string | null>(null)
   const [activeId, setActiveId] = useState<string | null>(null)
   // While dragging, the board shows this layout instead of the saved one.
@@ -102,6 +104,7 @@ export function Board({ user, onSignedOut }: { user: User; onSignedOut: () => vo
     useSensor(KeyboardSensor, {
       coordinateGetter: keyboardCoordinates,
       keyboardCodes: { start: ['Space'], cancel: ['Escape'], end: ['Space'] },
+      scrollBehavior: reducedMotion ? 'instant' : 'smooth',
     }),
   )
 
@@ -365,7 +368,8 @@ export function Board({ user, onSignedOut }: { user: User; onSignedOut: () => vo
               onAdd={addCard}
             />
           ))}
-          <DragOverlay>
+          {/* The drop animation runs in JavaScript, so CSS can't turn it off. */}
+          <DragOverlay dropAnimation={reducedMotion ? null : undefined}>
             {activeCard ? (
               <div className="card card--overlay">
                 <CardContent card={activeCard} />
