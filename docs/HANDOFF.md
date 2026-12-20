@@ -10,10 +10,11 @@ This file lets a new Claude Code chat continue the project without the old conve
 | Phase 2: GitHub issues assigned to you | `main` (PR #10, merge 3872ed8) | Merged. Tested only against a local fake GitHub, **never with the owner's real token**. |
 | Claude review team on PRs | `main` (PRs #3, #4, #6, #7, #9, #11) | Merged and working. See [`docs/code-review.md`](code-review.md). |
 | Brain dump: spec, research, prompt, stress test, raw data | `main` (PR #12, merge 287df98) | Merged on 2026-12-19, not built. Merged without a full review on the owner's word: the automatic review covered only the first commit (fae815c). Its decisions were accepted on 2026-12-18 (§2). |
-| Brain dump PR 1: CSP fix and LICENSE | Branch `fix/csp-and-license` | In progress; see its PR |
+| Brain dump PR 1: CSP fix and LICENSE | `main` (PR #13, merge a614495) | Merged on 2026-12-19. The full review found no issues. |
+| Brain dump PR 2: groundwork | Branch `feat/brain-dump-groundwork` | In progress; see its PR |
 | Pre-Phase-1 project and ticket CRUD routes | Branch `backup/pre-phase-1-crud-routes`, and the local `git stash` it came from | Backup only, never merge |
 
-`main` is at 287df98. The old branches for PRs #1 to #12 are all merged and could be deleted, and the stash could be dropped now that the backup branch holds it (ask first). The remote branch `add-claude-github-actions-…` came from the Claude GitHub App's setup PR (#3).
+`main` is at a614495. The old branches for PRs #1 to #13 are all merged and could be deleted, and the stash could be dropped now that the backup branch holds it (ask first). The remote branch `add-claude-github-actions-…` came from the Claude GitHub App's setup PR (#3).
 
 ## 2. Decisions waiting on the owner
 
@@ -52,12 +53,15 @@ Still open:
 
 In order, once the owner says go:
 
-1. **Brain dump PR 1, prerequisites** (on `fix/csp-and-license`):
-   - Fix `helmet()` in `src/app.ts`, whose default CSP sends `upgrade-insecure-requests` and likely breaks the production build over plain HTTP on a LAN. Add a header test.
-   - Add the LICENSE.
-   - A small Express server using `helmet()` with a script tag reproduces the CSP problem when you load it by LAN IP.
+1. **Brain dump PR 2, groundwork** (on `feat/brain-dump-groundwork`):
+   - `createBox` in `src/auth/secret-box.ts`: the v2 format with a key ID and associated data, still reading v1. The dump box itself comes with PR 5, which first stores dumps.
+   - `perAccountLimit` moved to `src/http/rate-limit.ts`.
+   - Redacted error logs through `src/log.ts`, with a canary test in `test/logging.test.ts`.
+   - Reduced motion in the web app.
+
+   Next is PR 3, the server side of the AI key.
 2. **Optional: a CI job** running `npm run typecheck` and `npm test`. Today GitHub runs only the Claude review. Ask before adding it, because it's a workflow change, and remember the review-workflow quirk in `CLAUDE.md`.
-3. **Brain dump PRs 2 to 12**, per spec §10. Each stays under the 1,500-line review limit and is verified locally with `npm test`, `npm run typecheck` and `npm run build`, plus the checks in that table.
+3. **Brain dump PRs 3 to 12**, per spec §10. Each stays under the 1,500-line review limit and is verified locally with `npm test`, `npm run typecheck` and `npm run build`, plus the checks in that table.
 4. **Before shipping the prompt:**
    - Move the stress-test harness into `evals/brain-dump/` (spec PR 7).
    - Run the real API path.
