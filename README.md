@@ -26,7 +26,7 @@ cp .env.example .env
 
 Fill in `.env`:
 
-- `SESSION_SECRET`: generate one with `openssl rand -hex 32`.
+- `SESSION_SECRET`: generate one with `openssl rand -hex 32`, and keep it. It also encrypts saved GitHub tokens and Anthropic API keys, so changing it means pasting those again.
 - `MONGODB_URI`: your MongoDB (Atlas or local). No MongoDB? Run `npm run db:dev` in a second terminal and use `mongodb://127.0.0.1:27017`. It keeps data in `.data/mongo` and downloads MongoDB (about 100 MB) the first time.
 
 Then:
@@ -54,10 +54,11 @@ To run in production: `npm run build`, then `NODE_ENV=production npm start`. Pla
 
 ```
 src/           Express API (TypeScript)
-  routes/      auth, cards, settings, github
-  models/      User, Card
+  routes/      auth, cards, settings, AI key, github
+  models/      User, Card, AiUsage
   auth/        password hashing (scrypt), sessions (stored in MongoDB), secret encryption
   github/      GitHub API client, issue sync, scheduled syncs
+  ai/          Claude API client, saved keys, prices, daily spending limit
 web/           React app (Vite)
   src/components/  Board, columns, cards, card dialog, GitHub panel, sign-in
 test/          API tests

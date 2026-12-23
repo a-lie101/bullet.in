@@ -2,7 +2,7 @@
 
 Write or dictate everything on your mind, in any order and any state. bullet.in saves it first; when you press **Sort it**, Claude proposes new cards, changes to cards you already have, and things to keep off the board. You tick what you want, add it in one step, and one Undo reverses the batch. Nothing reaches the board without your say.
 
-Status: designed and stress-tested, not built. It's Phase 3 of the roadmap, ahead of the email and GitHub-mention sources, because it builds the AI client, review panel, accept and undo, and spend cap they need. The owner confirmed that order, and accepted every recommended default in the spec's §11, on 2026-12-18.
+Status: designed and stress-tested, and being built in the PRs listed in the spec's §10. [`docs/HANDOFF.md`](../HANDOFF.md) says which are in. It's Phase 3 of the roadmap, ahead of the email and GitHub-mention sources, because it builds the AI client, review panel, accept and undo, and spend cap they need. The owner confirmed that order, and accepted every recommended default in the spec's §11, on 2026-12-18.
 
 ## Read in this order
 
