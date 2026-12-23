@@ -89,7 +89,8 @@ Details are in [`docs/code-review.md`](docs/code-review.md). The quirks that cos
 ## Known gotchas
 
 - **Ports.** The API ignores `PORT` outside production, because the preview launcher injects `PORT=5180`. Use `API_PORT` in development.
-- **rolldown "Cannot find native binding".** vitest or vite fails this way after incremental installs, from npm's optional-dependency bug. Fix it with `rm -rf node_modules web/node_modules package-lock.json && npm install`.
+- **rolldown "Cannot find native binding".** vitest or vite fails this way after incremental installs, from npm's optional-dependency bug. Fix it with `rm -rf node_modules web/node_modules && npm ci`.
+- **npm and the lockfile.** npm 11.6.0 drops every other platform's native bindings (rolldown, lightningcss) from `package-lock.json` whenever it rewrites it. npm 11.7.0 keeps them, so change dependencies with `npx npm@11.7.0 install …` and check that the lockfile diff removes no packages.
 - **Content security policy.** `src/app.ts` drops helmet's default `upgrade-insecure-requests`. On a plain-HTTP LAN address it made browsers fetch the production build's own scripts over https, which left a blank page; `test/api.test.ts` guards this. Browsers don't upgrade requests to `localhost`, so check it in a browser by LAN IP or a name like `127.0.0.1.nip.io`.
 - **Tooling choices.**
   - Use `tsx`, not ts-node, which can't load the server.
