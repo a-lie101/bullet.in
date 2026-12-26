@@ -24,6 +24,13 @@ describe('AI_DAILY_LIMIT_USD', () => {
   });
 });
 
+describe('ALLOW_REGISTRATION', () => {
+  it('keeps Brain dump off where anyone can sign up', async () => {
+    expect(await configWith('ALLOW_REGISTRATION', 'false')).toMatchObject({ allowRegistration: false, brainDump: true });
+    expect(await configWith('ALLOW_REGISTRATION', 'true')).toMatchObject({ allowRegistration: true, brainDump: false });
+  });
+});
+
 describe('ANTHROPIC_API_URL', () => {
   it("is Anthropic's own API unless set, without a trailing slash", async () => {
     expect((await configWith('ANTHROPIC_API_URL', '')).anthropicApiUrl).toBe('https://api.anthropic.com');

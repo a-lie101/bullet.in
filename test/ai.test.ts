@@ -7,8 +7,10 @@ import { budgetToday, reserveBudget } from '../src/ai/budget.js';
 import { saveKey } from '../src/ai/key.js';
 import { hashPassword } from '../src/auth/password.js';
 import { createBox, decryptSecret } from '../src/auth/secret-box.js';
+import { config } from '../src/config.js';
 import { AiUsage } from '../src/models/ai-usage.js';
 import { User } from '../src/models/user.js';
+import { CONSENT_VERSION } from '../web/src/brain-dump/BrainDumpConsent.js';
 import { GOOD_KEY, OTHER_KEY, anthropicError, createFakeAnthropic } from './helpers/fake-anthropic.js';
 
 let mongo: MongoMemoryServer;
@@ -73,8 +75,20 @@ describe('saving an Anthropic key', () => {
 
   it('starts with no key and an unspent budget', async () => {
     const agent = await signedIn();
-    const { budget, ...key } = await aiStatus(agent);
-    expect(key).toEqual({ connected: false, keyHint: null, needsKey: false });
+    const { budget, models, ...rest } = await aiStatus(agent);
+    expect(rest).toEqual({
+      connected: false,
+      keyHint: null,
+      needsKey: false,
+      model: 'claude-haiku-5-5',
+      brainDump: true,
+      consentVersion: null,
+    });
+    expect(models.map((model: { id: string }) => model.id)).toEqual([
+      'claude-haiku-5-5',
+      'claude-sonnet-5-6',
+      'claude-opus-5-6',
+    ]);
     expect(budget).toMatchObject({ spentMicros: 0, limitMicros: 1_000_000 });
     expect(budget.resetsAt).toMatch(/T00:00:00\.000Z$/);
     expect(Date.parse(budget.resetsAt)).toBeGreaterThan(Date.now());
@@ -109,7 +123,7 @@ describe('saving an Anthropic key', () => {
       agent.get('/api/settings/ai'),
       agent.post('/api/settings/ai/test'),
       agent.get('/api/auth/me'),
-      agent.patch('/api/settings').send({ aiModel: 'claude-sonnet-5-5' }),
+      agent.patch('/api/settings').send({ aiModel: 'claude-sonnet-5-6' }),
     ]);
     for (const response of responses) {
       expect(response.status).toBe(200);
@@ -120,9 +134,9 @@ describe('saving an Anthropic key', () => {
 
   it('checks the model chosen in settings', async () => {
     const agent = await signedIn();
-    await agent.patch('/api/settings').send({ aiModel: 'claude-opus-5-5' }).expect(200);
+    await agent.patch('/api/settings').send({ aiModel: 'claude-opus-5-6' }).expect(200);
     await agent.put('/api/settings/ai/key').send({ key: GOOD_KEY }).expect(200);
-    expect(anthropic.calls.map((call) => call.url)).toEqual(['http://anthropic.invalid/v1/models/claude-opus-5-5']);
+    expect(anthropic.calls.map((call) => call.url)).toEqual(['http://anthropic.invalid/v1/models/claude-opus-5-6']);
   });
 
   it("doesn't save a rejected key, sign anyone out or lose the earlier key", async () => {
@@ -146,7 +160,7 @@ describe('saving an Anthropic key', () => {
     ['part of a key', { key: GOOD_KEY.slice(0, 30) }, /doesn't look like/],
     ['a key with other text around it', { key: `ANTHROPIC_API_KEY=${GOOD_KEY}` }, /doesn't look like/],
     ['a very long value', { key: `sk-ant-api03-${'x'.repeat(250)}` }, /doesn't look like/],
-    ['an unknown field', { key: GOOD_KEY, model: 'claude-opus-5-5' }, /model/],
+    ['an unknown field', { key: GOOD_KEY, model: 'claude-opus-5-6' }, /model/],
   ])('refuses %s without asking Anthropic', async (_label, body, message) => {
     const agent = await signedIn();
     const response = await agent.put('/api/settings/ai/key').send(body).expect(400);
@@ -269,6 +283,81 @@ describe('testing and removing the saved key', () => {
     expect(limited.body.error).toBe('Too many API key checks. Try again in a minute.');
     await agent.post('/api/settings/ai/test').expect(429);
     expect(anthropic.calls).toEqual([]);
+  });
+});
+
+describe('choosing a model', () => {
+  it('keeps an older model for an account that chose it, until it moves on', async () => {
+    const agent = await signedIn();
+    await agent.patch('/api/settings').send({ aiModel: 'claude-opus-5-5' }).expect(200);
+    const older = await aiStatus(agent);
+    expect(older.model).toBe('claude-opus-5-5');
+    expect(older.models).toContainEqual({ id: 'claude-opus-5-5', name: 'Claude Opus 5.5', costFactor: 40 });
+
+    await agent.patch('/api/settings').send({ aiModel: 'claude-opus-5-6' }).expect(200);
+    const current = await aiStatus(agent);
+    expect(current.model).toBe('claude-opus-5-6');
+    expect(current.models).toHaveLength(3);
+    expect(current.models).not.toContainEqual(expect.objectContaining({ id: 'claude-opus-5-5' }));
+  });
+});
+
+// Uses the version the web app sends, so these fail if it differs from the server's.
+describe('agreeing to what Brain dump sends', () => {
+  afterEach(() => {
+    config.brainDump = true;
+  });
+
+  async function consent(agent: Agent) {
+    return (await aiStatus(agent)).consentVersion;
+  }
+
+  it('starts without it, records it with the date, and lets people take it back', async () => {
+    const agent = await signedIn();
+    expect(await consent(agent)).toBeNull();
+
+    const before = Date.now();
+    await agent.patch('/api/settings').send({ aiConsentVersion: CONSENT_VERSION }).expect(200);
+    expect(await consent(agent)).toBe(CONSENT_VERSION);
+    const at = (await User.findOne().lean())?.settings?.aiConsentAt?.getTime();
+    expect(at).toBeGreaterThanOrEqual(before);
+    expect(at).toBeLessThanOrEqual(Date.now());
+
+    await agent.patch('/api/settings').send({ aiConsentVersion: null }).expect(200);
+    expect(await consent(agent)).toBeNull();
+    expect((await User.findOne().lean())?.settings).toMatchObject({ aiConsentVersion: null, aiConsentAt: null });
+  });
+
+  it('is separate from choosing a model and saving a key', async () => {
+    const agent = await signedIn();
+    await agent.patch('/api/settings').send({ aiModel: 'claude-sonnet-5-6' }).expect(200);
+    await agent.put('/api/settings/ai/key').send({ key: GOOD_KEY }).expect(200);
+    expect(await consent(agent)).toBeNull();
+
+    await agent.patch('/api/settings').send({ aiConsentVersion: CONSENT_VERSION }).expect(200);
+    await agent.patch('/api/settings').send({ aiModel: 'claude-haiku-5-5' }).expect(200);
+    await agent.delete('/api/settings/ai/key').expect(204);
+    expect(await consent(agent)).toBe(CONSENT_VERSION);
+  });
+
+  it('only accepts the text the server knows', async () => {
+    const agent = await signedIn();
+    const other = await agent.patch('/api/settings').send({ aiConsentVersion: CONSENT_VERSION + 1 }).expect(400);
+    expect(other.body.error).toMatch(/Reload the page/);
+    await agent.patch('/api/settings').send({ aiConsentVersion: true }).expect(400);
+    expect(await consent(agent)).toBeNull();
+  });
+
+  it("can't be given where anyone can sign up, only taken back", async () => {
+    const agent = await signedIn();
+    await agent.patch('/api/settings').send({ aiConsentVersion: CONSENT_VERSION }).expect(200);
+
+    config.brainDump = false;
+    expect(await aiStatus(agent)).toMatchObject({ brainDump: false });
+    const refused = await agent.patch('/api/settings').send({ aiConsentVersion: CONSENT_VERSION }).expect(400);
+    expect(refused.body.error).toMatch(/off on this server/);
+    await agent.patch('/api/settings').send({ aiConsentVersion: null }).expect(200);
+    expect(await consent(agent)).toBeNull();
   });
 });
 

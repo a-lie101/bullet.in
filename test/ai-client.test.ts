@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { checkKey, createClient } from '../src/ai/client.js';
-import { MODELS, costMicros } from '../src/ai/models.js';
+import { MODELS, costMicros, modelChoices } from '../src/ai/models.js';
 import { AI_MODELS } from '../src/models/user.js';
 import { GOOD_KEY, OTHER_KEY, createFakeAnthropic } from './helpers/fake-anthropic.js';
 
@@ -85,6 +85,8 @@ describe('costMicros', () => {
   // cache write, 30,000 cache read and 4,000 output tokens.
   it.each([
     ['claude-haiku-5-5', 1_000 + 2_500 + 300 + 2_000],
+    ['claude-sonnet-5-6', 20_000 + 50_000 + 3_000 + 40_000],
+    ['claude-opus-5-6', 40_000 + 100_000 + 6_000 + 80_000],
     ['claude-sonnet-5-5', 20_000 + 50_000 + 3_000 + 40_000],
     ['claude-opus-5-5', 40_000 + 100_000 + 6_000 + 80_000],
   ] as const)('adds up every kind of token at the price of %s', (model, micros) => {
@@ -103,7 +105,7 @@ describe('costMicros', () => {
     const overLimit = usage({ input_tokens: 20_000, cache_read_input_tokens: 80_020, output_tokens: 1_000 });
     expect(costMicros('claude-haiku-5-5', overLimit)).toBe(10_000 + 4_001 + 2_500);
     // Sonnet has one price at any length.
-    expect(costMicros('claude-sonnet-5-5', usage({ input_tokens: 500_000 }))).toBe(1_000_000);
+    expect(costMicros('claude-sonnet-5-6', usage({ input_tokens: 500_000 }))).toBe(1_000_000);
   });
 
   it('adds the 10% charge for US-only inference', () => {
@@ -112,5 +114,25 @@ describe('costMicros', () => {
 
   it('has a name and price for every model people can choose', () => {
     expect(Object.keys(MODELS).sort()).toEqual([...AI_MODELS].sort());
+  });
+});
+
+describe('modelChoices', () => {
+  const current = [
+    { id: 'claude-haiku-5-5', name: 'Claude Haiku 5.5', costFactor: 1 },
+    { id: 'claude-sonnet-5-6', name: 'Claude Sonnet 5.6', costFactor: 20 },
+    { id: 'claude-opus-5-6', name: 'Claude Opus 5.6', costFactor: 40 },
+  ];
+
+  it('offers the current models, with how their cost compares', () => {
+    expect(modelChoices('claude-haiku-5-5')).toEqual(current);
+    expect(modelChoices('claude-opus-5-6')).toEqual(current);
+  });
+
+  it('keeps an older model for an account that chose it', () => {
+    expect(modelChoices('claude-sonnet-5-5')).toEqual([
+      ...current,
+      { id: 'claude-sonnet-5-5', name: 'Claude Sonnet 5.5', costFactor: 20 },
+    ]);
   });
 });
