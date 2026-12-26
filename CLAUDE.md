@@ -98,7 +98,7 @@ Details are in [`docs/code-review.md`](docs/code-review.md). The quirks that cos
 - **Tooling choices.**
   - Use `tsx`, not ts-node, which can't load the server.
   - The dev database is `mongodb-memory-server-core` plus `tslib`; the full `mongodb-memory-server` package's install script fails.
-  - `mongodb` is pinned to `~7.8` so connect-mongo and Mongoose share one driver.
+  - `mongodb` is pinned to `~7.9`, the range Mongoose 9.13 asks for, so connect-mongo and Mongoose share one driver.
 - **`exactOptionalPropertyTypes`.** With this flag, Mongoose rejects an explicit `undefined`, so use `null`.
 - **Testing GitHub.** Phase 2 can be tested against a fake GitHub by pointing `GITHUB_API_URL` at a local server; `test/github.test.ts` shows the shapes. Back up `.env` first.
 - **Browser checks.**
