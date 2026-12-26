@@ -15,6 +15,15 @@ Click **Connect GitHub** and paste a personal access token. bullet.in imports th
 
 Use a [classic token](https://github.com/settings/tokens/new?scopes=repo&description=bullet.in) with the `repo` scope to include private repositories, or no scopes for public ones only. A fine-grained token works too, but only covers one account or organization. The token is stored encrypted with a key derived from `SESSION_SECRET`, so changing that secret means pasting the token again.
 
+## AI settings
+
+Optional, and nothing uses it yet: Brain dump, the first feature that will, is still being built. Click **AI settings** and paste an Anthropic API key, created in the [Claude Console](https://platform.claude.com/keys/api-keys) for a single workspace. The key is checked before it's saved, and **Test key** checks it again later.
+
+- **Model:** Claude Haiku 5.5 (the default), Sonnet 5.6 (about 20 times the cost) or Opus 5.6 (about 40 times).
+- **Cost:** Claude's work is billed to the key's account, never to a Claude plan. It stops for the day at $1, or at the `AI_DAILY_LIMIT_USD` you set in `.env`. The limit starts again at midnight UTC.
+- **Privacy:** the same screen lists what Brain dump will send to Anthropic, and asks you to agree first. Brain dump is off where anyone can sign up (`ALLOW_REGISTRATION=true`).
+- **Storage:** the key is encrypted like the GitHub token, so changing `SESSION_SECRET` means pasting it again.
+
 ## Quick start
 
 Requires Node.js 22 or newer.
@@ -61,6 +70,7 @@ src/           Express API (TypeScript)
   ai/          Claude API client, saved keys, prices, daily spending limit
 web/           React app (Vite)
   src/components/  Board, columns, cards, card dialog, GitHub panel, sign-in
+  src/brain-dump/  AI settings and the consent text
 test/          API tests
 scripts/       Development helpers
 ```

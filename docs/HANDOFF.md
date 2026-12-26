@@ -1,6 +1,6 @@
-# Handoff: state of bullet.in, updated 2026-12-23
+# Handoff: state of bullet.in, updated 2026-12-26
 
-This file lets a new Claude Code chat continue the project without the old conversation. The old chat ran from 2026-11-18 to 2026-12-18 and covered Phases 1 and 2, the review team, and the Brain dump design. [`CLAUDE.md`](../CLAUDE.md) has the standing rules; this file has the state. The owner is moving to a different Claude account, so §6 covers what that changes and how to start the new chat.
+This file lets a new Claude Code chat continue the project without the old conversation. The old chat ran from 2026-11-18 to 2026-12-18 and covered Phases 1 and 2, the review team, and the Brain dump design. [`CLAUDE.md`](../CLAUDE.md) has the standing rules; this file has the state. The owner moved to a different Claude account on 2026-12-18; §6 covers what that changes and how to start a new chat.
 
 ## 1. Where things stand
 
@@ -12,10 +12,12 @@ This file lets a new Claude Code chat continue the project without the old conve
 | Brain dump: spec, research, prompt, stress test, raw data | `main` (PR #12, merge 287df98) | Merged on 2026-12-19. Merged without a full review on the owner's word: the automatic review covered only the first commit (fae815c). Its decisions were accepted on 2026-12-18 (§2). |
 | Brain dump PR 1: CSP fix and LICENSE | `main` (PR #13, merge a614495) | Merged on 2026-12-19. The full review found no issues. |
 | Brain dump PR 2: groundwork | `main` (PR #14, merge f5810bc) | Merged on 2026-12-20. The full review found no issues. |
-| Brain dump PR 3: AI key, server side | Branch `feat/ai-key-server` | In progress; see its PR |
+| Brain dump PR 3: AI key, server side | `main` (PR #15, merge 50c8c4e) | Merged on 2026-12-26. The full review found no issues. |
+| Brain dump PR 4: AI settings screen | Branch `feat/ai-settings-screen` | In progress; see its PR |
+| MongoDB packages, for three `npm audit` advisories (none urgent) | Branch `fix/mongodb-advisories` (PR #16) | Open, waiting for the owner's word. Its automatic check passed, but judged the change trivial and ran no reviewers. After merging, run `npm ci`. |
 | Pre-Phase-1 project and ticket CRUD routes | Branch `backup/pre-phase-1-crud-routes`, and the local `git stash` it came from | Backup only, never merge |
 
-`main` is at f5810bc. The old branches for PRs #1 to #14 are all merged and could be deleted, and the stash could be dropped now that the backup branch holds it (ask first). The remote branch `add-claude-github-actions-…` came from the Claude GitHub App's setup PR (#3).
+`main` is at 50c8c4e. The old branches for PRs #1 to #15 are all merged and could be deleted, and the stash could be dropped now that the backup branch holds it (ask first). The remote branch `add-claude-github-actions-…` came from the Claude GitHub App's setup PR (#3).
 
 ## 2. Decisions waiting on the owner
 
@@ -28,6 +30,8 @@ This file lets a new Claude Code chat continue the project without the old conve
 
 **Also decided on 2026-12-19:** PR #12 merged without a full review, and the license is ISC (added in Brain dump PR 1).
 
+**Settled in Brain dump PR 4:** settings offers Haiku 5.5 (the default), Sonnet 5.6 and Opus 5.6. An account that already chose Sonnet or Opus 5.5 keeps it, but nobody else is offered it.
+
 Still open:
 
 1. **Later, for Phase 4 (AI sidebar sources):**
@@ -37,10 +41,16 @@ Still open:
    - Before Phase 5: whether the owner's Slack workspace lets members install apps. To check, create an app at api.slack.com/apps with the `search:read` user scope and try Install to Workspace.
 
    Brain dump's spec settles whose Anthropic key is used: the owner's own Console key, billed per use and separate from the Pro plan.
-2. **Which Claude models settings should offer.** Sonnet 5.6 and Opus 5.6 are out, at the same prices as the 5.5 models offered now. Recommended: offer the new ones when Brain dump PR 4 adds the model picker, and keep accepting 5.5 from accounts that already chose it. The default stays Haiku 5.5.
-3. **Owner-only account chores:**
+2. **Owner-only account chores:**
    - Confirm that usage credits are off in claude.ai settings, so reaching the plan limit pauses reviews instead of charging. This was never confirmed.
    - Replace the `CLAUDE_CODE_OAUTH_TOKEN` repository secret with a token from the new Claude account (§6.2). It still holds the old account's token, set on 2026-11-18, and tokens last about a year.
+3. **The real-key test of AI settings,** the first time this code talks to Anthropic's real API. Claude must never handle the key. Steps for the owner:
+   - Run `npm run db:dev` and `npm run dev`, and open http://localhost:5180.
+   - Click AI settings, paste their own key and click Save.
+   - Open it again and click Test key, then choose another model, save and test again.
+   - Click Remove key twice.
+
+   Checking a key is free, so this costs nothing.
 4. **The real-token test of Phase 2.** Claude must never handle the token. Steps for the owner:
    - Run `npm run db:dev` and `npm run dev`, then create the owner account.
    - Click Connect GitHub and paste their own token.
@@ -55,16 +65,24 @@ Still open:
 
 In order, once the owner says go:
 
-1. **Brain dump PR 3, the server side of the AI key** (on `feat/ai-key-server`):
-   - `src/ai/`: the Claude client, each account's encrypted key, prices, and the daily budget that parallel calls can't overshoot. Nothing makes a paid call yet.
-   - Routes under `/api/settings/ai` that check, save, test and delete the key.
-   - A fake Claude API for tests. This code hasn't talked to the real API yet: PR 4's check does that, with the owner's own key, which they paste into the app themselves.
+1. **Brain dump PR 4, the AI settings screen** (on `feat/ai-settings-screen`): the key, the model, today's spending, and agreeing to what Brain dump sends. It also moves the dialogs onto one shared component and lets the phone header use a second row.
 
-   Next is PR 4, the AI settings screen. Two things for PR 6, the first paid calls:
-   - `AI_TIMEOUT_SECONDS` (spec §8.4) belongs there, because nothing before it needs the setting.
-   - Sonnet and Opus requests use `fallbacks`, so one sort can include attempts by another model. Each is billed at its own model's price and listed in `usage.iterations`. `costMicros` prices one attempt by one of the models in settings, so extend it, and reserve enough for the fallback.
+   Next is PR 5, saving dumps. Notes for the PRs that follow:
+   - **PR 5:**
+     - Add the retention setting and "Delete all dumps". The consent text already promises both.
+     - Add `BRAIN_DUMP_MULTI_USER` (spec §7.6). Until then `config.brainDump` is off where anyone can sign up.
+     - Settle one question: a server that opened registration and later closed it still holds other people's accounts, but the spec treats it as single-user.
+   - **PR 6, the first paid calls:**
+     - Before every sort, check `config.brainDump` and that the account agreed to the current `AI_CONSENT_VERSION`.
+     - `AI_TIMEOUT_SECONDS` (spec §8.4) belongs there, because nothing before it needs the setting.
+     - Sonnet and Opus requests use `fallbacks`, so one sort can include attempts by another model. Each is billed at its own model's price and listed in `usage.iterations`. `costMicros` prices one attempt by one of the models in settings, so extend it, and reserve enough for the fallback.
+     - An Opus sort that reserves 32,000 output tokens holds about $0.70, and a fallback attempt on top goes over the default $1 a day, so it could never start. Change `max_tokens`, the reservation or the limit.
+     - Sonnet and Opus 5.6 have a new stop reason, `schema_enforcement_failed`, and Opus 5.6 refuses accounts with zero data retention (spec §6.2). Fallbacks don't retry every kind of refusal.
+   - **PR 8:** add the setting that turns quotes off.
+   - **PR 9:** reuse `BrainDumpConsent` before the first sort, and take "still being built" out of the AI settings dialog and the README.
+   - **PR 10:** add the help-number country setting. findahelpline.com has a page per country at `/countries/<code>`.
 2. **Optional: a CI job** running `npm run typecheck` and `npm test`. Today GitHub runs only the Claude review. Ask before adding it, because it's a workflow change, and remember the review-workflow quirk in `CLAUDE.md`.
-3. **Brain dump PRs 4 to 12**, per spec §10. Each stays under the 1,500-line review limit and is verified locally with `npm test`, `npm run typecheck` and `npm run build`, plus the checks in that table.
+3. **Brain dump PRs 5 to 12**, per spec §10. Each stays under the 1,500-line review limit and is verified locally with `npm test`, `npm run typecheck` and `npm run build`, plus the checks in that table.
 4. **Before shipping the prompt:**
    - Move the stress-test harness into `evals/brain-dump/` (spec PR 7).
    - Run the real API path.
@@ -82,7 +100,7 @@ In order, once the owner says go:
 5. **Small things, any time (ask first for workflow changes):**
    - Markdown-only PRs, including changes to the reviewers' own `.claude/**/*.md`, are never reviewed automatically. The fix is the skip rule at `.github/workflows/claude-code-review.yml:78`. A PR that changes that file isn't reviewed itself, and the change only takes effect once merged.
    - On the next real PR review, check that the summary's "No tests changed for:" line appears only when server files changed without test changes. PR #11 changed this, and a synthetic test never reproduced the original stray line.
-   - The AI model setting is stored per user (`settings.aiModel`, default `claude-haiku-5-5`, API in `src/routes/settings.ts`) but has no screen yet. Brain dump PR 4 adds one.
+   - `npm run db:dev` prints the wrong address when its port is taken: MongoDB quietly starts on another port. Likely fix, not tried: `portGeneration: false` in `scripts/dev-db.ts`, so it stops with an error instead.
    - `web/src/App.tsx` has one lint warning, judged a false positive.
 6. **Afterwards:** Phase 4 (Outlook with personal accounts only, GitHub mentions), Phase 5 (Slack read-only, work Microsoft 365), Phase 6 (Docker Compose packaging).
 
@@ -108,7 +126,7 @@ In order, once the owner says go:
   - [`README.md`](../README.md): features, setup and roadmap.
   - [`docs/code-review.md`](code-review.md): the review team.
   - [`docs/brain-dump/README.md`](brain-dump/README.md): the index of the spec, research, designs, prompt and stress test.
-- **PR descriptions:** `gh pr view <n>` for #1 to #14. They explain each change and how it was tested.
+- **PR descriptions:** `gh pr view <n>` for #1 to #16. They explain each change and how it was tested.
 - **Review cost:** the reviews so far cost $0.07 to $0.57 each at nominal API prices. Check `/usage` now and then.
 - **On the owner's machine only, not in the repo:**
   - `.claude/handoff-notes.local.md` (git-ignored): the full consolidated notes from the old chat. It has dates, commit SHAs, every decision with its rationale, the CI debugging history and the research facts, plus local paths and notes on the owner's other projects, which is why it isn't committed. Read it when this file isn't enough.
@@ -131,7 +149,7 @@ Nothing about the code or GitHub depends on the Claude account. These things do:
    - To move them: sign in to Claude Code as the new account, run `claude setup-token`, and paste the result into GitHub (Settings → Secrets and variables → Actions → `CLAUDE_CODE_OAUTH_TOKEN`).
    - The owner does this. The token never goes into a chat.
 3. **Desktop app state.** Auto-fix belongs to a chat and doesn't move between accounts. In a new chat, ask Claude to bind any open PR and turn Auto-fix on if wanted, and turn it off in the old chat so two chats don't act on the same events.
-4. **Plan limits.** `CLAUDE.md` assumes a Pro plan. Tell the new chat if the new account's plan is different.
+4. **Plan limits.** Which plan the new account is on isn't recorded yet. Tell the chat if limits matter.
 
 **First message for the new chat** (paste as is):
 
