@@ -13,6 +13,10 @@ const dbPath = fileURLToPath(new URL('../.data/mongo', import.meta.url));
 mkdirSync(dbPath, { recursive: true });
 
 const server = await MongoMemoryServer.create({
+  // Pinned because this data is kept: otherwise a package update changes the MongoDB
+  // that opens it, and an older MongoDB refuses a folder that a newer one created.
+  // MongoDB 8.2 has no RHEL 10 build; there, run with MONGOMS_DISTRO=rhel-9.3.
+  binary: { version: '8.2.6' },
   instance: { port, dbPath, storageEngine: 'wiredTiger' },
 });
 
