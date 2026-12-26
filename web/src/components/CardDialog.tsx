@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import { errorMessage } from '../api'
 import { COLUMNS, type Card, type CardChanges, type ColumnId } from '../types'
+import { Dialog } from './Dialog'
 
 interface Props {
   card: Card
@@ -14,7 +15,6 @@ function parseLabels(text: string): string[] {
 }
 
 export function CardDialog({ card, onClose, onSave, onDelete }: Props) {
-  const dialogRef = useRef<HTMLDialogElement>(null)
   const [title, setTitle] = useState(card.title)
   const [description, setDescription] = useState(card.description)
   const [dueDate, setDueDate] = useState(card.dueDate ?? '')
@@ -28,11 +28,6 @@ export function CardDialog({ card, onClose, onSave, onDelete }: Props) {
   // cards their labels too. Notes are the user's on imported cards.
   const editable = card.source === 'manual'
   const labelsEditable = card.source !== 'github'
-
-  useEffect(() => {
-    const dialog = dialogRef.current
-    if (dialog && !dialog.open) dialog.showModal()
-  }, [])
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault()
@@ -75,22 +70,8 @@ export function CardDialog({ card, onClose, onSave, onDelete }: Props) {
     }
   }
 
-  // Clicking the dimmed backdrop closes the dialog.
-  function handleBackdropClick(event: MouseEvent<HTMLDialogElement>) {
-    if (event.target === dialogRef.current) onClose()
-  }
-
   return (
-    <dialog
-      ref={dialogRef}
-      className="dialog"
-      aria-labelledby="card-dialog-title"
-      onCancel={(event) => {
-        event.preventDefault()
-        onClose()
-      }}
-      onClick={handleBackdropClick}
-    >
+    <Dialog labelledBy="card-dialog-title" onClose={onClose}>
       <form className="dialog-body" onSubmit={handleSubmit}>
         <h2 id="card-dialog-title" className="visually-hidden">
           Edit card
@@ -210,6 +191,6 @@ export function CardDialog({ card, onClose, onSave, onDelete }: Props) {
           </button>
         </div>
       </form>
-    </dialog>
+    </Dialog>
   )
 }

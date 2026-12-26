@@ -633,7 +633,7 @@ select {
   font-weight: 650;
 }
 
-.github-status {
+.dialog-text {
   display: grid;
   gap: 8px;
   font-size: 0.875rem;
@@ -644,7 +644,7 @@ select {
   color: var(--text-muted);
 }
 
-.github-status a,
+.dialog-text a,
 .card-source a {
   color: var(--accent);
 }
