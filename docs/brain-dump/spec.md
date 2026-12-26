@@ -306,7 +306,7 @@ No input is an error, and the text is always saved. The screen never says "could
 | Medical or legal item; hyperbole ("this deadline is killing me") | A neutral card with no advice; no safety note | Normal |
 | Possible risk; explicit intent; method or means | Tier A; Tier B; never a card | §7.1 |
 | No key; refusal or error; offline | Saved in every case: a no-AI split by line; verified items kept with the rest shown as text (§6.7); or held on the device | "This couldn't be sorted right now. Your dump is saved." [Try again] |
-| Over 30% guesses | Optional re-run one model up | "Some of these were hard to sort. Try again with Sonnet 5.5? About $0.04." |
+| Over 30% guesses | Optional re-run one model up | "Some of these were hard to sort. Try again with Sonnet 5.6? About $0.04." |
 
 ---
 
@@ -325,17 +325,18 @@ One streamed Claude call per dump, with deterministic code on both sides. Code o
 | E. Review | The browser polls for saved items (§8.2) |
 | F. Follow-ups | "Try with Sonnet" (v1); "Break it down" and corrections (v1.1) |
 
-**Why one call:** corrections and "that thing I said earlier" need the whole dump in view; a chain adds latency and compounding errors. **Why structured output, not a tool call per card:** forced tool choice is a 400 on Sonnet 5.5 and Opus 5.5 (both selectable) and skips thinking on Haiku 5.5.
+**Why one call:** corrections and "that thing I said earlier" need the whole dump in view; a chain adds latency and compounding errors. **Why structured output, not a tool call per card:** forced tool choice is a 400 on Sonnet 5.6 and Opus 5.6 (both selectable) and skips thinking on Haiku 5.5.
 
 ### 6.2 Model, effort and request
 
 - **Model:** `settings.aiModel`, default `claude-haiku-5-5` ($0.10 / $0.50 per million input / output tokens for prompts up to 100K tokens; checked against the API reference on 2026-12-11).
 - **Effort:** start at `medium`, Haiku 5.5's default; the first eval sweep also runs `low` and `high`, and `low` wins only if it holds quality while `medium` misses latency targets. Effort stays fixed per route, since changing it invalidates the cache.
 - **Thinking:** adaptive by default, never displayed or stored; read response blocks by `type`. **`max_tokens`: 32,000**, since thinking counts toward it and an unused cap costs nothing.
-- **Not sent to Haiku 5.5:** `temperature`, `top_p`, `top_k`, prefill (each a 400) or `fallbacks` (Haiku has none). Sonnet and Opus 5.5 requests add `fallbacks: "default"` under the `server-side-fallback-2026-07-01` beta.
+- **Not sent to Haiku 5.5:** `temperature`, `top_p`, `top_k`, prefill (each a 400) or `fallbacks` (Haiku has none). Sonnet and Opus 5.6 requests add `fallbacks: "default"` under the `server-side-fallback-2026-07-01` beta.
+- **Only on Sonnet and Opus 5.6** (checked on 2026-12-26): thinking can't be turned off; structured output can stop with `stop_reason: "schema_enforcement_failed"` on an HTTP 200; and Opus 5.6 answers accounts with zero data retention with a 400.
 - **Layout:** a frozen, cached system prompt; a user turn with the board and dump as JSON strings, so a fake "assistant:" line arrives escaped; then a mid-conversation `role: "system"` message with date and calendar, which stops a dump spoofing "today is…".
 - **System prompt:** a careful sorter, not a coach; GitHub titles marked as third-party data; kinds, faithfulness, date, board, safety and injection rules; 5 one-line examples with fictional names. Version 3, the one to ship, is in [`prompt/`](prompt/README.md) with the full request, schema and changelog.
-- **Escalation:** "Try with Sonnet 5.5" shows its cost first. Automatic escalation is opt-in and fires only on measured symptoms: over 30% of items ungrounded, over 20% of segments uncovered, or two invalid responses. **Never on language alone:** Global-MMLU scores came from maximum effort on knowledge questions, a weak proxy for extraction from code-switched text.
+- **Escalation:** "Try with Sonnet 5.6" shows its cost first. Automatic escalation is opt-in and fires only on measured symptoms: over 30% of items ungrounded, over 20% of segments uncovered, or two invalid responses. **Never on language alone:** Global-MMLU scores came from maximum effort on knowledge questions, a weak proxy for extraction from code-switched text.
 
 ### 6.3 Output schema, in outline
 
@@ -413,7 +414,7 @@ Assumptions: 1.3–2.0 tokens per word (Haiku 5.5's tokenizer counts about 30% m
 | 2,500-word transcript, ~30 items | ~14K | 8–13K | ~$0.005–0.008 |
 | 3,500 words at the cap, ~50 items | ~16K | 13–22K | ~$0.008–0.013 |
 
-Sonnet 5.5 costs about 20 times as much, Opus 5.5 about 40. Even at double these figures, a daily user spends well under a dollar a month on Haiku. Each dump stores and shows its measured cost. **Caching:** the static prompt is cached for 5 minutes; dumps are usually further apart, so caching mostly pays off on continuations and retries.
+Sonnet 5.6 costs about 20 times as much, Opus 5.6 about 40. Even at double these figures, a daily user spends well under a dollar a month on Haiku. Each dump stores and shows its measured cost. **Caching:** the static prompt is cached for 5 minutes; dumps are usually further apart, so caching mostly pays off on continuations and retries.
 
 **Latency.** Haiku 5.5's output speed is unpublished. At an assumed 100–250 tokens a second, a 250-word dump shows a first preview in roughly 3–20 seconds and finishes in 10–35. **Targets for dumps up to 300 words:** first preview ≤ 6s p50 and ≤ 12s p90; finished ≤ 30s p90.
 
@@ -472,11 +473,19 @@ Why 30 days, not 7, on a single-user instance: the rescue window should survive 
 
 ### 7.3 Consent text
 
-Shown before the first sort and stored as `aiConsentVersion: 1`. "Save for later" needs none, since nothing leaves the server.
+Shown in AI settings and before the first sort, and stored as `aiConsentVersion: 1` with its date. "Save for later" needs none, since nothing leaves the server. The text lives in `web/src/brain-dump/BrainDumpConsent.tsx`; changing it means raising its version there and in `src/models/user.ts`.
 
-> **Before Claude sorts your dump.** What you write here, plus the titles, dates and labels of your open cards, is sent to Anthropic's Claude API using your API key, to suggest cards. Anthropic doesn't train on it and normally deletes it within 30 days. Text its safety systems flag can be kept for up to 2 years. [How Anthropic handles API data] Suggestions can be wrong, and nothing is added until you say so. bullet.in is not a crisis or therapy service, and nobody is alerted about anything you write. Your dump is stored encrypted on this server and cleared 30 days after you review it. You can change that, or delete it, any time.
+> **Before Claude sorts your dump**
+>
+> What you write in Brain dump is sent to Anthropic's Claude API, using your API key, to suggest cards. The date and time, your time zone and language, and the titles, columns, due dates and labels of your open and recently done cards are sent with it. So are the repository and number of GitHub issues on your board. Card notes and descriptions, and your account's name and email, are not sent.
+>
+> By default, Anthropic doesn't train on it and normally deletes it after about 30 days. Text its safety systems flag can be kept for up to 2 years. [How Anthropic handles API data]
+>
+> Suggestions can be wrong, and nothing is added until you say so. bullet.in is not a crisis or therapy service, and nobody is alerted about anything you write. Your dump is stored encrypted on this server and cleared 30 days after you review it. You can change that, or delete it, any time.
 
-**Sent to Anthropic:** the dump; titles, columns, due dates and labels of up to 300 open or recently done cards; the date and time zone. Never notes, your name or email.
+**Sent to Anthropic:** the dump; titles, columns, due dates and labels of up to 300 open or recently done cards, and the repository and number of GitHub issues; the date and time, time zone and locale. Never notes, descriptions, your name or email.
+
+**Changed while building PR 4 (2026-12-26):** the first draft left out columns, done cards, GitHub issues, the time, time zone and language. It also said "within 30 days", but Anthropic keeps text sent to Opus 5.6 for at least 30, and "doesn't train on it" is a default that an account can change.
 
 ### 7.4 Never logged
 
@@ -535,7 +544,7 @@ All routes require auth, parse with Zod (`.strict()` on updates), answer 404 for
 
 ### 8.3 Web
 
-New files live in `web/src/brain-dump/`, so `Board.tsx` gains only wiring: `useBrainDump.ts` (state and polling); `BrainDumpPanel.tsx` (an `<aside>` in a new `.workspace` flex row, a drawer below 900px, full-screen at 640px); `DumpComposer.tsx`; `ReviewTray.tsx`; `KeptList.tsx`; `CareNote.tsx`; `AiSettingsDialog.tsx` (key, model with "Sonnet: about 20× the cost", retention, quotes, country, spend, consent, "Delete all dumps"); and static `crisis-resources.ts` and `example-dump.ts`. `/dump` needs no server change (the SPA fallback serves it). The notice banner becomes `{text, action?}` to carry Undo.
+New files live in `web/src/brain-dump/`, so `Board.tsx` gains only wiring: `useBrainDump.ts` (state and polling); `BrainDumpPanel.tsx` (an `<aside>` in a new `.workspace` flex row, a drawer below 900px, full-screen at 640px); `DumpComposer.tsx`; `ReviewTray.tsx`; `KeptList.tsx`; `CareNote.tsx`; `AiSettingsDialog.tsx` (key, model with "Sonnet: about 20× the cost", retention, quotes, country, spend, consent, "Delete all dumps"); and static `crisis-resources.ts` and `example-dump.ts`. PR 4 ships the dialog with the key, model, spend and consent; each other setting comes with the PR that first uses it (§10). `/dump` needs no server change (the SPA fallback serves it). The notice banner becomes `{text, action?}` to carry Undo.
 
 ### 8.4 Changes to existing behaviour
 
@@ -616,12 +625,12 @@ Each PR stays under the 1,500-line review limit and is verified locally (no CI) 
 | 2 | Groundwork | `createBox`; shared rate limiter; log redaction and canary; reduced motion | 400 | GitHub tests unchanged |
 | 3 | AI key (server) | SDK, `src/ai/client.ts`, prices, `user.anthropic`, settings routes, `AiUsage` cap, fake-Anthropic helper | 1,000 | Rejected key not saved, no sign-out; parallel sorts stop at cap |
 | 4 | AI settings (web) | Dialog, consent, api and types | 450 | Real key saved, tested, removed; mobile; dark mode |
-| 5 | Dumps saved | `BrainDump`, `DumpText` TTL, `prepare.ts`, `verify.ts`, routes, retention, phrase list, maintenance | 1,100 | Ciphertext in DB; one dump per client id |
+| 5 | Dumps saved | `BrainDump`, `DumpText` TTL, `prepare.ts`, `verify.ts`, routes, retention, phrase list, maintenance; the retention and "Delete all dumps" settings; `BRAIN_DUMP_MULTI_USER` (§7.6) | 1,100 | Ciphertext in DB; one dump per client id |
 | 6 | Sorting | `Suggestion`, schema, prompt, extract, runner, polling, `care.ts`, no-AI split | 1,400 | Every failure path via the fake; one paid sort |
 | 7 | Eval harness | `evals/brain-dump/`, ~100 cases, graders, baseline, starting from the 48 cases and prototype harness in [`eval/`](eval/README.md) | 900 | One paid run under `--max-usd 2` |
-| 8 | Accept, keep, undo | Card `origin`, mentions, `touchedAt`, `focusedAt`, index, narrowed edit lock | 1,000 | Double accept makes one card; undo keeps edits; AI cards editable |
+| 8 | Accept, keep, undo | Card `origin`, mentions, `touchedAt`, `focusedAt`, index, narrowed edit lock; the quotes setting | 1,000 | Double accept makes one card; undo keeps edits; AI cards editable |
 | 9 | Capture panel (web) | Workspace, panel, composer, drafts, prompts, `/dump`, `d`, consent gate | 1,100 | Draft survives network loss; reload mid-sort resumes |
-| 10 | Review tray (web) | Groups, rows, Start here, undo banner, Kept tab, care note, junk screens, onboarding example | 1,400 | Keyboard-only review; screen reader; 40 items on a phone |
+| 10 | Review tray (web) | Groups, rows, Start here, undo banner, Kept tab, care note, junk screens, onboarding example; the help-number country setting | 1,400 | Keyboard-only review; screen reader; 40 items on a phone |
 | 11 | Board changes | `update` and `attach` with stored `before` values; undo of changes | 700 | Undo after a later edit asks first |
 | 12 | Neutral due chip | Grey "was due", "Move to this week" | 80 | Light and dark |
 
@@ -720,7 +729,7 @@ Decided on 2026-12-18: the owner accepted every recommended default below.
 - UW Osher, therapeutic journaling: https://kb.wisc.edu/osher/150521
 - Anthropic Usage Policy: https://www.anthropic.com/legal/aup
 - Anthropic DPA: https://www.anthropic.com/legal/data-processing-addendum
-- Anthropic, commercial API data retention: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-commercial-api-data
+- Anthropic, commercial API data retention: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
 - GDPR: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679
 - EU AI Act: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1689
 - Washington RCW 19.373.010: https://app.leg.wa.gov/RCW/default.aspx?cite=19.373.010

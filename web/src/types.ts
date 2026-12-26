@@ -58,9 +58,39 @@ export interface SyncSummary {
   complete: boolean
 }
 
+export interface AiModelChoice {
+  id: string
+  name: string
+  // Times the default model's price.
+  costFactor: number
+}
+
+export interface AiStatus {
+  connected: boolean
+  // The saved key, shortened the way the Claude Console lists it.
+  keyHint: string | null
+  // Anthropic rejected the saved key, or the server can't read it any more.
+  needsKey: boolean
+  // Today's spending, in micros (millionths of a US dollar).
+  budget: { spentMicros: number; limitMicros: number; resetsAt: string }
+  // The chosen model, and all the ones to choose from.
+  model: string
+  models: AiModelChoice[]
+  // False on servers where anyone can sign up.
+  brainDump: boolean
+  // The version of the Brain dump consent text this person agreed to.
+  consentVersion: number | null
+}
+
 export interface User {
   id: string
   email: string
   name: string | null
   settings: { aiModel: string }
+}
+
+export interface SettingsChanges {
+  aiModel?: string
+  // Null takes back an earlier agreement.
+  aiConsentVersion?: number | null
 }

@@ -14,6 +14,7 @@ if (sessionSecret.length < 32) {
 }
 
 const isProduction = process.env.NODE_ENV === 'production';
+const allowRegistration = process.env.ALLOW_REGISTRATION === 'true';
 
 const syncMinutes = Number(process.env.GITHUB_SYNC_INTERVAL_MINUTES ?? 10);
 if (!Number.isFinite(syncMinutes) || syncMinutes < 0) {
@@ -37,7 +38,10 @@ export const config = {
   isProduction,
   // Self-hosted instances only allow the first account by default.
   // Set ALLOW_REGISTRATION=true to let more people sign up.
-  allowRegistration: process.env.ALLOW_REGISTRATION === 'true',
+  allowRegistration,
+  // Brain dump is off where anyone can sign up: keeping other people's dumps needs
+  // extra consent and other defaults first (docs/brain-dump/spec.md, §7.6).
+  brainDump: !allowRegistration,
   // Set when running behind a reverse proxy (nginx, Caddy, etc.) so secure cookies work.
   trustProxy: process.env.TRUST_PROXY === 'true',
   // GitHub's REST API. Change it for GitHub Enterprise Server (https://<host>/api/v3).

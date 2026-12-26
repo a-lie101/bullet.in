@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import { ApiError, api, describeSync, errorMessage } from '../api'
 import type { GithubStatus } from '../types'
+import { Dialog } from './Dialog'
 
 interface Props {
   status: GithubStatus
@@ -19,16 +20,10 @@ function formatTime(iso: string): string {
 }
 
 export function GithubDialog({ status, onClose, onConnected, onDisconnected, onSignedOut }: Props) {
-  const dialogRef = useRef<HTMLDialogElement>(null)
   const [token, setToken] = useState('')
   const [busy, setBusy] = useState(false)
   const [confirmingDisconnect, setConfirmingDisconnect] = useState(false)
   const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    const dialog = dialogRef.current
-    if (dialog && !dialog.open) dialog.showModal()
-  }, [])
 
   function fail(caught: unknown) {
     if (caught instanceof ApiError && caught.status === 401) {
@@ -71,28 +66,15 @@ export function GithubDialog({ status, onClose, onConnected, onDisconnected, onS
     }
   }
 
-  function handleBackdropClick(event: MouseEvent<HTMLDialogElement>) {
-    if (event.target === dialogRef.current) onClose()
-  }
-
   return (
-    <dialog
-      ref={dialogRef}
-      className="dialog"
-      aria-labelledby="github-dialog-title"
-      onCancel={(event) => {
-        event.preventDefault()
-        onClose()
-      }}
-      onClick={handleBackdropClick}
-    >
+    <Dialog labelledBy="github-dialog-title" onClose={onClose}>
       <form className="dialog-body" onSubmit={saveToken}>
         <h2 id="github-dialog-title" className="dialog-title">
           GitHub
         </h2>
 
         {status.connected ? (
-          <div className="github-status">
+          <div className="dialog-text">
             <p>
               Connected as <strong>{status.login}</strong>. Open issues assigned to you are imported to To do
               {status.syncIntervalMinutes > 0 ? `, every ${status.syncIntervalMinutes} minutes` : ''}.
@@ -109,7 +91,7 @@ export function GithubDialog({ status, onClose, onConnected, onDisconnected, onS
             )}
           </div>
         ) : (
-          <div className="github-status">
+          <div className="dialog-text">
             <p>
               Paste a GitHub personal access token. bullet.in imports the open issues assigned to you from every
               repository the token can see, and keeps them in sync.
@@ -163,6 +145,6 @@ export function GithubDialog({ status, onClose, onConnected, onDisconnected, onS
           </button>
         </div>
       </form>
-    </dialog>
+    </Dialog>
   )
 }

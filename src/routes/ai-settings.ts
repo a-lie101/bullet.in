@@ -4,7 +4,9 @@ import { HttpError } from '../http-error.js';
 import { budgetToday } from '../ai/budget.js';
 import { checkKey, createClient } from '../ai/client.js';
 import { saveKey, withSavedKey } from '../ai/key.js';
+import { modelChoices } from '../ai/models.js';
 import { currentUserId, requireAuth } from '../auth/session.js';
+import { config } from '../config.js';
 import { perAccountLimit } from '../http/rate-limit.js';
 import { DEFAULT_AI_MODEL, User } from '../models/user.js';
 
@@ -35,11 +37,16 @@ const limitKeyChecks = perAccountLimit(10, 'Too many API key checks. Try again i
 async function aiStatus(userId: string) {
   const user = await User.findById(userId).lean();
   if (!user) throw new HttpError(401, 'Not signed in');
+  const model = user.settings?.aiModel ?? DEFAULT_AI_MODEL;
   return {
     connected: Boolean(user.anthropic?.keyHint),
     keyHint: user.anthropic?.keyHint ?? null,
     needsKey: user.anthropic?.needsKey === true,
     budget: await budgetToday(userId),
+    model,
+    models: modelChoices(model),
+    brainDump: config.brainDump,
+    consentVersion: user.settings?.aiConsentVersion ?? null,
   };
 }
 

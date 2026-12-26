@@ -383,7 +383,6 @@ select {
   display: inline-block;
   width: 8px;
   height: 8px;
-  margin-left: 6px;
   border-radius: 50%;
   background: var(--danger);
 }
@@ -633,7 +632,7 @@ select {
   font-weight: 650;
 }
 
-.github-status {
+.dialog-text {
   display: grid;
   gap: 8px;
   font-size: 0.875rem;
@@ -644,9 +643,46 @@ select {
   color: var(--text-muted);
 }
 
-.github-status a,
+.dialog-text a,
 .card-source a {
   color: var(--accent);
+}
+
+.saved-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.consent {
+  min-width: 0;
+  margin: 0;
+  padding: 8px 14px 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.consent legend {
+  padding: 0 6px;
+  font-weight: 650;
+}
+
+/* The whole label is the target, big enough to tap. */
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.checkbox input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
 }
 
 code {
@@ -663,11 +699,22 @@ code {
 }
 
 @media (max-width: 640px) {
+  /* The buttons move to a second row when they don't fit beside the name. */
   .app-header {
-    padding: 0 16px;
+    height: auto;
+    min-height: var(--header-height);
+    flex-wrap: wrap;
+    gap: 0 12px;
+    padding: 8px 16px;
   }
 
-  /* Room for the GitHub buttons on small screens. */
+  .header-right {
+    flex-wrap: wrap;
+    gap: 4px;
+    /* Lines up the first button's label with the name above it. */
+    margin-left: -11px;
+  }
+
   .header-user,
   .wide-only {
     display: none;

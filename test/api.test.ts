@@ -192,8 +192,8 @@ describe('settings', () => {
   it('changes the AI model and rejects unknown models', async () => {
     const agent = await registeredAgent();
 
-    const updated = await agent.patch('/api/settings').send({ aiModel: 'claude-sonnet-5-5' }).expect(200);
-    expect(updated.body.user.settings.aiModel).toBe('claude-sonnet-5-5');
+    const updated = await agent.patch('/api/settings').send({ aiModel: 'claude-sonnet-5-6' }).expect(200);
+    expect(updated.body.user.settings.aiModel).toBe('claude-sonnet-5-6');
 
     await agent.patch('/api/settings').send({ aiModel: 'gpt-5' }).expect(400);
   });

@@ -17,8 +17,18 @@ import {
 import { arrayMove, sortableKeyboardCoordinates } from '@dnd-kit/sortable'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ApiError, api, describeSync, errorMessage } from '../api'
+import { AiSettingsDialog } from '../brain-dump/AiSettingsDialog'
 import { usePrefersReducedMotion } from '../motion'
-import { COLUMNS, isColumnId, type Card, type CardChanges, type ColumnId, type GithubStatus, type User } from '../types'
+import {
+  COLUMNS,
+  isColumnId,
+  type AiStatus,
+  type Card,
+  type CardChanges,
+  type ColumnId,
+  type GithubStatus,
+  type User,
+} from '../types'
 import { BoardColumn } from './BoardColumn'
 import { CardDialog } from './CardDialog'
 import { CardContent } from './CardTile'
@@ -67,6 +77,8 @@ export function Board({ user, onSignedOut }: { user: User; onSignedOut: () => vo
   const [github, setGithub] = useState<GithubStatus | null>(null)
   const [showGithub, setShowGithub] = useState(false)
   const [syncing, setSyncing] = useState(false)
+  const [ai, setAi] = useState<AiStatus | null>(null)
+  const [showAi, setShowAi] = useState(false)
   const reducedMotion = usePrefersReducedMotion()
   const [openCardId, setOpenCardId] = useState<string | null>(null)
   const [activeId, setActiveId] = useState<string | null>(null)
@@ -148,9 +160,18 @@ export function Board({ user, onSignedOut }: { user: User; onSignedOut: () => vo
     }
   }
 
+  async function loadAi() {
+    try {
+      setAi((await api.aiStatus()).ai)
+    } catch (caught) {
+      handleError(caught)
+    }
+  }
+
   useEffect(() => {
     void loadCards()
     void loadGithub()
+    void loadAi()
     // eslint-disable-next-line react-hooks/exhaustive-deps -- load once on mount
   }, [])
 
@@ -308,7 +329,7 @@ export function Board({ user, onSignedOut }: { user: User; onSignedOut: () => vo
               disabled={syncing}
               aria-label={syncing ? 'Syncing GitHub' : 'Sync GitHub'}
             >
-              {syncing ? 'Syncing…' : <>Sync<span className="wide-only"> GitHub</span></>}
+              {syncing ? 'Syncing…' : <span>Sync<span className="wide-only"> GitHub</span></span>}
             </button>
           )}
           {github && (
@@ -320,6 +341,19 @@ export function Board({ user, onSignedOut }: { user: User; onSignedOut: () => vo
                   <span className="visually-hidden"> (needs attention)</span>
                 </>
               )}
+            </button>
+          )}
+          {ai && (
+            <button
+              className="button button--ghost button--small"
+              onClick={() => {
+                setShowAi(true)
+                void loadAi() // Another tab may have changed it since.
+              }}
+              aria-label={ai.needsKey ? 'AI settings (needs attention)' : 'AI settings'}
+            >
+              <span>AI<span className="wide-only"> settings</span></span>
+              {ai.needsKey && <span className="attention-dot" aria-hidden="true" />}
             </button>
           )}
           <span className="muted header-user">{user.name ?? user.email}</span>
@@ -405,6 +439,19 @@ export function Board({ user, onSignedOut }: { user: User; onSignedOut: () => vo
             setShowGithub(false)
             setNotice('GitHub disconnected. Imported cards stay on the board.')
             void loadGithub()
+          }}
+          onSignedOut={onSignedOut}
+        />
+      )}
+
+      {showAi && ai && (
+        <AiSettingsDialog
+          status={ai}
+          onClose={() => setShowAi(false)}
+          onRefresh={loadAi}
+          onDone={(message) => {
+            setShowAi(false)
+            setNotice(message)
           }}
           onSignedOut={onSignedOut}
         />
