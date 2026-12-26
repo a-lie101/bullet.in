@@ -1,4 +1,4 @@
-# Handoff: state of bullet.in, updated 2026-12-19
+# Handoff: state of bullet.in, updated 2026-12-23
 
 This file lets a new Claude Code chat continue the project without the old conversation. The old chat ran from 2026-11-18 to 2026-12-18 and covered Phases 1 and 2, the review team, and the Brain dump design. [`CLAUDE.md`](../CLAUDE.md) has the standing rules; this file has the state. The owner is moving to a different Claude account, so §6 covers what that changes and how to start the new chat.
 
@@ -9,12 +9,13 @@ This file lets a new Claude Code chat continue the project without the old conve
 | Phase 1: sign-in, cards API, React board | `main` (PR #2, plus the 401 fix in #8) | Merged |
 | Phase 2: GitHub issues assigned to you | `main` (PR #10, merge 3872ed8) | Merged. Tested only against a local fake GitHub, **never with the owner's real token**. |
 | Claude review team on PRs | `main` (PRs #3, #4, #6, #7, #9, #11) | Merged and working. See [`docs/code-review.md`](code-review.md). |
-| Brain dump: spec, research, prompt, stress test, raw data | `main` (PR #12, merge 287df98) | Merged on 2026-12-19, not built. Merged without a full review on the owner's word: the automatic review covered only the first commit (fae815c). Its decisions were accepted on 2026-12-18 (§2). |
+| Brain dump: spec, research, prompt, stress test, raw data | `main` (PR #12, merge 287df98) | Merged on 2026-12-19. Merged without a full review on the owner's word: the automatic review covered only the first commit (fae815c). Its decisions were accepted on 2026-12-18 (§2). |
 | Brain dump PR 1: CSP fix and LICENSE | `main` (PR #13, merge a614495) | Merged on 2026-12-19. The full review found no issues. |
-| Brain dump PR 2: groundwork | Branch `feat/brain-dump-groundwork` | In progress; see its PR |
+| Brain dump PR 2: groundwork | `main` (PR #14, merge f5810bc) | Merged on 2026-12-20. The full review found no issues. |
+| Brain dump PR 3: AI key, server side | Branch `feat/ai-key-server` | In progress; see its PR |
 | Pre-Phase-1 project and ticket CRUD routes | Branch `backup/pre-phase-1-crud-routes`, and the local `git stash` it came from | Backup only, never merge |
 
-`main` is at a614495. The old branches for PRs #1 to #13 are all merged and could be deleted, and the stash could be dropped now that the backup branch holds it (ask first). The remote branch `add-claude-github-actions-…` came from the Claude GitHub App's setup PR (#3).
+`main` is at f5810bc. The old branches for PRs #1 to #14 are all merged and could be deleted, and the stash could be dropped now that the backup branch holds it (ask first). The remote branch `add-claude-github-actions-…` came from the Claude GitHub App's setup PR (#3).
 
 ## 2. Decisions waiting on the owner
 
@@ -36,10 +37,11 @@ Still open:
    - Before Phase 5: whether the owner's Slack workspace lets members install apps. To check, create an app at api.slack.com/apps with the `search:read` user scope and try Install to Workspace.
 
    Brain dump's spec settles whose Anthropic key is used: the owner's own Console key, billed per use and separate from the Pro plan.
-2. **Owner-only account chores:**
+2. **Which Claude models settings should offer.** Sonnet 5.6 and Opus 5.6 are out, at the same prices as the 5.5 models offered now. Recommended: offer the new ones when Brain dump PR 4 adds the model picker, and keep accepting 5.5 from accounts that already chose it. The default stays Haiku 5.5.
+3. **Owner-only account chores:**
    - Confirm that usage credits are off in claude.ai settings, so reaching the plan limit pauses reviews instead of charging. This was never confirmed.
    - Replace the `CLAUDE_CODE_OAUTH_TOKEN` repository secret with a token from the new Claude account (§6.2). It still holds the old account's token, set on 2026-11-18, and tokens last about a year.
-3. **The real-token test of Phase 2.** Claude must never handle the token. Steps for the owner:
+4. **The real-token test of Phase 2.** Claude must never handle the token. Steps for the owner:
    - Run `npm run db:dev` and `npm run dev`, then create the owner account.
    - Click Connect GitHub and paste their own token.
    - Close or unassign an issue, click Sync GitHub, and check the board.
@@ -53,15 +55,16 @@ Still open:
 
 In order, once the owner says go:
 
-1. **Brain dump PR 2, groundwork** (on `feat/brain-dump-groundwork`):
-   - `createBox` in `src/auth/secret-box.ts`: the v2 format with a key ID and associated data, still reading v1. The dump box itself comes with PR 5, which first stores dumps.
-   - `perAccountLimit` moved to `src/http/rate-limit.ts`.
-   - Redacted error logs through `src/log.ts`, with a canary test in `test/logging.test.ts`.
-   - Reduced motion in the web app.
+1. **Brain dump PR 3, the server side of the AI key** (on `feat/ai-key-server`):
+   - `src/ai/`: the Claude client, each account's encrypted key, prices, and the daily budget that parallel calls can't overshoot. Nothing makes a paid call yet.
+   - Routes under `/api/settings/ai` that check, save, test and delete the key.
+   - A fake Claude API for tests. This code hasn't talked to the real API yet: PR 4's check does that, with the owner's own key, which they paste into the app themselves.
 
-   Next is PR 3, the server side of the AI key.
+   Next is PR 4, the AI settings screen. Two things for PR 6, the first paid calls:
+   - `AI_TIMEOUT_SECONDS` (spec §8.4) belongs there, because nothing before it needs the setting.
+   - Sonnet and Opus requests use `fallbacks`, so one sort can include attempts by another model. Each is billed at its own model's price and listed in `usage.iterations`. `costMicros` prices one attempt by one of the models in settings, so extend it, and reserve enough for the fallback.
 2. **Optional: a CI job** running `npm run typecheck` and `npm test`. Today GitHub runs only the Claude review. Ask before adding it, because it's a workflow change, and remember the review-workflow quirk in `CLAUDE.md`.
-3. **Brain dump PRs 3 to 12**, per spec §10. Each stays under the 1,500-line review limit and is verified locally with `npm test`, `npm run typecheck` and `npm run build`, plus the checks in that table.
+3. **Brain dump PRs 4 to 12**, per spec §10. Each stays under the 1,500-line review limit and is verified locally with `npm test`, `npm run typecheck` and `npm run build`, plus the checks in that table.
 4. **Before shipping the prompt:**
    - Move the stress-test harness into `evals/brain-dump/` (spec PR 7).
    - Run the real API path.
@@ -105,7 +108,7 @@ In order, once the owner says go:
   - [`README.md`](../README.md): features, setup and roadmap.
   - [`docs/code-review.md`](code-review.md): the review team.
   - [`docs/brain-dump/README.md`](brain-dump/README.md): the index of the spec, research, designs, prompt and stress test.
-- **PR descriptions:** `gh pr view <n>` for #1 to #12. They explain each change and how it was tested.
+- **PR descriptions:** `gh pr view <n>` for #1 to #14. They explain each change and how it was tested.
 - **Review cost:** the reviews so far cost $0.07 to $0.57 each at nominal API prices. Check `/usage` now and then.
 - **On the owner's machine only, not in the repo:**
   - `.claude/handoff-notes.local.md` (git-ignored): the full consolidated notes from the old chat. It has dates, commit SHAs, every decision with its rationale, the CI debugging history and the research facts, plus local paths and notes on the owner's other projects, which is why it isn't committed. Read it when this file isn't enough.
@@ -121,7 +124,7 @@ Nothing about the code or GitHub depends on the Claude account. These things do:
    - **Another computer:**
      - Clone the repo. `main` has this file and `CLAUDE.md`.
      - Copy `.claude/handoff-notes.local.md` across by hand, because it's git-ignored.
-     - Create `.env` from `.env.example`. A new `SESSION_SECRET` means pasting the GitHub token into the app again.
+     - Create `.env` from `.env.example`. A new `SESSION_SECRET` means pasting the GitHub token and the Anthropic key into the app again.
      - Run `gh auth login`.
 2. **Review billing.**
    - The `CLAUDE_CODE_OAUTH_TOKEN` repository secret is the old account's token, so automatic PR reviews and `@claude` replies keep using the old account's plan until it's replaced. If the old account's subscription ends, reviews fail.

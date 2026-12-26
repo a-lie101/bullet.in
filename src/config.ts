@@ -20,6 +20,12 @@ if (!Number.isFinite(syncMinutes) || syncMinutes < 0) {
   throw new Error('GITHUB_SYNC_INTERVAL_MINUTES must be a number of minutes, or 0 to turn scheduled syncs off.');
 }
 
+// || rather than ??: a variable left empty means the default, not a limit of 0.
+const aiDailyLimitUsd = Number(process.env.AI_DAILY_LIMIT_USD || 1);
+if (!Number.isFinite(aiDailyLimitUsd) || aiDailyLimitUsd < 0) {
+  throw new Error('AI_DAILY_LIMIT_USD must be a number of US dollars, such as 1 or 0.50.');
+}
+
 export const config = {
   // Production: one server serves the app and the API on PORT.
   // Development: the API runs on API_PORT behind Vite's dev server, which forwards /api to it.
@@ -38,4 +44,8 @@ export const config = {
   githubApiUrl: (process.env.GITHUB_API_URL || 'https://api.github.com').replace(/\/+$/, ''),
   // How often to import GitHub issues for every connected account. 0 turns it off.
   githubSyncIntervalMinutes: syncMinutes,
+  // The Claude API. Each account uses its own key (see src/ai/).
+  anthropicApiUrl: (process.env.ANTHROPIC_API_URL || 'https://api.anthropic.com').replace(/\/+$/, ''),
+  // The most each account can spend on AI in a day, in micros (millionths of a US dollar).
+  aiDailyLimitMicros: Math.round(aiDailyLimitUsd * 1_000_000),
 };

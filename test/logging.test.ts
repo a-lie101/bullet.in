@@ -2,11 +2,13 @@ import { inspect } from 'node:util';
 import express from 'express';
 import request from 'supertest';
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
+import { checkKey, createClient } from '../src/ai/client.js';
 import { errorHandler } from '../src/error-handler.js';
 import { syncEveryone } from '../src/github/scheduler.js';
 import { SyncError, syncGithub } from '../src/github/sync.js';
 import { describeError } from '../src/log.js';
 import { User } from '../src/models/user.js';
+import { anthropicError, createFakeAnthropic } from './helpers/fake-anthropic.js';
 
 vi.mock('../src/github/sync.js', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../src/github/sync.js')>();
@@ -134,6 +136,56 @@ describe('GitHub sync log', () => {
     vi.mocked(syncGithub).mockRejectedValueOnce(new SyncError('github', CANARY));
 
     await syncEveryone();
+    expect(everythingLogged()).toBe('');
+  });
+});
+
+describe('Claude API log', () => {
+  const anthropic = createFakeAnthropic();
+  const key = `sk-ant-api03-${CANARY}`;
+
+  beforeEach(() => {
+    anthropic.reset();
+    anthropic.validKeys.add(key);
+    vi.stubGlobal('fetch', anthropic.fetch);
+    // Makes the SDK print whole requests and responses, unless the client says otherwise.
+    vi.stubEnv('ANTHROPIC_LOG', 'debug');
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+
+  it('logs nothing when a call works', async () => {
+    await checkKey(createClient(key), 'claude-haiku-5-5');
+    expect(everythingLogged()).toBe('');
+  });
+
+  const page = (type: string) => new Response(`{"${CANARY}`, { headers: { 'Content-Type': type } });
+  it.each<[string, () => Response | Promise<Response>]>([
+    ['a refused request', () => anthropicError(400, 'invalid_request_error', CANARY)],
+    ['a rejected key', () => anthropicError(401, 'authentication_error', CANARY)],
+    ['a billing problem', () => anthropicError(402, 'billing_error', CANARY)],
+    ['a missing permission', () => anthropicError(403, 'permission_error', CANARY)],
+    ['a missing model', () => anthropicError(404, 'not_found_error', CANARY)],
+    ['a rate limit', () => anthropicError(429, 'rate_limit_error', CANARY)],
+    ['a server error', () => anthropicError(500, 'api_error', CANARY)],
+    ['a failed connection', () => Promise.reject(new TypeError(CANARY))],
+    ['a web page', () => page('text/html')],
+    ['broken JSON', () => page('application/json')],
+  ])('keeps the text of %s out of the log and the answer', async (_label, reply) => {
+    anthropic.nextReply = reply;
+    const app = express();
+    app.get('/check', async () => {
+      await checkKey(createClient(key), 'claude-haiku-5-5');
+    });
+    app.use(errorHandler);
+
+    const response = await request(app).get('/check');
+    expect(response.status).toBeGreaterThanOrEqual(400);
+    expect(response.status).not.toBe(401);
+    expect(response.text).not.toContain(CANARY);
     expect(everythingLogged()).toBe('');
   });
 });

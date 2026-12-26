@@ -6,6 +6,7 @@ import helmet from 'helmet';
 import { config } from './config.js';
 import { createSessionMiddleware } from './auth/session.js';
 import { errorHandler } from './error-handler.js';
+import { aiSettingsRouter } from './routes/ai-settings.js';
 import { authRouter } from './routes/auth.js';
 import { cardsRouter } from './routes/cards.js';
 import { githubRouter } from './routes/github.js';
@@ -28,6 +29,7 @@ export function createApp() {
   app.use('/api', createSessionMiddleware());
   app.use('/api/auth', authRouter);
   app.use('/api/cards', cardsRouter);
+  app.use('/api/settings/ai', aiSettingsRouter);
   app.use('/api/settings', settingsRouter);
   app.use('/api/github', githubRouter);
   app.use('/api', (_req, res) => {

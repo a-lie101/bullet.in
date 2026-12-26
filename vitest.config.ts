@@ -12,6 +12,9 @@ export default defineConfig({
       MONGODB_URI: 'mongodb://127.0.0.1:1/unused',
       SESSION_SECRET: 'test-secret-test-secret-test-secret-123',
       ALLOW_REGISTRATION: 'false',
+      // .invalid never resolves, so a request that escapes the fake Claude API fails.
+      ANTHROPIC_API_URL: 'http://anthropic.invalid',
+      AI_DAILY_LIMIT_USD: '1',
     },
   },
 });

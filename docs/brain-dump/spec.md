@@ -1,6 +1,6 @@
 # Brain dump: product and engineering spec
 
-Status: decisions accepted on 2026-12-18 (§11); not built yet. Date: 2026-12-11, updated 2026-12-12 after the prompt stress test (§9.2). Basis: bullet.in `main` at 1bad710, ten research reports in [`research/`](research/), and three design lenses in [`design/`](design/) (`lens-experience.md`, `lens-ai.md`, `lens-platform.md`). The extraction prompt and its stress test are in [`prompt/`](prompt/) and [`eval/`](eval/).
+Status: decisions accepted on 2026-12-18 (§11); being built, one PR at a time (§10). Date: 2026-12-11, updated 2026-12-12 after the prompt stress test (§9.2). Basis: bullet.in `main` at 1bad710, ten research reports in [`research/`](research/), and three design lenses in [`design/`](design/) (`lens-experience.md`, `lens-ai.md`, `lens-platform.md`). The extraction prompt and its stress test are in [`prompt/`](prompt/) and [`eval/`](eval/).
 
 How to read this: §1 is the summary and principles, and §11 records the owner's decisions; the rest is what gets built. Evidence labels: **strong** (meta-analysis or replicated trials), **moderate** (one solid study or a small literature), **weak** (one small study, theory or vendor claims), **folk** (untested practitioner advice). "Estimate" marks a number nobody has measured yet.
 

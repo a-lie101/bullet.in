@@ -4,7 +4,7 @@
 
 ## The project
 
-A self-hosted personal kanban board. One owner today, but it must stay shippable to other people: each self-hoster brings their own Anthropic key and their own GitHub, Microsoft and Slack apps, and every integration is optional. The roadmap is in [`README.md`](README.md). Phases 1 (board) and 2 (GitHub issue import) are on `main`; Brain dump ([`docs/brain-dump/`](docs/brain-dump/README.md)) is Phase 3: designed, with its decisions made, but not built.
+A self-hosted personal kanban board. One owner today, but it must stay shippable to other people: each self-hoster brings their own Anthropic key and their own GitHub, Microsoft and Slack apps, and every integration is optional. The roadmap is in [`README.md`](README.md). Phases 1 (board) and 2 (GitHub issue import) are on `main`; Brain dump ([`docs/brain-dump/`](docs/brain-dump/README.md)) is Phase 3: designed, with its decisions made, and being built one PR at a time. The handoff says which PRs are in.
 
 Stack:
 - **Server:** Express 5, Mongoose 9 and zod in TypeScript (`module: nodenext`, ESM; relative imports end in `.js`). It uses strict `tsconfig` flags, including `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`.
@@ -67,6 +67,9 @@ Stack:
 - **Claude API code.**
   - Default model: `claude-haiku-5-5`, configurable by the user.
   - Load the `claude-api` skill before writing any API code.
+  - Make clients only with `createClient` (`src/ai/client.ts`). Otherwise the SDK takes keys, addresses and logging settings from `ANTHROPIC_*` environment variables.
+  - Make paid calls only between `reserveBudget` and `settle` (`src/ai/budget.ts`), which enforce the daily limit.
+  - Test against the fake API in `test/helpers/fake-anthropic.ts`.
   - Brain dump's request shape is in [`docs/brain-dump/prompt/README.md`](docs/brain-dump/prompt/README.md).
 
 ## The review team (`.github/workflows/claude-code-review.yml`)
@@ -89,7 +92,8 @@ Details are in [`docs/code-review.md`](docs/code-review.md). The quirks that cos
 ## Known gotchas
 
 - **Ports.** The API ignores `PORT` outside production, because the preview launcher injects `PORT=5180`. Use `API_PORT` in development.
-- **rolldown "Cannot find native binding".** vitest or vite fails this way after incremental installs, from npm's optional-dependency bug. Fix it with `rm -rf node_modules web/node_modules package-lock.json && npm install`.
+- **rolldown "Cannot find native binding".** vitest or vite fails this way after incremental installs, from npm's optional-dependency bug. Fix it with `rm -rf node_modules web/node_modules && npm ci`.
+- **npm and the lockfile.** npm 11.6.0 drops every other platform's native bindings (rolldown, lightningcss) from `package-lock.json` whenever it rewrites it. npm 11.7.0 keeps them, so change dependencies with `npx npm@11.7.0 install …` and check that the lockfile diff removes no packages.
 - **Content security policy.** `src/app.ts` drops helmet's default `upgrade-insecure-requests`. On a plain-HTTP LAN address it made browsers fetch the production build's own scripts over https, which left a blank page; `test/api.test.ts` guards this. Browsers don't upgrade requests to `localhost`, so check it in a browser by LAN IP or a name like `127.0.0.1.nip.io`.
 - **Tooling choices.**
   - Use `tsx`, not ts-node, which can't load the server.
