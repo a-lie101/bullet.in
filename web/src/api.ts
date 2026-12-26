@@ -1,4 +1,4 @@
-import type { Card, CardChanges, ColumnId, GithubStatus, SyncSummary, User } from './types'
+import type { AiStatus, Card, CardChanges, ColumnId, GithubStatus, SettingsChanges, SyncSummary, User } from './types'
 
 export class ApiError extends Error {
   readonly status: number
@@ -52,6 +52,13 @@ export const api = {
     }),
   syncGithub: () => request<{ github: GithubStatus; summary: SyncSummary }>('POST', '/github/sync'),
   disconnectGithub: () => request<void>('DELETE', '/github'),
+
+  updateSettings: (changes: SettingsChanges) => request<{ user: User }>('PATCH', '/settings', changes),
+  aiStatus: () => request<{ ai: AiStatus }>('GET', '/settings/ai'),
+  // Both ask Anthropic about the key first, and fail if it says no.
+  saveAiKey: (key: string) => request<{ ai: AiStatus }>('PUT', '/settings/ai/key', { key }),
+  testAiKey: () => request<{ ai: AiStatus }>('POST', '/settings/ai/test'),
+  removeAiKey: () => request<void>('DELETE', '/settings/ai/key'),
 }
 
 // "GitHub: 2 new, 1 closed." for the board's notice.
